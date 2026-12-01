@@ -33,12 +33,6 @@ body{
   min-height:100vh;min-height:100dvh;
   color:var(--text);font-family:var(--font);line-height:1.65;letter-spacing:-.005em;
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
-  background:
-    radial-gradient(64rem 42rem at 50% -14%,rgba(84,104,255,.3),transparent 70%),
-    radial-gradient(48rem 36rem at 90% 110%,rgba(34,211,238,.13),transparent 70%),
-    radial-gradient(40rem 30rem at 4% 96%,rgba(139,92,246,.12),transparent 70%),
-    var(--bg);
-  background-attachment:fixed;
   isolation:isolate;
   padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
@@ -51,6 +45,16 @@ code{font-family:inherit;font-size:.92em;font-weight:560;padding:.05em .35em;bor
 .skip:focus{top:.75rem}
 
 .page{max-width:48rem;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+/* Luce di fondo ferma rispetto alla finestra. Prima era background-attachment:fixed sul body, che obbliga il
+   browser a ridipingere l'intera finestra a ogni frame di scorrimento; un livello position:fixed viene
+   dipinto una volta e poi solo composto. 100lvh: niente bordo scoperto quando la barra del browser mobile si ritira. */
+.page::after{
+  content:"";position:fixed;z-index:-2;left:0;right:0;top:0;height:100vh;height:100lvh;pointer-events:none;
+  background:
+    radial-gradient(64rem 42rem at 50% -14%,rgba(84,104,255,.3),transparent 70%),
+    radial-gradient(48rem 36rem at 90% 110%,rgba(34,211,238,.13),transparent 70%),
+    radial-gradient(40rem 30rem at 4% 96%,rgba(139,92,246,.12),transparent 70%);
+}
 
 /* Barra superiore: una pillola di vetro sottile con identità e percorso */
 .top{
@@ -90,7 +94,10 @@ main::before{
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
   mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
 }
-@media (hover:hover) and (pointer:fine) and (min-width:901px){
+/* Sfocatura dal vivo solo dove serve: tra 901 e 1100 px le sfere passano dietro la lastra e il vetro le smeriglia.
+   Sopra i 1100 px stanno tutte fuori dalla colonna: dietro c'è solo la luce di fondo, che sfocata resta identica,
+   e una sfocatura su tutta la lunghezza dell'articolo andrebbe ricalcolata a ogni frame di scorrimento per nulla. */
+@media (hover:hover) and (pointer:fine) and (min-width:901px) and (max-width:1100px){
   main{background-color:rgba(9,13,38,.6);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%)}
 }
 
@@ -210,7 +217,8 @@ body::after{width:min(30rem,74vw);aspect-ratio:1;right:calc(50% - 56rem);bottom:
   main{animation:slab-in .7s var(--ease) backwards}
   h1{animation:rise .9s var(--ease) .08s backwards}
   @keyframes slab-in{from{transform:translateY(14px)}to{transform:none}}
-  @keyframes rise{from{transform:translateY(.25em);opacity:0}to{transform:none;opacity:1}}
+  /* Solo movimento: il titolo è leggibile dal primo frame (con opacity:0 restava invisibile per ~1 s e ritardava l'LCP) */
+  @keyframes rise{from{transform:translateY(.25em)}to{transform:none}}
 }
 /* Titoli bilanciati e niente parole isolate a fine paragrafo */
 h3{text-wrap:balance}
