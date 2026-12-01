@@ -268,6 +268,12 @@ html[data-lite] .glass{animation:none}
 /* ───────── LASTRA DI VETRO ─────────
    Spessore reso con tre luci: filo speculare in alto, ombra di spessore in basso,
    bordo che si accende dove passa il puntatore (--mx/--my, impostate via JS solo con mouse). */
+/* --mx/--my registrate come NON ereditate: il JS le aggiorna a ogni movimento del mouse e, ereditate,
+   costringerebbero il browser a ricalcolare lo stile di tutto il contenuto della lastra a ogni frame.
+   Le legge solo il ::before, che le prende esplicitamente dal pannello con "inherit". */
+@property --mx{syntax:'<length-percentage>';inherits:false;initial-value:0%}
+@property --my{syntax:'<length-percentage>';inherits:false;initial-value:0%}
+.glass::before,.feature::before{--mx:inherit;--my:inherit}
 .glass{
   --mx:22%;--my:-12%;
   position:relative;isolation:isolate;
@@ -595,10 +601,12 @@ a.tile:active{background-color:rgba(60,80,170,.5);transform:none}
   .glass{animation:in .7s var(--ease) backwards}
   .side{animation-delay:0s}main{animation-delay:.08s}aside .glass:first-child{animation-delay:.18s}aside .glass:last-child{animation-delay:.24s}
   @keyframes in{from{transform:translateY(14px)}to{transform:none}}
-  /* Il nome emerge dalla lastra, una riga dopo l'altra: è l'unico momento coreografato */
+  /* Il nome emerge dalla lastra, una riga dopo l'altra: è l'unico momento coreografato.
+     Solo movimento, niente dissolvenza: il nome è leggibile dal primo frame (partire da opacity:0
+     teneva il titolo invisibile per quasi un secondo e ritardava il Largest Contentful Paint). */
   h1 span{animation:rise .9s var(--ease) backwards}
   h1 span+span{animation-delay:.09s}
-  @keyframes rise{from{transform:translateY(.3em);opacity:0}to{transform:none;opacity:1}}
+  @keyframes rise{from{transform:translateY(.3em)}to{transform:none}}
 }
 @media (prefers-reduced-motion:reduce){
   .orb{animation:none}
@@ -1452,6 +1460,10 @@ a.tile:active{background-color:rgba(60,80,170,.5);transform:none}
        interazioni su desktop, 30 fps altrimenti (e sempre su telefono). Prima si fermava 1,5 s dopo
        l'ultimo tocco e durante lo scorrimento: su telefono sembrava bloccata. */
     var gapActive=mobile?32:14,gapIdle=32,lite=false;
+    /* Dopo 15 s senza input la scena resta viva ma scende a ~20 fps: la deriva è lenta (8-15 px/s, meno di
+       un pixel per frame) e la differenza non si vede, mentre ogni frame in meno risparmia anche il ricalcolo
+       della sfocatura dei pannelli di vetro sopra il canvas. Torna fluida al primo movimento. */
+    var gapDeep=48,lastInput=performance.now();
     var activeUntil=0;
 
     function goLite(){lite=true;root.setAttribute('data-lite','');quality=mobile?1:.9;gapActive=gapIdle=45;resize(true)}
@@ -1466,6 +1478,7 @@ a.tile:active{background-color:rgba(60,80,170,.5);transform:none}
     function wake(extraMs){
       if(dead)return;
       var now=performance.now();
+      lastInput=now;
       activeUntil=Math.max(activeUntil,now+(extraMs||(mobile?1500:2500)));
       if(!raf&&tier>0){
         lastDraw=lastRaf=now;
@@ -1482,7 +1495,8 @@ a.tile:active{background-color:rgba(60,80,170,.5);transform:none}
       raf=requestAnimationFrame(frame);
       var rd=(now-lastRaf)/1000;lastRaf=now;
       if(rd>0&&rd<.5){ema=ema*.95+rd*.05;if(!lite){slow=ema>.028?slow+1:0;if(slow>90)goLite()}}
-      if(now-lastDraw<(now<activeUntil||now<trans?gapActive:gapIdle)-1)return;
+      var gap=now<activeUntil||now<trans?gapActive:(now-lastInput>15000?Math.max(gapIdle,gapDeep):gapIdle);
+      if(now-lastDraw<gap-1)return;
       var dt=Math.min((now-lastDraw)/1000,.05);lastDraw=now;if(dt<=0)return;
       tv+=dt;step(dt);draw(tv);
     }
@@ -1589,13 +1603,17 @@ a.tile:active{background-color:rgba(60,80,170,.5);transform:none}
      Solo puntatore fine, senza riduzione del movimento o della trasparenza; un rAF per frame, 4-5 elementi. */
   if(fine&&!reduce&&!matchMedia('(prefers-reduced-transparency:reduce)').matches){
     var lit=[].slice.call(document.querySelectorAll('.glass,.feature')),px=0,py=0,lr=0;
+    /* Prima tutte le letture, poi tutte le scritture: alternarle forzava un ricalcolo di stile per pannello */
+    var rects=[];
     var light=function(){
       lr=0;
-      for(var i=0;i<lit.length;i++){
-        var el=lit[i],r=el.getBoundingClientRect();
+      var i;
+      for(i=0;i<lit.length;i++)rects[i]=lit[i].getBoundingClientRect();
+      for(i=0;i<lit.length;i++){
+        var r=rects[i];
         if(!r.width)continue;
-        el.style.setProperty('--mx',(px-r.left).toFixed(0)+'px');
-        el.style.setProperty('--my',(py-r.top).toFixed(0)+'px');
+        lit[i].style.setProperty('--mx',(px-r.left).toFixed(0)+'px');
+        lit[i].style.setProperty('--my',(py-r.top).toFixed(0)+'px');
       }
     };
     addEventListener('pointermove',function(e){px=e.clientX;py=e.clientY;if(!lr)lr=requestAnimationFrame(light)},{passive:true});
