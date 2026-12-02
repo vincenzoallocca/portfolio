@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "mona sans",
+        "createdAt": "2026-12-02T10:54:09.644Z",
+        "reason": "PRODUCT.md Brand Commitments (owner-confirmed 23/11/2026): Mona Sans is the site's identity font"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T10:54:09.775Z",
+        "reason": "PRODUCT.md Brand Commitments (owner-confirmed 23/11/2026): violet/cyan palette is the site's identity"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-02T11:14:49.207Z",
+        "reason": "user confirmed (2026-12-02): 'Mantieni violet/cyan, Mona Sans, glow, glass e sfere 3D'; glows are part of the glass identity in PRODUCT.md"
+      }
+    ]
+  }
+}
