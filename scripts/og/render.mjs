@@ -28,6 +28,12 @@ const ROOT = join(HERE, '..', '..');
 const JOBS = [
   { template: 'home.html', out: 'assets/og-home.jpg' },
   { template: 'haste.html', out: 'assets/og-haste.jpg' },
+  { template: 'progetti.html', out: 'assets/og-progetti.jpg' },
+  { template: 'innovazione.html', out: 'assets/og-innovazione.jpg' },
+  { template: 'articoli.html', out: 'assets/og-articoli.jpg' },
+  { template: 'civic-tech.html', out: 'assets/og-civic-tech.jpg' },
+  { template: 'dati-aperti.html', out: 'assets/og-dati-aperti.jpg' },
+  { template: 'mobilita.html', out: 'assets/og-mobilita.jpg' },
 ];
 const CHROME = process.env.CHROME_PATH || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
