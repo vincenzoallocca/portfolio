@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
+  <id>https://vincenzoallocca.dev/articoli/</id>
+  <title>Articoli su tecnologia e pragmatismo civico — Vincenzo Allocca</title>
+  <subtitle>Approfondimenti su civic tech, servizi digitali, dati aperti, privacy e partecipazione.</subtitle>
+  <updated>2026-12-03T20:15:00+01:00</updated>
+  <link rel="self" type="application/atom+xml" href="https://vincenzoallocca.dev/articoli/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/"/>
+  <author>
+    <name>Vincenzo Allocca</name>
+    <uri>https://vincenzoallocca.dev/</uri>
+  </author>
+  <entry>
+    <id>https://vincenzoallocca.dev/articoli/civic-tech-partire-dai-problemi/</id>
+    <title>La civic tech non è un'app: è un servizio che risolve un problema</title>
+    <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/civic-tech-partire-dai-problemi/"/>
+    <published>2026-11-27T16:00:00+01:00</published>
+    <updated>2026-12-03T20:15:00+01:00</updated>
+    <category term="Civic tech"/>
+    <summary>La tecnologia civica funziona quando risolve un problema concreto. Un metodo pratico per progettare servizi digitali accessibili, sostenibili e verificabili.</summary>
+  </entry>
+  <entry>
+    <id>https://vincenzoallocca.dev/articoli/dati-aperti-privacy-partecipazione/</id>
+    <title>Dati aperti e privacy: la trasparenza non è pubblicare tutto</title>
+    <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/dati-aperti-privacy-partecipazione/"/>
+    <published>2026-11-27T16:00:00+01:00</published>
+    <updated>2026-12-03T20:15:00+01:00</updated>
+    <category term="Dati aperti"/>
+    <summary>Pubblicare dati civici utili senza esporre le persone: come progettare trasparenza, aggregazione e minimizzazione GDPR nelle iniziative digitali.</summary>
+  </entry>
+  <entry>
+    <id>https://vincenzoallocca.dev/articoli/mobilita-partecipazione-dati/</id>
+    <title>Mobilità quotidiana: trasformare un disservizio in una richiesta verificabile</title>
+    <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/mobilita-partecipazione-dati/"/>
+    <published>2026-11-27T16:00:00+01:00</published>
+    <updated>2026-12-03T20:15:00+01:00</updated>
+    <category term="Mobilità e territorio"/>
+    <summary>Come documentare un disservizio di mobilità quotidiana e trasformarlo in una richiesta civica verificabile con fonti, dati e aggiornamenti.</summary>
+  </entry>
+</feed>

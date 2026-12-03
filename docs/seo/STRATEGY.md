@@ -32,16 +32,17 @@ Vanno riviste dopo 4–8 settimane di dati Search Console (report Prestazioni �
 
 ### Valutazione delle pagine proposte
 
-| URL proposto | Intento distinto? | Contenuto reale sufficiente? | Decisione |
-|---|---|---|---|
-| `/` | Sì: navigazionale sul nome | Sì | **Mantenuta** come hub (ProfilePage) |
-| `/chi-sono/` | No: coincide con l'intento della home | Duplicherebbe la scheda "Chi sono" | **Non creata** (cannibalizzazione) |
-| `/progetti/` | Debole: 1 caso studio + 1 progetto scolastico | No | **Creata come pagina di navigazione `noindex,follow`**, genitore di `/progetti/haste/` |
-| `/progetti/haste/` | Sì: "Vincenzo Allocca HASTE", "HASTE Collective" + tecnologia | Sì, con fatti verificabili | **Creata e indicizzabile** |
-| `/competenze/` | No: elenco di tecnologie senza profondità propria | No | **Non creata** (pagina sottile) |
-| `/intelligenza-artificiale/` | Potenziale, ma oggi non c'è contenuto originale verificabile oltre all'integrazione MCP di HASTE | No | **Non creata**; l'argomento è trattato nel caso studio. Rivalutare con un progetto o articolo reale |
-| `/formazione/` | No | No (2 voci + 2 attività) | **Non creata** |
-| `/contatti/` | No | No | **Non creata**; resta la scheda `#contatti` |
+| URL | Intento distinto? | Stato attuale |
+|---|---|---|
+| `/` | Sì: navigazionale sul nome | **Attiva** (`ProfilePage` + `Person`) |
+| `/chi-sono/`, `/competenze/`, `/formazione/`, `/contatti/` | No: duplicavano la home | **Non create** (restano le schede hash `#about`, `#impegno`, `#contatti` nella home) |
+| `/progetti/` | Sì: hub progetti (`CollectionPage` + `ItemList`) | **Indicizzabile** e in sitemap (4 sottopagine collegate) |
+| `/progetti/haste/` | Sì: caso studio tecnico HASTE Collective | **Indicizzabile** (`WebPage` + `Organization` + `SoftwareSourceCode`) |
+| `/progetti/nemici-miei/` | Sì: caso studio gioco Rust/WASM | **Indicizzabile** (`WebPage` + `VideoGame` + `SoftwareSourceCode`; `/gioco/` è `noindex,follow`) |
+| `/progetti/fridays-for-future/` | Sì: esperienza civica e ambientale | **Indicizzabile** (`WebPage` + `CreativeWork`) |
+| `/progetti/innovazione-digitale/` | Sì: pillar civic tech e dati aperti | **Indicizzabile** (`WebPage` + `CreativeWork`) |
+| `/articoli/` | Sì: hub editoriale + feed Atom (`/articoli/feed.xml`) | **Indicizzabile** (`CollectionPage` + `ItemList`) |
+| `/articoli/*/` (3 articoli) | Sì: approfondimenti su civic tech, open data/privacy, mobilità | **Indicizzabili** (`WebPage` + `Article` con `image`) |
 
 ### Perché restano le schede con hash in home
 
@@ -53,15 +54,22 @@ Separarli in pagine diverse creerebbe pagine sottili in competizione con la home
 ### Gerarchia e collegamenti interni
 
 ```
-/                        ProfilePage (Person) — indicizzabile
-├── /progetti/           pagina di navigazione — noindex,follow
-│   └── /progetti/haste/ caso studio (WebPage + SoftwareSourceCode) — indicizzabile
-└── /404.html            noindex
+/                                      ProfilePage (Person) — indicizzabile
+├── /progetti/                         CollectionPage — indicizzabile
+│   ├── /progetti/haste/               caso studio HASTE — indicizzabile
+│   ├── /progetti/nemici-miei/         caso studio + demo — indicizzabile (/gioco/ noindex)
+│   ├── /progetti/fridays-for-future/  esperienza civica — indicizzabile
+│   └── /progetti/innovazione-digitale/ pillar civic tech — indicizzabile
+├── /articoli/                         CollectionPage + feed.xml — indicizzabile
+│   ├── /articoli/civic-tech-partire-dai-problemi/
+│   ├── /articoli/dati-aperti-privacy-partecipazione/
+│   └── /articoli/mobilita-partecipazione-dati/
+└── /404.html                          noindex
 ```
 
-- Home → caso studio: pulsante "Caso studio: come è costruito HASTE" nella card HASTE.
-- Caso studio → home: logo/nome, breadcrumb, footer (Profilo, Progetti, Contatti).
-- Breadcrumb visibile e `BreadcrumbList` sul caso studio: Home › Progetti › HASTE Collective.
+- Home → progetti e articoli: pulsanti/righe verso `/progetti/haste/`, `/progetti/nemici-miei/`, `/progetti/fridays-for-future/`, `/progetti/innovazione-digitale/`, `/progetti/` e `/articoli/`.
+- Cross-linking bidirezionale tra i 3 articoli (`Continua a leggere`), `/articoli/`, `/progetti/innovazione-digitale/` e `/progetti/haste/`.
+- Breadcrumb visibile e `BreadcrumbList` in tutte le sottopagine (`Home › Progetti › …` e `Home › Articoli › …`).
 - URL in minuscolo, senza estensione, con slash finale (comportamento nativo di GitHub Pages
   per `cartella/index.html`).
 

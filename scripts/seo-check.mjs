@@ -357,6 +357,17 @@ for (const key of ['title', 'description']) {
   }
 }
 
+// ── articoli/feed.xml ───────────────────────────────────────────────────
+const feedFile = join(ROOT, 'articoli', 'feed.xml');
+if (!existsSync(feedFile)) err('articoli/feed.xml', 'file mancante');
+else {
+  const feed = readFileSync(feedFile, 'utf8');
+  if (!feed.includes('<feed xmlns="http://www.w3.org/2005/Atom"')) err('articoli/feed.xml', 'elemento radice Atom mancante');
+  for (const p of indexable.filter((x) => x.path.startsWith('/articoli/') && x.path !== '/articoli/')) {
+    if (!feed.includes(ORIGIN + p.path)) err('articoli/feed.xml', `articolo mancante nel feed: ${ORIGIN + p.path}`);
+  }
+}
+
 // ── sitemap.xml ─────────────────────────────────────────────────────────
 const sitemapFile = join(ROOT, 'sitemap.xml');
 if (!existsSync(sitemapFile)) err('sitemap.xml', 'file mancante');

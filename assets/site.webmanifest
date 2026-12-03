@@ -26,5 +26,22 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Progetti",
+      "short_name": "Progetti",
+      "url": "/progetti/"
+    },
+    {
+      "name": "Articoli",
+      "short_name": "Articoli",
+      "url": "/articoli/"
+    },
+    {
+      "name": "Contatti",
+      "short_name": "Contatti",
+      "url": "/#contatti"
+    }
   ]
 }

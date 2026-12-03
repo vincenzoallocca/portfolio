@@ -9,16 +9,16 @@ Non pubblica nulla: il deploy lo fa [`.github/workflows/pages.yml`](../../.githu
 ## Cosa va online
 
 Il workflow `pages.yml` pubblica su GitHub Pages solo un elenco chiuso di file: `index.html`, `404.html`,
-`CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, la chiave IndexNow, `assets/`, `progetti/` e `.well-known/`.
+`CNAME`, `robots.txt`, `sitemap.xml`, `llms.txt`, la chiave IndexNow, `assets/`, `articoli/`, `progetti/` e `.well-known/`.
 `docs/`, `PRODUCT.md`, `scripts/` e `bump/` restano nel repository e sul sito rispondono 404. Un nuovo file
 nella radice del sito va aggiunto all'elenco `PUBBLICO` del workflow, altrimenti non viene pubblicato.
 
 | Job | Cosa controlla | Esito in caso di problema |
 |---|---|---|
-| SEO statico e HTML | `scripts/seo-check.mjs` (title, description, canonical, og:url, H1, alt, lang, JSON-LD valido e coerente tra pagine, `@id` risolti, nomi visibili, duplicati, link e ancore interne, risorse, sitemap, robots) + `html-validate` | **Bloccante** |
+| SEO statico e HTML | `scripts/seo-check.mjs` (title, description, canonical, og:url, tag OG/Twitter, H1, alt, lang, JSON-LD valido e risolto per singola pagina, `@id` coerenti tra pagine, nomi visibili, URL immagini non a scadenza, `articoli/feed.xml`, duplicati, link e ancore interne, risorse, sitemap, robots) + `html-validate` (`index.html`, `404.html`, `progetti/**/*.html`, `articoli/**/*.html`) | **Bloccante** |
 | SEO statico e HTML → "Sitemap aggiornata" | La sitemap rigenerata coincide con quella committata | Avviso |
 | Link esterni | `lychee` su tutte le pagine e su `llms.txt` (esclusi social che bloccano i bot) | Avviso |
-| Lighthouse CI | 3 run mobile per `/` e `/progetti/haste/`; SEO = 100 e Accessibility ≥ 95 e CLS ≤ 0,1 **bloccanti**; Performance ≥ 90, Best Practices ≥ 95, LCP ≤ 2,5 s, TBT ≤ 300 ms, peso JS/totale come avvisi | Misto |
+| Lighthouse CI | 3 run mobile per 6 URL (`/`, `/progetti/haste/`, `/progetti/nemici-miei/`, `/progetti/innovazione-digitale/`, `/articoli/`, `/articoli/civic-tech-partire-dai-problemi/`); SEO = 100 e Accessibility ≥ 95 e CLS ≤ 0,1 **bloccanti**; Performance ≥ 90, Best Practices ≥ 95, LCP ≤ 2,5 s, TBT ≤ 300 ms, peso JS/totale come avvisi | Misto |
 
 I report Lighthouse (cartella `lighthouse-report/`) sono scaricabili come artifact `lighthouse-report` per 14 giorni. Non vengono
 caricati su servizi esterni.
@@ -34,16 +34,15 @@ node scripts/seo-check.mjs --write-sitemap
 ```
 
 ```bash
-npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json index.html 404.html "progetti/**/*.html"
+npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json index.html 404.html "progetti/**/*.html" "articoli/**/*.html"
 ```
 
 ```bash
 npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
 ```
 
-Rigenerare le immagini Open Graph dopo aver modificato `scripts/og/*.html` o `og.css`
-(`puppeteer-core` viene installato in `.og-tmp/`, ignorata da git). Lo script genera solo
-`assets/og-haste.jpg`: `assets/og-image.jpg` della home è l'immagine originale e non va sovrascritta.
+Rigenerare le immagini Open Graph (`assets/og-*.jpg`) dopo aver modificato `scripts/og/*.html` o `og.css`
+(`puppeteer-core` viene installato in `.og-tmp/`, ignorata da git). Lo script genera tutte le card elencate in `JOBS` dentro `scripts/og/render.mjs`.
 
 ```bash
 npm i --no-save --prefix .og-tmp puppeteer-core@24

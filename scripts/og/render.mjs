@@ -29,6 +29,7 @@ const JOBS = [
   { template: 'home.html', out: 'assets/og-home.jpg' },
   { template: 'haste.html', out: 'assets/og-haste.jpg' },
   { template: 'progetti.html', out: 'assets/og-progetti.jpg' },
+  { template: 'fridays-for-future.html', out: 'assets/og-fridays-for-future.jpg' },
   { template: 'innovazione.html', out: 'assets/og-innovazione.jpg' },
   { template: 'articoli.html', out: 'assets/og-articoli.jpg' },
   { template: 'civic-tech.html', out: 'assets/og-civic-tech.jpg' },
