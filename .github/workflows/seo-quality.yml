@@ -33,7 +33,7 @@ jobs:
       - name: Controlli SEO (metadata, canonical, H1, alt, JSON-LD, sitemap, robots, link interni)
         run: node scripts/seo-check.mjs
       - name: Validazione HTML
-        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json index.html 404.html "progetti/**/*.html"
+        run: npx --yes html-validate@11.21.1 --config .github/htmlvalidate.json index.html 404.html "progetti/**/*.html" "articoli/**/*.html"
       - name: Sitemap aggiornata (avviso)
         continue-on-error: true
         run: |

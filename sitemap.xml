@@ -2,45 +2,51 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vincenzoallocca.dev/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <image:image>
       <image:loc>https://vincenzoallocca.dev/assets/profilo.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/articoli/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/articoli/civic-tech-partire-dai-problemi/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/articoli/dati-aperti-privacy-partecipazione/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/articoli/mobilita-partecipazione-dati/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/fridays-for-future/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vincenzoallocca.dev/assets/fridays-for-future.webp</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/haste/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/innovazione-digitale/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/nemici-miei/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-03</lastmod>
+    <image:image>
+      <image:loc>https://vincenzoallocca.dev/assets/nemici-miei-1200.webp</image:loc>
+    </image:image>
   </url>
 </urlset>

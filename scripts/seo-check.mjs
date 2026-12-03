@@ -19,7 +19,11 @@ const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'docs', 'scripts']
 // Solo in radice: strumenti privati e report temporanei di Lighthouse CI, non pubblicati (vedi pages.yml)
 const SKIP_ROOT_DIRS = new Set(['tools', '.lighthouseci']);
 // Immagini da dichiarare nella sitemap (estensione image di Google), per percorso.
-const SITEMAP_IMAGES = { '/': ['/assets/profilo.webp'] };
+const SITEMAP_IMAGES = {
+  '/': ['/assets/profilo.webp'],
+  '/progetti/nemici-miei/': ['/assets/nemici-miei-1200.webp'],
+  '/progetti/fridays-for-future/': ['/assets/fridays-for-future.webp'],
+};
 const LIMITS = { titleMax: 60, titleHard: 70, descMin: 70, descMax: 160 };
 
 const errors = [];
@@ -137,6 +141,8 @@ for (const p of pages) {
   for (const tag of p.html.match(/<img\b[^>]*>/gi) || []) {
     if (attr(tag, 'alt') === null) err(where, `immagine senza alt: ${tag.slice(0, 80)}`);
     if (!attr(tag, 'width') || !attr(tag, 'height')) warn(where, `immagine senza width/height (rischio CLS): ${attr(tag, 'src')}`);
+    const src = attr(tag, 'src') || '';
+    if (/fbcdn\.net|[?&]oe=[0-9a-f]{8}/i.test(src)) err(where, `immagine esterna con URL a scadenza: ${src.slice(0, 80)}`);
   }
 
   if (p.is404) {
@@ -156,11 +162,15 @@ for (const p of pages) {
   if (!p.noindex) {
     if (!p.ogUrl) warn(where, 'og:url mancante');
     else if (p.ogUrl !== p.canonical) err(where, `og:url "${p.ogUrl}" diverso dal canonical`);
-    for (const k of ['og:title', 'og:description', 'og:image']) {
+    for (const k of ['og:title', 'og:description', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt']) {
       if (!metaContent(p.html, 'property', k)) warn(where, `${k} mancante`);
     }
+    if (!metaContent(p.html, 'name', 'twitter:image:alt')) warn(where, 'twitter:image:alt mancante');
     if (p.jsonld.length === 0) warn(where, 'nessun dato strutturato JSON-LD');
     for (const img of [metaContent(p.html, 'property', 'og:image'), metaContent(p.html, 'name', 'twitter:image')]) {
+      if (img && /fbcdn\.net|[?&]oe=[0-9a-f]{8}/i.test(img)) {
+        err(where, `immagine social con URL a scadenza: ${img.slice(0, 80)}`);
+      }
       if (img && img.startsWith(ORIGIN + '/') && !existsSync(join(ROOT, img.slice(ORIGIN.length + 1)))) {
         err(where, `immagine social inesistente: ${img}`);
       }
@@ -236,6 +246,7 @@ for (const p of pages) {
   for (const block of p.jsonld) {
     if (block['@context'] !== 'https://schema.org') err(where, `JSON-LD con @context "${block['@context']}" (atteso https://schema.org)`);
     const nodes = block['@graph'] || [block];
+    const pageDefinedIds = new Set(nodes.map((n) => n['@id']).filter(Boolean));
     for (const n of nodes) {
       if (n['@type'] === 'BreadcrumbList') {
         const items = n.itemListElement;
@@ -250,12 +261,22 @@ for (const p of pages) {
       }
       graphNodes.push({ node: n, page: p });
     }
+    for (const n of nodes) {
+      for (const ref of collectRefs(n, [])) {
+        if (ref.startsWith(ORIGIN) && !pageDefinedIds.has(ref)) {
+          warn(where, `JSON-LD: @id "${ref}" referenziato ma non definito nel grafo di questa pagina`);
+        }
+      }
+    }
     walkJsonLd(nodes, (obj) => {
       if (!obj['@type']) { err(where, `nodo JSON-LD senza @type (${obj['@id'] || '?'})`); return; }
       const types = Array.isArray(obj['@type']) ? obj['@type'] : [obj['@type']];
       const isExternal = typeof obj.url === 'string' && /^https?:\/\//.test(obj.url) && !obj.url.startsWith(ORIGIN + '/') && obj.url !== ORIGIN;
       if (isExternal && types.some((t) => ARTICLE_TYPES.has(t))) {
         err(where, `JSON-LD: citazione esterna modellata come ${types.join('/')} (${obj.url}); usa WebPage o CreativeWork`);
+      }
+      if (!isExternal && types.some((t) => ARTICLE_TYPES.has(t)) && obj.headline && !obj.image) {
+        warn(where, 'JSON-LD Article senza proprietà image');
       }
       // Google (ProfilePage, WebPage propria, Article) richiede DateTime ISO 8601 con fuso orario;
       // citazioni esterne e credenziali ammettono date ISO 8601 senza orario.
