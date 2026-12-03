@@ -373,7 +373,10 @@ nav ul.ind a[aria-current],nav ul.ind a[aria-current]:hover{background:transpare
 @media (prefers-reduced-motion:no-preference){
   nav ul.ind-ready::before{transition:transform .5s var(--spring),width .4s var(--ease),height .4s var(--ease)}
 }
-.side-actions{width:100%;display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-top:.35rem}
+.side-actions{position:relative;width:100%;display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-top:.35rem}
+.bump-burst{position:absolute;left:50%;top:1.6rem;width:0;height:0;pointer-events:none;z-index:4}
+.bump-p{position:absolute;left:0;top:0;width:.42rem;height:.42rem;border-radius:50%;background:var(--pc,var(--cyan));box-shadow:0 0 8px var(--pc,var(--cyan));animation:bump-p .62s var(--ease) forwards}
+@keyframes bump-p{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}45%{opacity:1;transform:translate(calc(-50% + var(--px)),calc(-50% + var(--py))) scale(1.1)}100%{opacity:0;transform:translate(calc(-50% + var(--px) * 1.35),calc(-50% + var(--py) * 1.35 - 6px)) scale(.2)}}
 .bump-btn{
   position:relative;overflow:hidden;
   width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.08rem;
@@ -574,6 +577,22 @@ h2{font-family:var(--display);font-size:1.125rem;font-weight:720;font-stretch:11
 .edu .src:hover{color:#fff;text-decoration-color:currentColor}
 .facts{display:flex;flex-direction:column;gap:.9rem}
 .contacts{margin-top:.75rem}
+.contacts a{display:flex;align-items:center;gap:.8rem}
+.contacts a .ic{width:1.25rem;height:1.25rem;color:var(--accent-hi);opacity:.9}
+.contacts .c-body{margin-top:0;min-width:0;flex:1}
+.contacts .c-body span{overflow-wrap:anywhere}
+.contacts .c-row{display:flex;align-items:center;gap:.45rem}
+.contacts .c-row a{flex:1;min-width:0}
+.copy-email{
+  flex:none;display:inline-flex;align-items:center;gap:.35rem;min-width:2.75rem;min-height:2.75rem;padding:.45rem .8rem;border-radius:.9rem;
+  font-size:.8rem;font-weight:620;color:var(--accent-hi);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);
+  transition:background-color .2s,border-color .2s,color .2s,transform .15s;
+}
+.copy-email .ic{width:1rem;height:1rem}
+.copy-email[data-copied="true"]{color:#fff;border-color:rgba(103,232,249,.55);background:rgba(103,232,249,.14)}
+@media (hover:hover){.copy-email:hover{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3)}}
+.copy-email:active{transform:scale(.97)}
+.btn .ic{width:1.05em;height:1.05em}
 
 /* ───────── ASIDE: lastrine secondarie, più sottili e meno sollevate ───────── */
 aside{display:flex;flex-direction:column;gap:1rem}
@@ -627,7 +646,14 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
   @keyframes sp-in{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
   .panel[data-dir="1"]{--d:1}.panel[data-dir="-1"]{--d:-1}
   .panel.enter{animation:pin .4s var(--ease) both}
+  .panel.enter .card{animation:card-in .38s var(--ease) backwards}
+  .panel.enter .card:nth-child(2){animation-delay:.035s}
+  .panel.enter .card:nth-child(3){animation-delay:.07s}
+  .panel.enter .card:nth-child(4){animation-delay:.105s}
+  .panel.enter .card:nth-child(5){animation-delay:.14s}
+  .panel.enter .card:nth-child(6){animation-delay:.175s}
   @keyframes pin{from{opacity:0;transform:translate3d(calc(var(--d,0)*18px),0,0)}to{opacity:1;transform:none}}
+  @keyframes card-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   .glass{animation:in .7s var(--ease) backwards}
   .side{animation-delay:0s}main{animation-delay:.08s}aside .glass:first-child{animation-delay:.18s}aside .glass:last-child{animation-delay:.24s}
   @keyframes in{from{transform:translateY(14px)}to{transform:none}}
@@ -642,7 +668,8 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
   .orb{animation:none}
   .scroll{scroll-behavior:auto}
   .bg canvas{transition:none}
-  .panel{animation:none!important}
+  .panel,.panel .card{animation:none!important}
+  .bump-burst{display:none}
   .glass{animation:none!important}
   *,*::before,*::after{transition-duration:.01ms!important}
 }
@@ -793,8 +820,8 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
             <li>Cloudflare Workers</li><li>D1</li><li>KV</li><li>TypeScript</li><li>Vitest</li>
           </ul>
           <div class="actions">
-            <a class="btn" href="/progetti/haste/">Caso studio: come è costruito HASTE</a>
-            <a class="btn ghost" href="https://haste.it" target="_blank" rel="noopener">Apri haste.it</a>
+            <a class="btn" href="/progetti/haste/"><span>Caso studio: come è costruito HASTE</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+            <a class="btn ghost" href="https://haste.it" target="_blank" rel="noopener"><span>Apri haste.it</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           </div>
         </section>
 
@@ -821,7 +848,7 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           <h2 id="allprojects">Progetti e codice</h2>
           <p>Vuoi vedere tutti i progetti, le scelte tecniche e i collegamenti al codice? Ho raccolto i casi studio in una pagina dedicata.</p>
           <div class="actions">
-            <a class="btn" href="/progetti/">Tutti i progetti e le attività</a>
+            <a class="btn" href="/progetti/"><span>Tutti i progetti e le attività</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
           </div>
         </section>
 
@@ -849,8 +876,8 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           </ul>
           <p>Scrivo anche di tecnologia applicata ai problemi concreti delle comunità: servizi digitali, dati aperti, privacy e partecipazione.</p>
           <div class="actions">
-            <a class="btn" href="/articoli/">Leggi gli articoli su tecnologia e pragmatismo civico</a>
-            <a class="btn ghost" href="/progetti/innovazione-digitale/">Innovazione digitale e civic tech</a>
+            <a class="btn" href="/articoli/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Leggi gli articoli su tecnologia e pragmatismo civico</span></a>
+            <a class="btn ghost" href="/progetti/innovazione-digitale/"><span>Innovazione digitale e civic tech</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
           </div>
         </section>
       </div>
@@ -862,8 +889,8 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           <p>Sono <b>Vincenzo Allocca</b> (nome completo Vincenzo Cristiano Allocca), sviluppatore software full-stack e Digital Entrepreneur, studente di Ingegneria Informatica all'Universit&agrave; degli Studi di Napoli Federico II. Mi interessano la progettazione del software, le infrastrutture cloud e l'intelligenza artificiale.</p>
           <p>Fuori dal codice mi occupo di impegno civico. Ho fondato <b>HASTE</b> e ne faccio parte della direzione: con il collettivo realizziamo progetti editoriali indipendenti e percorsi di partecipazione.</p>
           <div class="actions">
-            <a class="btn" href="https://github.com/vincenzoallocca" target="_blank" rel="noopener me">Apri il profilo GitHub</a>
-            <a class="btn ghost" href="https://haste.it/u/vincenzo-allocca" target="_blank" rel="noopener me">Profilo autore su HASTE</a>
+            <a class="btn" href="https://github.com/vincenzoallocca" target="_blank" rel="noopener me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Apri il profilo GitHub</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
+            <a class="btn ghost" href="https://haste.it/u/vincenzo-allocca" target="_blank" rel="noopener me"><span>Profilo autore su HASTE</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           </div>
         </section>
 
@@ -914,7 +941,7 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           <h2 id="pdm">Partito Democratico &ndash; Circolo di Marigliano</h2>
           <p>Componente del Direttivo di circolo, eletto con il rinnovo degli organismi del febbraio 2026.</p>
           <div class="actions">
-            <a class="btn ghost" href="https://www.laprovinciaonline.info/marigliano-il-pd-ha-eletto-nuovo-segretario-e-direttivo/" target="_blank" rel="noopener">Fonte: La Provincia Online, 19 febbraio 2026</a>
+            <a class="btn ghost" href="https://www.laprovinciaonline.info/marigliano-il-pd-ha-eletto-nuovo-segretario-e-direttivo/" target="_blank" rel="noopener"><span>Fonte: La Provincia Online, 19 febbraio 2026</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           </div>
         </section>
         <section class="card" aria-labelledby="mob">
@@ -922,7 +949,7 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           <p>Campagna pubblica e raccolta firme per il potenziamento dei collegamenti di trasporto pubblico sulla tratta Baiano–Napoli, a supporto del diritto allo studio e alla mobilit&agrave; per gli studenti pendolari.</p>
           <p>La petizione &egrave; pubblicata su haste.it: finch&eacute; la linea resta interrotta, chiede una navetta temporanea che colleghi San Vitaliano, Marigliano, Mariglianella e Brusciano alla stazione EAV di Somma Vesuviana.</p>
           <div class="actions">
-            <a class="btn" href="https://haste.it/petizione" target="_blank" rel="noopener">Leggi la petizione su haste.it</a>
+            <a class="btn" href="https://haste.it/petizione" target="_blank" rel="noopener"><span>Leggi la petizione su haste.it</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           </div>
         </section>
         <section class="card" aria-labelledby="vrd">
@@ -941,11 +968,14 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
           <h2 id="ctt" class="panel-h1">Contatti</h2>
           <p>Per un progetto, una collaborazione o una domanda sul mio lavoro, scrivimi dove preferisci.</p>
           <ul class="projects contacts">
-            <li><a href="mailto:vincenzoallocca07@gmail.com"><b>Email</b><span>vincenzoallocca07@gmail.com</span></a></li>
-            <li><a href="https://wa.me/393312925490" target="_blank" rel="noopener"><b>WhatsApp</b><span>+39 331 292 5490</span></a></li>
-            <li><a href="https://www.linkedin.com/in/vincenzocristianoallocca/" target="_blank" rel="noopener me"><b>LinkedIn</b><span>Vincenzo Allocca</span></a></li>
-            <li><a href="https://www.instagram.com/vincenzooallocca/" target="_blank" rel="noopener me"><b>Instagram</b><span>@vincenzooallocca</span></a></li>
-            <li><a href="https://www.facebook.com/profile.php?id=100084588892488" target="_blank" rel="noopener me"><b>Facebook</b><span>Vincenzo Allocca</span></a></li>
+            <li class="c-row">
+              <a href="mailto:vincenzoallocca07@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="c-body"><b>Email</b><span>vincenzoallocca07@gmail.com</span></span></a>
+              <button class="copy-email" id="copy-email" type="button" aria-label="Copia indirizzo email"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg><span>Copia</span></button>
+            </li>
+            <li><a href="https://wa.me/393312925490" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span class="c-body"><b>WhatsApp</b><span>+39 331 292 5490</span></span></a></li>
+            <li><a href="https://www.linkedin.com/in/vincenzocristianoallocca/" target="_blank" rel="noopener me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg><span class="c-body"><b>LinkedIn</b><span>Vincenzo Allocca</span></span></a></li>
+            <li><a href="https://www.instagram.com/vincenzooallocca/" target="_blank" rel="noopener me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="c-body"><b>Instagram</b><span>@vincenzooallocca</span></span></a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=100084588892488" target="_blank" rel="noopener me"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M15 8h-1.5A2.5 2.5 0 0 0 11 10.5V21M9 14h5"/></svg><span class="c-body"><b>Facebook</b><span>Vincenzo Allocca</span></span></a></li>
           </ul>
         </section>
       </div>
@@ -1181,6 +1211,39 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
     toggle(true);
     return 'copy';
   }
+  function burst(){
+    if(reduce||!bumpBtn||!bumpBtn.parentNode)return;
+    var w=document.createElement('span');w.className='bump-burst';w.setAttribute('aria-hidden','true');
+    var cols=['var(--cyan)','var(--accent)','var(--accent2)','#f472b6'];
+    for(var i=0;i<8;i++){
+      var p=document.createElement('span');p.className='bump-p';
+      var ang=(i/8)*Math.PI*2-Math.PI/8,d=34+(i%2)*14;
+      p.style.setProperty('--px',(Math.cos(ang)*d).toFixed(1)+'px');
+      p.style.setProperty('--py',(Math.sin(ang)*d*0.72).toFixed(1)+'px');
+      p.style.setProperty('--pc',cols[i%cols.length]);
+      w.appendChild(p);
+    }
+    bumpBtn.parentNode.appendChild(w);
+    setTimeout(function(){if(w.parentNode)w.parentNode.removeChild(w)},700);
+  }
+  var copyEmailBtn=document.getElementById('copy-email');
+  if(copyEmailBtn){
+    var copyEmailTimer=0,copyDefaultHtml=copyEmailBtn.innerHTML;
+    copyEmailBtn.addEventListener('click',function(){
+      copy('vincenzoallocca07@gmail.com',null,function(ok){
+        if(!ok)return;
+        clearTimeout(copyEmailTimer);
+        copyEmailBtn.setAttribute('data-copied','true');
+        copyEmailBtn.setAttribute('aria-label','Indirizzo email copiato');
+        copyEmailBtn.innerHTML='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg><span>Copiato</span>';
+        copyEmailTimer=setTimeout(function(){
+          copyEmailBtn.removeAttribute('data-copied');
+          copyEmailBtn.setAttribute('aria-label','Copia indirizzo email');
+          copyEmailBtn.innerHTML=copyDefaultHtml;
+        },2500);
+      });
+    });
+  }
   if(bumpBtn&&panel){
     var e=encodeURIComponent;
     panel.querySelector('[data-share="whatsapp"]').href='https://wa.me/?text='+e(message('whatsapp'));
@@ -1217,6 +1280,7 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
         if(j.status==='ok'){
           B.bumped=true;render();
           bumpBtn.classList.remove('pop');void bumpBtn.offsetWidth;bumpBtn.classList.add('pop');
+          burst();
           say('Grazie per il bump! 🚀',7000,'Condividi il portfolio e aiutami a raggiungere nuove persone.',copiedMsg);
         }else if(j.status==='already'){
           B.bumped=true;render();say('Hai già bumpato! ❤️',4000,copiedMsg);
