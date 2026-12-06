@@ -15,6 +15,7 @@ Nessuna di queste attività è stata simulata o data per fatta. Ognuna richiede 
 | R7 | LinkedIn: nome visualizzato | Non verificabile (LinkedIn blocca i client automatici, HTTP 999) | Verificare che il profilo mostri "Vincenzo Cristiano Allocca" o "Vincenzo Allocca" con il link a vincenzoallocca.dev nella sezione Contatti |
 | R8 | ORCID: "Also known as" | Modifica dell'account | Facoltativo: aggiungere "Vincenzo Allocca" come *Other name* (il record ha già il sito e la bio corretti) |
 | R9 | Benchmark AI multi-piattaforma | OpenSEO: 0 crediti; nessun altro accesso a ChatGPT/Gemini/Perplexity | Ricaricare crediti OpenSEO e seguire il protocollo di [GEO-BENCHMARK.md](GEO-BENCHMARK.md) |
+| R11 | **Reinvio della sitemap** in Search Console | Il connettore GSC ha solo lo scope di lettura (HTTP 403 sull'invio) | GSC → Sitemap → `https://vincenzoallocca.dev/sitemap.xml` → Invia (12 URL, `lastmod` aggiornati) |
 | R10 | PageSpeed Insights / CrUX in produzione | Quota pubblica esaurita, nessuna chiave API | Creare una chiave Google Cloud (PageSpeed Insights API) e impostarla come `GOOGLE_API_KEY`, oppure usare pagespeed.web.dev manualmente. Il traffico è troppo basso per avere dati di campo CrUX |
 
 ## Wikidata: valutazione
@@ -51,4 +52,5 @@ Nessun backlink acquistato, nessun profilo creato, nessun messaggio inviato.
 |---|---|---|
 | T1 | Versione inglese `/en/` con hreflang (pubblico e query in inglese) | P3 |
 | T2 | Cloudflare in proxy davanti a GitHub Pages per HSTS, CSP e cache più lunghe (modifica DNS: decisione dell'utente) | P3 |
+| T4 | TBT mobile alto in laboratorio (2–3,7 s su questa macchina, preesistente; 0 in CI): profilare il costo degli effetti vetro (`backdrop-filter`, animazioni) con il pannello Performance e valutarne la riduzione su mobile | P2 |
 | T3 | Link dalle pagine progetto (`/progetti/haste/`) ai nuovi articoli tecnici, quando ci saranno più articoli sullo stesso stack | P3 |
