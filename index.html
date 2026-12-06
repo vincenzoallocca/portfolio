@@ -192,6 +192,15 @@
   font-display:swap;
   src:url('assets/fonts/mona-sans.woff2') format('woff2-variations'),url('assets/fonts/mona-sans.woff2') format('woff2');
 }
+/* Fallback con le metriche di Mona Sans: finché il font non arriva, il testo occupa le stesse righe e lo scambio non sposta il layout (CLS). */
+@font-face{
+  font-family:'Mona Sans Fallback';
+  src:local('Arial'),local('Helvetica'),local('Liberation Sans'),local('Arimo');
+  size-adjust:102%;
+  ascent-override:106.86%;
+  descent-override:31.37%;
+  line-gap-override:0%;
+}
 /* ═════════ VETRO OTTICO: design system ═════════
    Tre livelli di profondità, mai lo stesso trattamento due volte:
    lastra (.glass: pannelli principali) › lente (.feature: un solo progetto in rilievo) › sezioni aperte (linee sottili, niente riquadri).
@@ -210,7 +219,7 @@
   --radius:1.75rem;
   --ease:cubic-bezier(.22,.8,.24,1);
   --spring:cubic-bezier(.34,1.32,.5,1);
-  --font-display:"Mona Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Mona Sans","Mona Sans Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:var(--font-display);
   --display:var(--font-display);
   /* icone di direzione delle righe: interna (chevron) ed esterna (apre altrove) */
