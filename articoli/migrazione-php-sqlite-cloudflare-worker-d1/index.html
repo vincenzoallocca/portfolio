@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Migrare da PHP e SQLite a Workers e D1 | Vincenzo Allocca</title>
+<meta name="description" content="Come ho portato haste.it da un VPS con PHP e SQLite a un solo Cloudflare Worker sul piano gratuito: tabelle FTS5, contatori degli ID, KV al posto di R2.">
+<meta name="theme-color" content="#050816">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/">
+<link rel="alternate" type="application/atom+xml" href="/articoli/feed.xml" title="Articoli di Vincenzo Allocca">
+<meta name="author" content="Vincenzo Cristiano Allocca">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Vincenzo Cristiano Allocca">
+<meta property="og:title" content="Migrare da PHP e SQLite a Workers e D1 | Vincenzo Allocca">
+<meta property="og:description" content="Come ho portato haste.it da un VPS con PHP e SQLite a un solo Cloudflare Worker sul piano gratuito: tabelle FTS5, contatori degli ID, KV al posto di R2.">
+<meta property="og:url" content="https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/">
+<meta property="og:image" content="https://vincenzoallocca.dev/assets/og-migrazione-d1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Migrare da PHP e SQLite a Workers e D1 — articolo tecnico di Vincenzo Cristiano Allocca">
+<meta property="article:published_time" content="2026-12-06T18:30:00+01:00">
+<meta property="article:author" content="https://vincenzoallocca.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Migrare da PHP e SQLite a Workers e D1 | Vincenzo Allocca">
+<meta name="twitter:description" content="Come ho portato haste.it da un VPS con PHP e SQLite a un solo Cloudflare Worker sul piano gratuito: tabelle FTS5, contatori degli ID, KV al posto di R2.">
+<meta name="twitter:image" content="https://vincenzoallocca.dev/assets/og-migrazione-d1.jpg">
+<meta name="twitter:image:alt" content="Migrare da PHP e SQLite a Workers e D1 — articolo tecnico di Vincenzo Cristiano Allocca">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pagina.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://vincenzoallocca.dev/#website",
+      "url": "https://vincenzoallocca.dev/",
+      "name": "Vincenzo Cristiano Allocca"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vincenzoallocca.dev/#person",
+      "name": "Vincenzo Cristiano Allocca",
+      "url": "https://vincenzoallocca.dev/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#webpage",
+      "url": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/",
+      "name": "Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE",
+      "description": "Come ho portato haste.it da un VPS con PHP e SQLite a un solo Cloudflare Worker sul piano gratuito: tabelle FTS5, contatori degli ID, KV al posto di R2.",
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T18:30:00+01:00",
+      "dateModified": "2026-12-06T18:30:00+01:00",
+      "isPartOf": { "@id": "https://vincenzoallocca.dev/#website" },
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "breadcrumb": { "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#breadcrumb" },
+      "mainEntity": { "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#article" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vincenzoallocca.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Articoli", "item": "https://vincenzoallocca.dev/articoli/" },
+        { "@type": "ListItem", "position": 3, "name": "Migrazione da PHP e SQLite a Workers e D1", "item": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#article",
+      "headline": "Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE",
+      "description": "Come ho portato haste.it da un VPS con PHP e SQLite a un solo Cloudflare Worker sul piano gratuito: tabelle FTS5, contatori degli ID, KV al posto di R2.",
+      "image": { "@type": "ImageObject", "url": "https://vincenzoallocca.dev/assets/og-migrazione-d1.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T18:30:00+01:00",
+      "dateModified": "2026-12-06T18:30:00+01:00",
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "publisher": { "@id": "https://vincenzoallocca.dev/#person" },
+      "mainEntityOfPage": { "@id": "https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/#webpage" },
+      "articleSection": "Sviluppo software",
+      "keywords": ["Cloudflare Workers", "Cloudflare D1", "SQLite", "FTS5", "Workers KV", "PHP", "migrazione", "TypeScript"],
+      "about": [
+        { "@type": "Thing", "name": "Cloudflare Workers" },
+        { "@type": "Thing", "name": "Cloudflare D1" }
+      ],
+      "isBasedOn": { "@type": "CreativeWork", "name": "Moving a PHP + SQLite site to one Cloudflare Worker on the free plan: what the D1 import didn't tell me", "url": "https://dev.to/vincenzoallocca/moving-a-php-sqlite-site-to-one-cloudflare-worker-on-the-free-plan-what-the-d1-import-didnt-35cb", "inLanguage": "en", "datePublished": "2026-11-21T15:17:49Z", "author": { "@id": "https://vincenzoallocca.dev/#person" } },
+      "mentions": { "@id": "https://haste.it/#organization" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto principale</a>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/profilo.webp" alt="" width="40" height="40">Vincenzo Allocca</a>
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li><a href="/articoli/">Articoli</a></li><li><span aria-current="page">Migrazione a Workers e D1</span></li></ol></nav>
+  </header>
+  <main id="contenuto" tabindex="-1">
+    <article>
+      <section class="card hero" aria-labelledby="titolo">
+        <p class="note meta-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sviluppo software · 6 dicembre 2026 · 7 minuti di lettura</span></p>
+        <h1 id="titolo">Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE</h1>
+        <p class="lead">Fino a novembre 2026 <a href="https://haste.it/">haste.it</a>, il sito del collettivo che ho fondato in Campania, girava su un VPS con PHP, Nginx e SQLite. Oggi è un solo Cloudflare Worker sul piano gratuito, senza server da amministrare. Questa è la versione italiana dell'<a href="https://dev.to/vincenzoallocca/moving-a-php-sqlite-site-to-one-cloudflare-worker-on-the-free-plan-what-the-d1-import-didnt-35cb">articolo che ho pubblicato su DEV</a>: le parti della migrazione che non erano ovvie.</p>
+      </section>
+<section class="card">
+<h2>Il punto di partenza</h2>
+<p>Il vecchio haste.it era un'applicazione PHP classica: <strong>più di 200 file PHP</strong>, di cui oltre 140 endpoint API, cron di sistema, immagini caricate sul disco della macchina e un server da tenere aggiornato a mano.</p>
+<p>Il sito fa cose molto diverse tra loro: un magazine online, una petizione con dati aperti, un piccolo catalogo con pagamenti Stripe e un portale interno per la redazione. L'obiettivo era semplice da dire: portare tutto su Cloudflare, <strong>restando nel piano gratuito</strong>, senza perdere una funzione o una riga di dati.</p>
+</section>
+<section class="card">
+<h2>Perché un solo Worker invece di 200 file PHP?</h2>
+<p>Pagine ed endpoint sono stati riscritti in TypeScript dentro <strong>un unico Cloudflare Worker</strong>, organizzato in circa 95 moduli. Un solo Worker significa un solo deploy, un solo insieme di binding e un solo posto dove vivono routing, sessioni e intestazioni di sicurezza.</p>
+<p>Il vincolo vero è il limite giornaliero di richieste del piano gratuito. La soluzione è far girare il Worker solo quando serve:</p>
+<ul>
+<li>CSS, JavaScript, font, immagini e tutte le pagine che non leggono il database vengono pre-renderizzati in fase di build e serviti da <strong>Workers Static Assets</strong>: queste richieste non invocano mai il Worker;</li>
+<li>il Worker gestisce solo le pagine dinamiche e l'API.</li>
+</ul>
+<p>La navigazione normale, quindi, quasi non pesa sul limite.</p>
+</section>
+<section class="card">
+<h2>Da SQLite a D1: perché il dump non basta?</h2>
+<p>D1 è SQLite sotto il cofano, quindi mi aspettavo che <code>sqlite3 .dump</code> fosse sufficiente. Non lo era. Ho scritto un piccolo convertitore che trasforma il file SQLite in SQL accettato da D1, per due problemi.</p>
+<h3>1. Le tabelle ombra di FTS5</h3>
+<p>Il magazine usa un indice di ricerca full-text FTS5. Una tabella virtuale FTS5 si appoggia a tabelle interne, dette "ombra" (<code>&lt;nome&gt;_data</code>, <code>&lt;nome&gt;_idx</code>, <code>&lt;nome&gt;_content</code>, <code>&lt;nome&gt;_docsize</code>, <code>&lt;nome&gt;_config</code>), e un dump normale le scrive come tabelle ordinarie. <strong>D1 le rifiuta in importazione.</strong> Il convertitore le salta e, dopo l'importazione, l'indice si ricostruisce dalle tabelle di contenuto reali:</p>
+<pre><code>-- dopo l'importazione, ripopola l'indice full-text
+INSERT INTO articles_fts(articles_fts) VALUES ('rebuild');</code></pre>
+<p class="note">Il nome della tabella è illustrativo; il comando <code>'rebuild'</code> è quello standard di FTS5.</p>
+<h3>2. I contatori degli ID</h3>
+<p>Le tabelle dichiarate con <code>AUTOINCREMENT</code> tengono il contatore in <code>sqlite_sequence</code>. Se i contatori non vengono riportati, le nuove righe possono ricevere identificativi già usati e poi cancellati, e si rompe tutto ciò che conservava un riferimento al vecchio ID. Il convertitore riscrive i contatori esplicitamente dopo i dati.</p>
+<p><strong>La lezione:</strong> "compatibile con SQLite" vuol dire compatibile per le tue query, non per il tuo file.</p>
+</section>
+<section class="card">
+<h2>Perché KV e non R2 per le immagini?</h2>
+<p>R2 è il posto naturale per i file caricati dalla redazione, ma per attivarlo serve una carta di pagamento anche nel piano gratuito. Workers KV no. Per i nostri volumi (immagini editoriali, non contenuti caricati dagli utenti su larga scala) KV basta: gli upload stanno in KV e li serve il Worker.</p>
+</section>
+<section class="card">
+<h2>Cron senza server</h2>
+<p>Il vecchio crontab è diventato due <strong>Cron Trigger</strong> sullo stesso Worker:</p>
+<ul>
+<li>ogni 30 minuti, la sincronizzazione del feed di notizie mostrato sul sito;</li>
+<li>ogni notte, la cancellazione delle sessioni scadute e delle voci di rate limiting.</li>
+</ul>
+<p>Stesso codice, stessi binding, nessun servizio in più.</p>
+</section>
+<section class="card">
+<h2>Un solo indirizzo</h2>
+<p>Un Worker è raggiungibile di default anche su un sottodominio <code>*.workers.dev</code>, e i deploy di anteprima hanno URL propri. Li ho disattivati entrambi: il sito esiste solo su haste.it e i motori di ricerca non vedono copie duplicate.</p>
+<pre><code>// wrangler.jsonc (estratto)
+{
+  "workers_dev": false,
+  "preview_urls": false
+}</code></pre>
+</section>
+<section class="card">
+<h2>Test e intestazioni di sicurezza</h2>
+<p>Il Worker ha test automatici con <strong>Vitest</strong> (sicurezza, validazione degli input, accesso al database) e il controllo dei tipi di TypeScript. La build minifica CSS e JavaScript e li versiona con un hash del contenuto, così i browser li tengono in cache a lungo senza mai servire un file vecchio.</p>
+<p>Ogni risposta porta HSTS, una Content-Security-Policy che ammette gli script tramite un nonce generato a ogni richiesta, <code>frame-ancestors</code> contro l'incorporamento e una Referrer-Policy restrittiva. Chiunque può verificarle ispezionando le intestazioni di haste.it.</p>
+</section>
+<section class="card">
+<h2>Cosa direi a me stesso prima di iniziare</h2>
+<ul>
+<li>Controlla cosa il piano gratuito <em>richiede</em>, non solo cosa <em>permette</em>: il requisito della carta per R2 ha cambiato il progetto dello storage.</li>
+<li>Porta prima i file statici fuori dal Worker: cambia quanto margine resta per tutto il resto.</li>
+<li>Scrivi presto il convertitore del database e provalo più volte su una copia dei dati di produzione: i problemi di FTS5 e dei contatori emergono solo con dati reali.</li>
+</ul>
+<p>A migrazione completata, il codice PHP e la configurazione del VPS sono stati rimossi dal repository.</p>
+</section>
+      <section class="card" aria-labelledby="fonti">
+        <h2 id="fonti">Fonti e riferimenti</h2>
+        <ul class="refs"><li><a href="https://dev.to/vincenzoallocca/moving-a-php-sqlite-site-to-one-cloudflare-worker-on-the-free-plan-what-the-d1-import-didnt-35cb" target="_blank" rel="noopener">Articolo originale su DEV (in inglese, 21 novembre 2026)</a></li>
+<li><a href="https://developers.cloudflare.com/d1/best-practices/import-export-data/" target="_blank" rel="noopener">Cloudflare D1 — importare ed esportare dati</a></li>
+<li><a href="https://www.sqlite.org/fts5.html" target="_blank" rel="noopener">SQLite — FTS5</a></li>
+<li><a href="https://developers.cloudflare.com/workers/static-assets/" target="_blank" rel="noopener">Cloudflare — Workers Static Assets</a></li>
+<li><a href="/progetti/haste/">Caso studio HASTE Collective</a></li></ul>
+        <p class="note">Numeri e scelte vengono dalla migrazione di haste.it, completata nel novembre 2026. Il codice di haste.it non è pubblico.</p>
+      </section>
+      <section class="card" aria-labelledby="continua">
+        <h2 id="continua">Continua a leggere</h2>
+        <div class="actions">
+          <a class="btn" href="/articoli/contatore-cloudflare-workers-d1/"><span>Un contatore senza login su Workers e D1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/progetti/haste/"><span>Caso studio HASTE</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/progetti/"><span>Tutti i progetti</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/articoli/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Tutti gli articoli</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <nav aria-label="Link del sito"><ul><li><a href="/">Portfolio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/#contatti">Contatti</a></li><li><a href="https://github.com/vincenzoallocca" rel="noopener me">GitHub</a></li></ul></nav>
+    <p>Vincenzo Cristiano Allocca · Software Developer e fondatore di HASTE</p>
+  </footer>
+</div>
+<script data-goatcounter="https://vincenzoallocca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
