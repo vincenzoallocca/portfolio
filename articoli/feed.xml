@@ -3,7 +3,7 @@
   <id>https://vincenzoallocca.dev/articoli/</id>
   <title>Articoli su sviluppo software e civic tech — Vincenzo Cristiano Allocca</title>
   <subtitle>Articoli tecnici su Cloudflare Workers, D1 e automazione, e approfondimenti su civic tech, dati aperti e partecipazione.</subtitle>
-  <updated>2026-12-06T19:30:00+01:00</updated>
+  <updated>2026-12-06T20:00:00+01:00</updated>
   <link rel="self" type="application/atom+xml" href="https://vincenzoallocca.dev/articoli/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/"/>
   <author>
@@ -42,7 +42,7 @@
     <title>Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo</title>
     <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/"/>
     <published>2026-12-06T01:00:00+01:00</published>
-    <updated>2026-12-06T01:00:00+01:00</updated>
+    <updated>2026-12-06T20:00:00+01:00</updated>
     <category term="Sviluppo software"/>
     <summary>Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.</summary>
   </entry>
@@ -60,7 +60,7 @@
     <title>Dati aperti e privacy: la trasparenza non è pubblicare tutto</title>
     <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/dati-aperti-privacy-partecipazione/"/>
     <published>2026-11-27T16:00:00+01:00</published>
-    <updated>2026-12-03T20:15:00+01:00</updated>
+    <updated>2026-12-06T20:00:00+01:00</updated>
     <category term="Dati aperti"/>
     <summary>Pubblicare dati civici utili senza esporre le persone: come progettare trasparenza, aggregazione e minimizzazione GDPR nelle iniziative digitali.</summary>
   </entry>
@@ -69,7 +69,7 @@
     <title>Mobilità quotidiana: trasformare un disservizio in una richiesta verificabile</title>
     <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/mobilita-partecipazione-dati/"/>
     <published>2026-11-27T16:00:00+01:00</published>
-    <updated>2026-12-03T20:15:00+01:00</updated>
+    <updated>2026-12-06T20:00:00+01:00</updated>
     <category term="Mobilità e territorio"/>
     <summary>Come documentare un disservizio di mobilità quotidiana e trasformarlo in una richiesta civica verificabile con fonti, dati e aggiornamenti.</summary>
   </entry>
