@@ -218,7 +218,7 @@
   --hair:rgba(196,214,255,.13);
   --radius:1.75rem;
   --ease:cubic-bezier(.22,.8,.24,1);
-  --spring:cubic-bezier(.34,1.32,.5,1);
+  --spring:cubic-bezier(.16,1,.3,1); /* ease-out esponenziale: risposta rapida, nessun rimbalzo oltre la posizione finale */
   --font-display:"Mona Sans","Mona Sans Fallback",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --font-body:var(--font-display);
   --display:var(--font-display);
@@ -368,7 +368,7 @@ html[data-lite] .glass{animation:none}
 }
 .avatar img{display:block;width:6rem;height:6rem;border-radius:50%;object-fit:cover;border:3px solid rgba(5,8,22,.9)}
 .nick{font-family:var(--display);font-size:1.05rem;font-stretch:112%;max-width:100%;overflow-wrap:anywhere;text-align:center;font-weight:740;letter-spacing:-.02em;color:#fff}
-.quote{font-family:var(--font-body);font-size:.82rem;font-weight:500;color:var(--text-secondary);text-align:center;line-height:1.4;letter-spacing:-.003em}
+.quote{font-family:var(--font-body);font-size:.82rem;font-weight:500;color:var(--text-secondary);text-align:center;line-height:1.4;letter-spacing:-.003em;text-wrap:balance}
 hr{width:100%;border:0;height:1px;background:linear-gradient(90deg,transparent,rgba(140,194,255,.28) 35%,rgba(169,155,255,.32) 65%,transparent)}
 nav{width:100%}
 nav ul{position:relative;display:flex;flex-direction:column;gap:.25rem}

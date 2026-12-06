@@ -26,6 +26,33 @@
         ],
         "createdAt": "2026-12-02T11:14:49.207Z",
         "reason": "user confirmed (2026-12-02): 'Mantieni violet/cyan, Mona Sans, glow, glass e sfere 3D'; glows are part of the glass identity in PRODUCT.md"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "scripts/og/contatore-workers.html"
+        ],
+        "createdAt": "2026-12-06T00:43:56.118Z",
+        "reason": "Claude: OG image template that reuses the shared scripts/og/og.css orb style of the 10 existing OG templates; not site UI"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "scripts/og/controlli-seo.html"
+        ],
+        "createdAt": "2026-12-06T00:43:56.211Z",
+        "reason": "Claude: OG image template that reuses the shared scripts/og/og.css orb style of the 10 existing OG templates; not site UI"
+      },
+      {
+        "rule": "undersized-ui-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-06T00:43:56.305Z",
+        "reason": "Claude: L853 .h1-mid is font-size .34em of the h1 clamp(2.4rem,…), so 13px at minimum (measured ~27px on desktop); the hook resolves em against 16px"
       }
     ]
   }
