@@ -20,6 +20,7 @@
 
 ## Articoli tecnici (sul sito)
 
+- [Quanto mi vedono i motori AI? Un benchmark su un portfolio personale](https://vincenzoallocca.dev/articoli/visibilita-motori-ai-benchmark/): benchmark del 6/12/2026 con Limelit su 12 domande e 5 motori AI; 6 menzioni su 27 risposte valide alle domande senza nome, fonti più citate, falso positivo dovuto all'omonimo docente di geologia
 - [Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE](https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/): come haste.it è passato da un VPS con PHP e SQLite a un solo Worker sul piano gratuito; tabelle ombra FTS5 rifiutate da D1, contatori AUTOINCREMENT, Workers KV al posto di R2, Cron Trigger
 - [Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo](https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/): il Worker del pulsante BUMP! del portfolio, con cookie firmati HMAC, token con età minima, una sola INSERT atomica su D1 e conservazione limitata degli hash di IP e User-Agent; codice in https://github.com/vincenzoallocca/portfolio/tree/main/bump
 - [Controlli SEO automatici per un sito statico su GitHub Actions](https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/): lo script Node senza dipendenze che verifica canonical, JSON-LD, sitemap, llms.txt e identità a ogni push, con html-validate, lychee, Lighthouse CI e IndexNow

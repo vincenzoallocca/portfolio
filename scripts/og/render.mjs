@@ -38,6 +38,7 @@ const JOBS = [
   { template: 'contatore-workers.html', out: 'assets/og-contatore-workers.jpg' },
   { template: 'controlli-seo.html', out: 'assets/og-controlli-seo.jpg' },
   { template: 'migrazione-d1.html', out: 'assets/og-migrazione-d1.jpg' },
+  { template: 'benchmark-ai.html', out: 'assets/og-benchmark-ai.jpg' },
 ];
 // Argomenti opzionali: rigenera solo i modelli indicati (es. `render.mjs controlli-seo`).
 const ONLY = process.argv.slice(2);
