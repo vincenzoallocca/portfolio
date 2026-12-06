@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Controlli SEO in CI per un sito statico | Vincenzo Allocca</title>
+<meta name="description" content="Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.">
+<meta name="theme-color" content="#050816">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/">
+<link rel="alternate" type="application/atom+xml" href="/articoli/feed.xml" title="Articoli di Vincenzo Allocca">
+<meta name="author" content="Vincenzo Cristiano Allocca">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Vincenzo Cristiano Allocca">
+<meta property="og:title" content="Controlli SEO in CI per un sito statico | Vincenzo Allocca">
+<meta property="og:description" content="Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.">
+<meta property="og:url" content="https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/">
+<meta property="og:image" content="https://vincenzoallocca.dev/assets/og-controlli-seo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Controlli SEO in CI per un sito statico — articolo tecnico di Vincenzo Cristiano Allocca">
+<meta property="article:published_time" content="2026-12-06T01:30:00+01:00">
+<meta property="article:author" content="https://vincenzoallocca.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Controlli SEO in CI per un sito statico | Vincenzo Allocca">
+<meta name="twitter:description" content="Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.">
+<meta name="twitter:image" content="https://vincenzoallocca.dev/assets/og-controlli-seo.jpg">
+<meta name="twitter:image:alt" content="Controlli SEO in CI per un sito statico — articolo tecnico di Vincenzo Cristiano Allocca">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pagina.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://vincenzoallocca.dev/#website",
+      "url": "https://vincenzoallocca.dev/",
+      "name": "Vincenzo Cristiano Allocca"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vincenzoallocca.dev/#person",
+      "name": "Vincenzo Cristiano Allocca",
+      "url": "https://vincenzoallocca.dev/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#webpage",
+      "url": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/",
+      "name": "Controlli SEO automatici per un sito statico su GitHub Actions",
+      "description": "Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.",
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T01:30:00+01:00",
+      "dateModified": "2026-12-06T01:30:00+01:00",
+      "isPartOf": { "@id": "https://vincenzoallocca.dev/#website" },
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "breadcrumb": { "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#breadcrumb" },
+      "mainEntity": { "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#article" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vincenzoallocca.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Articoli", "item": "https://vincenzoallocca.dev/articoli/" },
+        { "@type": "ListItem", "position": 3, "name": "Controlli SEO automatici per un sito statico", "item": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#article",
+      "headline": "Controlli SEO automatici per un sito statico su GitHub Actions",
+      "description": "Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.",
+      "image": { "@type": "ImageObject", "url": "https://vincenzoallocca.dev/assets/og-controlli-seo.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T01:30:00+01:00",
+      "dateModified": "2026-12-06T01:30:00+01:00",
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "publisher": { "@id": "https://vincenzoallocca.dev/#person" },
+      "mainEntityOfPage": { "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#webpage" },
+      "articleSection": "Sviluppo software",
+      "keywords": ["SEO tecnica", "GitHub Actions", "GitHub Pages", "Lighthouse CI", "JSON-LD", "IndexNow", "Node.js"],
+      "isBasedOn": { "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#codice" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/#codice",
+      "name": "seo-check.mjs",
+      "description": "Script Node.js senza dipendenze che controlla metadati, canonical, JSON-LD, sitemap, robots.txt, llms.txt e link interni del portfolio.",
+      "codeRepository": "https://github.com/vincenzoallocca/portfolio/blob/main/scripts/seo-check.mjs",
+      "programmingLanguage": "JavaScript",
+      "runtimePlatform": "Node.js",
+      "author": { "@id": "https://vincenzoallocca.dev/#person" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto principale</a>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/profilo.webp" alt="" width="40" height="40">Vincenzo Allocca</a>
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li><a href="/articoli/">Articoli</a></li><li><span aria-current="page">Controlli SEO in CI</span></li></ol></nav>
+  </header>
+  <main id="contenuto" tabindex="-1">
+    <article>
+      <section class="card hero" aria-labelledby="titolo">
+        <p class="note meta-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sviluppo software · 6 dicembre 2026 · 8 minuti di lettura</span></p>
+        <h1 id="titolo">Controlli SEO automatici per un sito statico su GitHub Actions</h1>
+        <p class="lead">Il mio portfolio è HTML scritto a mano, pubblicato su GitHub Pages, senza framework né build. È veloce e semplice, ma non ha nessuno che controlli al posto mio canonical, dati strutturati o sitemap. Per questo ogni push passa da una serie di controlli automatici: errori che bloccano, avvisi che no. Ecco come sono organizzati e perché.</p>
+      </section>
+<section class="card">
+<h2>Perché un sito statico ha bisogno di test SEO</h2>
+<p>Con un generatore di siti molte cose sono garantite dal template: ogni pagina ha un canonical, la sitemap si rigenera da sola. Scrivendo l'HTML a mano, ogni pagina è un'occasione per sbagliare in modo silenzioso: un canonical copiato dalla pagina precedente, una data nel JSON-LD senza fuso orario, una pagina nuova dimenticata nella sitemap. Nessuno di questi errori rompe la pagina nel browser, quindi nessuno se ne accorge, finché Search Console non lo segnala settimane dopo.</p>
+<p>L'obiettivo dei controlli è spostare quella scoperta dal "settimane dopo" al "prima del merge".</p>
+</section>
+<section class="card">
+<h2>Lo schema: quattro job, due livelli di gravità</h2>
+<p>Il workflow <code>SEO quality</code> gira a ogni push su <code>main</code>, a ogni pull request e ogni lunedì mattina:</p>
+<ul>
+<li><strong>Controlli statici</strong> con uno script Node senza dipendenze (<code>scripts/seo-check.mjs</code>): bloccante;</li>
+<li><strong>validazione HTML</strong> con <code>html-validate</code> e la configurazione <code>recommended</code>: bloccante;</li>
+<li><strong>link esterni</strong> con <code>lychee</code>: solo avviso, perché un sito terzo può essere giù per motivi che non dipendono da me;</li>
+<li><strong>Lighthouse CI</strong> su sei URL, tre esecuzioni ciascuno: bloccante su SEO, accessibilità e layout shift, avviso su performance.</li>
+</ul>
+<p>La distinzione tra errore e avviso è la parte più importante del sistema. Un controllo che fallisce per motivi esterni insegna a ignorare la CI rossa; per questo ciò che non controllo (un link esterno, la variabilità di Lighthouse sul punteggio performance) non blocca mai.</p>
+</section>
+<section class="card">
+<h2>Lo script senza dipendenze</h2>
+<p>Il sito è HTML che scrivo io: non devo analizzare pagine arbitrarie del web. Per questo bastano espressioni regolari e le API di Node (<code>node:fs</code>, <code>node:path</code>, <code>node:child_process</code>), senza installare un parser. Lo script attraversa le cartelle, ricava l'URL di ogni pagina dal percorso del file (<code>progetti/haste/index.html</code> → <code>/progetti/haste/</code>) e per ognuna verifica:</p>
+<ul>
+<li><strong>metadati di base:</strong> doctype, <code>lang</code>, charset, viewport, title (avviso oltre 60 caratteri, errore oltre 70), meta description (70–160 caratteri), un solo H1;</li>
+<li><strong>canonical:</strong> deve coincidere con l'URL atteso dal percorso del file, e <code>og:url</code> deve coincidere con il canonical;</li>
+<li><strong>immagini:</strong> <code>alt</code> obbligatorio, <code>width</code>/<code>height</code> per evitare layout shift, nessuna immagine social che punti a un file inesistente o a un URL di CDN con scadenza;</li>
+<li><strong>link interni e ancore:</strong> ogni <code>href</code> relativo deve portare a una pagina o a un file esistente, ogni <code>#ancora</code> a un <code>id</code> presente;</li>
+<li><strong>script inline:</strong> vengono compilati con <code>new Function()</code>, perché un errore di sintassi in uno <code>&lt;script&gt;</code> inline non lo vede nessun validatore HTML.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Dati strutturati: coerenza tra pagine, non solo sintassi</h2>
+<p>Il JSON-LD di ogni pagina viene interpretato con <code>JSON.parse</code>, ma la sintassi è la parte facile. I controlli più utili riguardano la coerenza del grafo:</p>
+<ul>
+<li>ogni riferimento <code>{"@id": …}</code> verso il dominio deve puntare a un nodo definito da qualche parte;</li>
+<li>lo stesso <code>@id</code> deve avere <strong>lo stesso nome e lo stesso tipo su tutte le pagine</strong>: se la persona si chiama in un modo nella home e in un altro in un articolo, è un errore;</li>
+<li>le date di <code>Article</code> e delle pagine devono essere DateTime ISO 8601 <strong>con fuso orario</strong>, con un controllo che il giorno esista davvero (niente 31 novembre) e che <code>dateModified</code> non preceda <code>datePublished</code>;</li>
+<li>una citazione di stampa esterna non può essere modellata come <code>Article</code> del sito: deve essere un <code>WebPage</code> o un <code>CreativeWork</code>;</li>
+<li>le posizioni dei <code>BreadcrumbList</code> devono essere sequenziali.</li>
+</ul>
+<pre><code>// stessi @id: name e tipo devono coincidere ovunque
+for (const [id, list] of defined) {
+  const names = new Set(list.map((x) =&gt; x.node.name).filter(Boolean));
+  if (names.size &gt; 1) err('JSON-LD', `@id ${id} ha nomi diversi tra le pagine: ${[...names].join(' / ')}`);
+}</code></pre>
+</section>
+<section class="card">
+<h2>Sitemap, robots, feed e llms.txt</h2>
+<p>La sitemap non si scrive a mano: <code>node scripts/seo-check.mjs --write-sitemap</code> la rigenera dalle pagine indicizzabili, con il <code>lastmod</code> preso dalla data dell'ultimo commit che ha toccato ciascun file (<code>git log -1 --format=%cs</code>). In CI un job la rigenera e confronta il risultato con quella committata: se differiscono, avviso.</p>
+<p>Poi i controlli incrociati:</p>
+<ul>
+<li>ogni pagina indicizzabile è nella sitemap, nessuna pagina <code>noindex</code> o non canonica ci finisce;</li>
+<li><code>robots.txt</code> contiene solo direttive note, dichiara la sitemap assoluta e non blocca pagine indicizzabili;</li>
+<li>ogni articolo compare nel feed Atom;</li>
+<li><code>llms.txt</code> elenca tutte le pagine indicizzabili;</li>
+<li>nessuna pagina indicizzabile è <strong>orfana</strong>: deve ricevere almeno un link interno da un'altra pagina, perché una pagina raggiungibile solo dalla sitemap è anche la più lenta a essere scoperta.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Test di regressione per l'identità</h2>
+<p>Un caso particolare: esiste un omonimo, un docente universitario che si occupa di tutt'altro. Avevo appena reso esplicita la distinzione nel sito (nome completo nell'H1, descrizione basata sul lavoro e non sull'università, identificativo ORCID), e volevo che una modifica futura non la cancellasse per sbaglio. Così lo script ora verifica che:</p>
+<ul>
+<li>l'H1 della home sia il nome completo e il title inizi con quello;</li>
+<li>il nodo <code>Person</code> abbia la forma breve del nome tra gli <code>alternateName</code>, l'ORCID come <code>PropertyValue</code>, il profilo GitHub in <code>sameAs</code>;</li>
+<li>la <code>disambiguatingDescription</code> non usi l'università come tratto distintivo, perché è condivisa con l'omonimo;</li>
+<li>l'immagine del profilo esista, sia almeno di 400 px e abbia le dimensioni dichiarate nel JSON-LD (lette direttamente dall'intestazione del file WebP);</li>
+<li>un ruolo che avevo deciso di eliminare non ricompaia in nessuna pagina.</li>
+</ul>
+<p>Sono controlli molto specifici per questo sito, ed è il loro pregio: trasformano una decisione presa una volta in una regola che la CI ricorda per me.</p>
+</section>
+<section class="card">
+<h2>Pubblicare solo ciò che è pubblico</h2>
+<p>Il repository contiene anche documentazione interna, script e il codice di un Worker Cloudflare. Il workflow di deploy non pubblica la cartella intera: copia in <code>_site</code> solo un elenco esplicito di file e cartelle, poi fallisce se nella cartella pubblicata trova file <code>.md</code>, <code>.mjs</code>, <code>.ts</code>, <code>package.json</code>, configurazioni di Wrangler o <code>node_modules</code>. Una lista di inclusione è più sicura di una di esclusione: un file nuovo resta privato finché non decido il contrario.</p>
+<p>Dopo il deploy, un job separato confronta i commit del push e invia a <strong>IndexNow</strong> solo gli URL delle pagine pubbliche modificate. La chiave è un file di testo alla radice del sito, quindi pubblica per definizione. Il job non blocca mai il deploy: se il servizio risponde male, resta un avviso nel log.</p>
+</section>
+<section class="card">
+<h2>Lighthouse CI senza falsi allarmi</h2>
+<p>Lighthouse gira su sei URL rappresentativi, servendo la cartella del repository come sito statico, con tre esecuzioni per URL per assorbire la variabilità. Le soglie sono divise così:</p>
+<ul>
+<li><strong>errore:</strong> SEO al 100%, accessibilità almeno al 95%, CLS sotto 0,1;</li>
+<li><strong>avviso:</strong> performance sotto 90, LCP oltre 2,5 s, Total Blocking Time oltre 300 ms, JavaScript oltre 60 KB, peso totale oltre 250 KB.</li>
+</ul>
+<p>Il punteggio performance su una macchina condivisa di GitHub Actions oscilla da un'esecuzione all'altra: renderlo bloccante significherebbe rilanciare la CI finché non passa. I report completi restano disponibili come artefatto per 14 giorni.</p>
+</section>
+<section class="card">
+<h2>Cosa resta fuori</h2>
+<p>Nessuno di questi controlli dice se una pagina si posizionerà, o se un motore di ricerca la indicizzerà davvero: lo dicono Search Console e il tempo. Quello che fanno è più modesto e più affidabile: garantiscono che, quando un crawler arriva, trovi pagine coerenti tra loro, con metadati corretti e senza errori che avrei potuto evitare.</p>
+</section>
+      <section class="card" aria-labelledby="fonti">
+        <h2 id="fonti">Codice e riferimenti</h2>
+        <ul><li><a href="https://github.com/vincenzoallocca/portfolio/blob/main/scripts/seo-check.mjs" target="_blank" rel="noopener">Lo script <code>seo-check.mjs</code> su GitHub</a></li>
+<li><a href="https://github.com/vincenzoallocca/portfolio/tree/main/.github/workflows" target="_blank" rel="noopener">I workflow GitHub Actions del portfolio</a></li>
+<li><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data" target="_blank" rel="noopener">Google Search Central — introduzione ai dati strutturati</a></li>
+<li><a href="https://www.indexnow.org/documentation" target="_blank" rel="noopener">IndexNow — documentazione</a></li>
+<li><a href="https://github.com/GoogleChrome/lighthouse-ci" target="_blank" rel="noopener">Lighthouse CI</a></li></ul>
+        <p class="note">Le regole descritte corrispondono allo script e ai workflow presenti nel repository pubblico alla data di pubblicazione.</p>
+      </section>
+      <section class="card" aria-labelledby="continua">
+        <h2 id="continua">Continua a leggere</h2>
+        <div class="actions">
+          <a class="btn" href="/articoli/contatore-cloudflare-workers-d1/"><span>Un contatore su Workers e D1</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/progetti/"><span>Tutti i progetti</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/articoli/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Tutti gli articoli</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <nav aria-label="Link del sito"><ul><li><a href="/">Portfolio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/#contatti">Contatti</a></li><li><a href="https://github.com/vincenzoallocca" rel="noopener me">GitHub</a></li></ul></nav>
+    <p>Vincenzo Cristiano Allocca · Software Developer e fondatore di HASTE</p>
+  </footer>
+</div>
+<script data-goatcounter="https://vincenzoallocca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

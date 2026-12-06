@@ -20,7 +20,7 @@ const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'docs', 'scripts']
 const SKIP_ROOT_DIRS = new Set(['tools', '.lighthouseci']);
 // Immagini da dichiarare nella sitemap (estensione image di Google), per percorso.
 const SITEMAP_IMAGES = {
-  '/': ['/assets/profilo.webp'],
+  '/': ['/assets/profilo-460.webp'],
   '/progetti/nemici-miei/': ['/assets/nemici-miei-1200.webp'],
   '/progetti/fridays-for-future/': ['/assets/fridays-for-future.webp'],
 };
@@ -411,6 +411,105 @@ else {
     const hit = disallow.find((d) => p.path.startsWith(d));
     if (hit) err('robots.txt', `pagina indicizzabile bloccata da "Disallow: ${hit}": ${p.path}`);
   }
+}
+
+// ── identità e disambiguazione (regressioni del ciclo SEO/GEO 2026-12) ──
+// Il sito rappresenta Vincenzo Cristiano Allocca, sviluppatore software. Esiste un omonimo
+// (docente di idrogeologia) nella stessa università: l'università non deve essere il tratto
+// distintivo principale, e ruoli generici come "Digital Entrepreneur" non devono tornare.
+const FULL_NAME = 'Vincenzo Cristiano Allocca';
+const SHORT_NAME = 'Vincenzo Allocca';
+const PERSON_ID = `${ORIGIN}/#person`;
+const BANNED_ROLES = [/digital entrepreneur/i];
+
+function webpSize(file) {
+  // Legge larghezza e altezza da un file WebP (VP8, VP8L, VP8X) senza dipendenze.
+  const b = readFileSync(file);
+  if (b.toString('ascii', 0, 4) !== 'RIFF' || b.toString('ascii', 8, 12) !== 'WEBP') return null;
+  const chunk = b.toString('ascii', 12, 16);
+  if (chunk === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (chunk === 'VP8L') {
+    const bits = b.readUInt32LE(21);
+    return { w: (bits & 0x3fff) + 1, h: ((bits >> 14) & 0x3fff) + 1 };
+  }
+  if (chunk === 'VP8 ') return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+  return null;
+}
+
+const home = byPath.get('/');
+if (!home) err('index.html', 'home mancante');
+else {
+  const h1Text = decode((home.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  if (h1Text !== FULL_NAME) err('index.html', `H1 della home "${h1Text}": atteso il nome completo "${FULL_NAME}"`);
+  if (!home.title.startsWith(FULL_NAME)) err('index.html', `il title della home deve iniziare con "${FULL_NAME}"`);
+  const person = graphNodes.find((x) => x.page === home && x.node['@id'] === PERSON_ID)?.node;
+  if (!person) err('index.html', 'nodo Person completo mancante nella home');
+  else {
+    const alt = [].concat(person.alternateName || []);
+    if (!alt.includes(SHORT_NAME)) err('index.html', `Person.alternateName deve includere "${SHORT_NAME}"`);
+    const ids = [].concat(person.identifier || []);
+    if (!ids.some((i) => i && i.propertyID === 'ORCID' && /^https:\/\/orcid\.org\/\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(i.url || ''))) {
+      err('index.html', 'Person.identifier ORCID (PropertyValue con url orcid.org) mancante');
+    }
+    if (!person.disambiguatingDescription) err('index.html', 'Person.disambiguatingDescription mancante');
+    else if (/federico ii/i.test(person.disambiguatingDescription)) {
+      err('index.html', 'disambiguatingDescription non deve usare l\'università come tratto distintivo (è condivisa con l\'omonimo)');
+    }
+    if (!(person.sameAs || []).includes('https://github.com/vincenzoallocca')) err('index.html', 'Person.sameAs deve includere il profilo GitHub');
+    const imgRef = person.image && person.image['@id'];
+    const imgNode = graphNodes.find((x) => x.page === home && x.node['@id'] === imgRef)?.node;
+    const imgUrl = imgNode?.contentUrl || imgNode?.url || (typeof person.image === 'string' ? person.image : null);
+    if (!imgUrl || !imgUrl.startsWith(ORIGIN + '/')) err('index.html', 'immagine del Person mancante o esterna');
+    else {
+      const f = join(ROOT, imgUrl.slice(ORIGIN.length + 1));
+      const size = existsSync(f) && f.endsWith('.webp') ? webpSize(f) : null;
+      if (!existsSync(f)) err('index.html', `immagine del Person inesistente: ${imgUrl}`);
+      else if (size && (size.w < 400 || size.h < 400)) err('index.html', `immagine del Person troppo piccola (${size.w}×${size.h}, minimo 400 px)`);
+      else if (size && imgNode && (imgNode.width !== size.w || imgNode.height !== size.h)) {
+        err('index.html', `ImageObject dichiara ${imgNode.width}×${imgNode.height} ma il file è ${size.w}×${size.h}`);
+      }
+    }
+  }
+}
+for (const p of indexable) {
+  for (const re of BANNED_ROLES) if (re.test(p.html)) err(rel(p.file), `ruolo non più valido nel sito: ${re}`);
+  if (!p.text.includes(FULL_NAME)) err(rel(p.file), `il nome completo "${FULL_NAME}" non compare nel testo visibile`);
+}
+
+// ── llms.txt: deve descrivere la stessa identità e coprire tutte le pagine indicizzabili ──
+const llmsFile = join(ROOT, 'llms.txt');
+if (!existsSync(llmsFile)) err('llms.txt', 'file mancante');
+else {
+  const llms = readFileSync(llmsFile, 'utf8');
+  if (!llms.startsWith(`# ${FULL_NAME}`)) err('llms.txt', `la prima riga deve essere "# ${FULL_NAME}"`);
+  for (const re of BANNED_ROLES) if (re.test(llms)) err('llms.txt', `ruolo non più valido: ${re}`);
+  for (const p of indexable) {
+    if (!llms.includes(`(${ORIGIN}${p.path})`)) err('llms.txt', `pagina indicizzabile non elencata: ${ORIGIN}${p.path}`);
+  }
+}
+
+// ── pagine orfane: ogni pagina indicizzabile (tranne la home) deve ricevere un link interno ──
+const linkedPaths = new Set();
+for (const p of pages) {
+  for (const m of p.html.matchAll(/<a\b[^>]*\shref\s*=\s*"([^"#]*)(?:#[^"]*)?"/gi)) {
+    const href = decode(m[1]);
+    if (!href || /^(https?:|mailto:|tel:)/i.test(href)) continue;
+    const target = posix.normalize(href.startsWith('/') ? href : posix.join(posix.dirname(p.path + 'x'), href));
+    if (target !== p.path) linkedPaths.add(target);
+  }
+}
+for (const p of indexable) {
+  if (p.path !== '/' && !linkedPaths.has(p.path)) err(rel(p.file), 'pagina orfana: nessun link interno da altre pagine');
+}
+
+// ── IndexNow: chiave servita alla radice e pubblicata dal workflow Pages ──
+const indexNowKeys = readdirSync(ROOT).filter((n) => /^[0-9a-f]{32}\.txt$/.test(n));
+if (indexNowKeys.length !== 1) err('IndexNow', `attesa una chiave <32 hex>.txt in radice, trovate ${indexNowKeys.length}`);
+else {
+  const keyFile = indexNowKeys[0];
+  if (readFileSync(join(ROOT, keyFile), 'utf8').trim() !== keyFile.slice(0, -4)) err(keyFile, 'il contenuto deve coincidere con il nome del file');
+  const pagesYml = join(ROOT, '.github', 'workflows', 'pages.yml');
+  if (existsSync(pagesYml) && !readFileSync(pagesYml, 'utf8').includes(keyFile)) err('pages.yml', `chiave IndexNow ${keyFile} non pubblicata`);
 }
 
 // ── report ──────────────────────────────────────────────────────────────

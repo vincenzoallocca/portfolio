@@ -1,15 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="it">
   <id>https://vincenzoallocca.dev/articoli/</id>
-  <title>Articoli su tecnologia e pragmatismo civico — Vincenzo Allocca</title>
-  <subtitle>Approfondimenti su civic tech, servizi digitali, dati aperti, privacy e partecipazione.</subtitle>
-  <updated>2026-12-03T20:15:00+01:00</updated>
+  <title>Articoli su sviluppo software e civic tech — Vincenzo Cristiano Allocca</title>
+  <subtitle>Articoli tecnici su Cloudflare Workers, D1 e automazione, e approfondimenti su civic tech, dati aperti e partecipazione.</subtitle>
+  <updated>2026-12-06T01:30:00+01:00</updated>
   <link rel="self" type="application/atom+xml" href="https://vincenzoallocca.dev/articoli/feed.xml"/>
   <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/"/>
   <author>
-    <name>Vincenzo Allocca</name>
+    <name>Vincenzo Cristiano Allocca</name>
     <uri>https://vincenzoallocca.dev/</uri>
   </author>
+  <entry>
+    <id>https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/</id>
+    <title>Controlli SEO automatici per un sito statico su GitHub Actions</title>
+    <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/"/>
+    <published>2026-12-06T01:30:00+01:00</published>
+    <updated>2026-12-06T01:30:00+01:00</updated>
+    <category term="Sviluppo software"/>
+    <summary>Uno script Node senza dipendenze, html-validate, lychee e Lighthouse CI: i controlli SEO che girano a ogni push del portfolio e cosa hanno intercettato.</summary>
+  </entry>
+  <entry>
+    <id>https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/</id>
+    <title>Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo</title>
+    <link rel="alternate" type="text/html" href="https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/"/>
+    <published>2026-12-06T01:00:00+01:00</published>
+    <updated>2026-12-06T01:00:00+01:00</updated>
+    <category term="Sviluppo software"/>
+    <summary>Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.</summary>
+  </entry>
   <entry>
     <id>https://vincenzoallocca.dev/articoli/civic-tech-partire-dai-problemi/</id>
     <title>La civic tech non è un'app: è un servizio che risolve un problema</title>
