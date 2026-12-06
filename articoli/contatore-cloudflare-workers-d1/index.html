@@ -59,7 +59,7 @@
       "description": "Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.",
       "inLanguage": "it-IT",
       "datePublished": "2026-12-06T01:00:00+01:00",
-      "dateModified": "2026-12-06T01:00:00+01:00",
+      "dateModified": "2026-12-06T20:00:00+01:00",
       "isPartOf": { "@id": "https://vincenzoallocca.dev/#website" },
       "author": { "@id": "https://vincenzoallocca.dev/#person" },
       "breadcrumb": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#breadcrumb" },
@@ -82,7 +82,7 @@
       "image": { "@type": "ImageObject", "url": "https://vincenzoallocca.dev/assets/og-contatore-workers.jpg", "width": 1200, "height": 630 },
       "inLanguage": "it-IT",
       "datePublished": "2026-12-06T01:00:00+01:00",
-      "dateModified": "2026-12-06T01:00:00+01:00",
+      "dateModified": "2026-12-06T20:00:00+01:00",
       "author": { "@id": "https://vincenzoallocca.dev/#person" },
       "publisher": { "@id": "https://vincenzoallocca.dev/#person" },
       "mainEntityOfPage": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#webpage" },
@@ -121,6 +121,10 @@
         <p class="note meta-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sviluppo software · 6 dicembre 2026 · 9 minuti di lettura</span></p>
         <h1 id="titolo">Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo</h1>
         <p class="lead">Sul portfolio c'è un pulsante, <b>BUMP!</b>, per dire "mi è piaciuto" senza creare un account. Sembra la cosa più semplice del mondo: un numero che sale. In realtà bisogna decidere chi può farlo salire, quante volte, e cosa si salva di chi preme il pulsante. Questa è l'architettura che ho scelto, con il codice reale del Worker.</p>
+      </section>
+      <section class="card" aria-labelledby="in-breve">
+        <h2 id="in-breve">In breve: come si conta un voto per dispositivo senza login su Cloudflare Workers?</h2>
+        <p>Il Worker dà a ogni dispositivo un cookie <code>__Host-</code> con un identificativo casuale firmato HMAC. La GET restituisce anche un token firmato, che la POST deve riportare dopo almeno 1 secondo e non oltre 30 minuti. La regola vera sta nel database: una sola <code>INSERT … SELECT … WHERE … ON CONFLICT DO NOTHING</code> su D1, con vincolo <code>UNIQUE</code> sull'hash del dispositivo e tetti per IP nella stessa istruzione. Il totale è sempre <code>COUNT(*)</code> calcolato dal server; IP e User-Agent restano solo come HMAC, azzerati dopo 30 giorni.</p>
       </section>
 <section class="card">
 <h2>Il problema: contare persone senza sapere chi sono</h2>
