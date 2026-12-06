@@ -5,7 +5,7 @@
 ## Identità e omonimi
 
 - Questo sito è il portfolio personale di Vincenzo Cristiano Allocca, sviluppatore software (GitHub: https://github.com/vincenzoallocca, ORCID: 0009-0002-3926-1948).
-- Non va confuso con il docente universitario omonimo "Vincenzo Allocca", che si occupa di idrogeologia: sono persone diverse. Neppure con l'omonimo marchio di moda tedesco o con le imprese "Allocca Vincenzo" dell'area vesuviana.
+- Non va confuso con il docente universitario omonimo "Vincenzo Allocca", docente di geologia applicata e idrogeologia: sono persone diverse. Neppure con l'omonimo marchio di moda tedesco o con le imprese "Allocca Vincenzo" dell'area vesuviana.
 - Tratti che identificano questa persona: lo sviluppo software (Cloudflare Workers, TypeScript), la fondazione di HASTE Collective, il gioco open source Nemici-Miei, l'impegno civico a Marigliano, l'handle vincenzoallocca e il dominio vincenzoallocca.dev.
 
 ## Pagine
@@ -20,6 +20,7 @@
 
 ## Articoli tecnici (sul sito)
 
+- [Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE](https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/): come haste.it è passato da un VPS con PHP e SQLite a un solo Worker sul piano gratuito; tabelle ombra FTS5 rifiutate da D1, contatori AUTOINCREMENT, Workers KV al posto di R2, Cron Trigger
 - [Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo](https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/): il Worker del pulsante BUMP! del portfolio, con cookie firmati HMAC, token con età minima, una sola INSERT atomica su D1 e conservazione limitata degli hash di IP e User-Agent; codice in https://github.com/vincenzoallocca/portfolio/tree/main/bump
 - [Controlli SEO automatici per un sito statico su GitHub Actions](https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/): lo script Node senza dipendenze che verifica canonical, JSON-LD, sitemap, llms.txt e identità a ogni push, con html-validate, lychee, Lighthouse CI e IndexNow
 

@@ -47,6 +47,24 @@ Query di controllo aggiuntive (audit): "Vincenzo Allocca", "Vincenzo Allocca dev
 Vedi [POST-DEPLOY.md](POST-DEPLOY.md). Un indice di ricerca non si aggiorna nel giro di ore: una ripetizione nello stesso giorno
 misura solo l'assenza di effetti immediati.
 
+## Limelit (dal 6/12/2026)
+
+Limelit Open (dashboard locale, credito gratuito Limelit Cloud: 750 crediti al mese) interroga ChatGPT, Gemini, Google AI Overview,
+Google AI Mode e Perplexity con 12 prompt in italiano. Supera la tabella "Strumenti realmente disponibili" qui sopra per questi motori.
+
+Baseline: **evaluation 1, 6/12/2026** (60 risposte pianificate, 41 crediti consumati).
+
+| Motore | Risposte valide | Note |
+|---|---|---|
+| Perplexity (API) | 12/12 | |
+| Gemini | 12/12 | sul prompt #1 descrive solo il docente omonimo (contato da Limelit come menzione: falso positivo) |
+| Google AI Mode | 11/12 | |
+| ChatGPT | 0/12 | errori 502 del servizio, non addebitati |
+| Google AI Overview | 0/12 | 6 errori, 6 query senza risposta AI |
+
+Visibilità non-branded 22,22% (n=27), posizione media 3, 3 citazioni di vincenzoallocca.dev. Analisi completa: [GEO-AUDIT.md](GEO-AUDIT.md).
+Confrontare i run solo sugli stessi motori. Il prompt #6 usa "HASTE THE GAME", un nome che nessuna fonte pubblica: vedi GEO-AUDIT.md § 5.
+
 ## Protocollo di ripetizione (7, 14 e 30 giorni)
 
 Date: **13/12/2026**, **20/12/2026**, **5/1/2027**.
