@@ -54,13 +54,17 @@ jobs:
           fail: true
           # Instagram, Facebook, WhatsApp e i percorsi LinkedIn (/in/vincenzocristianoallocca e /sharing/share-offsite)
           # bloccano i client automatici (HTTP 999/403): falsi positivi garantiti.
+          # Gli URL assoluti del dominio stesso (canonical, og:*, llms.txt) sono esclusi: su una pagina nuova
+          # puntano a un indirizzo che va online solo dopo il deploy (race con pages.yml). Li verifica già
+          # seo-check.mjs sui file locali: canonical = percorso del file, immagini social esistenti, llms.txt.
+          # Le verifiche in produzione si fanno dopo il deploy.
           # --root-dir: i link che iniziano con "/" (es. /assets/…, /progetti/haste/) vanno
           # risolti rispetto alla radice del repository, che corrisponde alla radice del sito.
           args: >-
             --no-progress
             --max-retries 2
             --root-dir '${{ github.workspace }}'
-            --exclude 'instagram\.com|facebook\.com|wa\.me|linkedin\.com/(?:in/vincenzocristianoallocca|sharing/share-offsite)|^mailto:'
+            --exclude '^https://vincenzoallocca\.dev/|instagram\.com|facebook\.com|wa\.me|linkedin\.com/(?:in/vincenzocristianoallocca|sharing/share-offsite)|^mailto:'
             --exclude-path 'docs|scripts'
             './**/*.html' llms.txt
 

@@ -75,3 +75,39 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Avvisa Bing, Yandex e gli altri motori IndexNow degli URL cambiati in questo push.
+  # Solo pagine pubbliche effettivamente modificate; mai bloccante per il deploy.
+  # La chiave è il file 28d9…886.txt servito alla radice (pubblico per definizione: non è un segreto).
+  indexnow:
+    name: IndexNow (URL modificati)
+    needs: deploy
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Invia gli URL modificati
+        env:
+          BEFORE: ${{ github.event.before }}
+          KEY: 28d9cb950fd348ee86a7fc44c1a8a886
+          ORIGIN: https://vincenzoallocca.dev
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BEFORE" 2>/dev/null; then
+            echo "Nessun commit di confronto: niente da inviare."; exit 0
+          fi
+          urls=$(git diff --name-only --diff-filter=AM "$BEFORE" "$GITHUB_SHA" -- \
+              index.html llms.txt 'articoli/**/index.html' 'progetti/**/index.html' 'articoli/index.html' 'progetti/index.html' \
+            | grep -v '^progetti/nemici-miei/gioco/' \
+            | sed -e 's#^index\.html$#/#' -e 's#index\.html$##' -e 's#^\([^/]\)#/\1#' \
+            | sort -u | sed "s#^#$ORIGIN#")
+          if [ -z "$urls" ]; then echo "Nessuna pagina pubblica modificata."; exit 0; fi
+          echo "URL inviati:"; echo "$urls"
+          body=$(printf '%s\n' "$urls" | jq -R . | jq -s --arg key "$KEY" --arg host "vincenzoallocca.dev" \
+            '{host: $host, key: $key, keyLocation: ("https://" + $host + "/" + $key + ".txt"), urlList: .}')
+          code=$(curl -s -o /tmp/indexnow.out -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data "$body")
+          echo "IndexNow HTTP $code"; cat /tmp/indexnow.out || true
+          case "$code" in 200|202) ;; *) echo "::warning::IndexNow ha risposto $code" ;; esac

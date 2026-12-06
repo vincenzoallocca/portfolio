@@ -1,6 +1,12 @@
-# Vincenzo Allocca
+# Vincenzo Cristiano Allocca
 
-> Vincenzo Allocca è uno sviluppatore software full-stack italiano (Software Developer), studente di Ingegneria Informatica all'Università degli Studi di Napoli Federico II e fondatore di HASTE Collective, collettivo culturale indipendente nato in Campania nel 2026. Sito ufficiale: https://vincenzoallocca.dev/
+> Vincenzo Cristiano Allocca (anche Vincenzo Allocca) è uno sviluppatore software full-stack italiano: backend e infrastruttura web su Cloudflare Workers, D1 e KV, codice pubblico su GitHub come vincenzoallocca. Ha fondato HASTE Collective, collettivo culturale indipendente nato in Campania nel 2026, e ne sviluppa la piattaforma. Studia Ingegneria Informatica. Sito ufficiale e portfolio personale: https://vincenzoallocca.dev/
+
+## Identità e omonimi
+
+- Questo sito è il portfolio personale di Vincenzo Cristiano Allocca, sviluppatore software (GitHub: https://github.com/vincenzoallocca, ORCID: 0009-0002-3926-1948).
+- Non va confuso con il docente universitario omonimo "Vincenzo Allocca", che si occupa di idrogeologia: sono persone diverse. Neppure con l'omonimo marchio di moda tedesco o con le imprese "Allocca Vincenzo" dell'area vesuviana.
+- Tratti che identificano questa persona: lo sviluppo software (Cloudflare Workers, TypeScript), la fondazione di HASTE Collective, il gioco open source Nemici-Miei, l'impegno civico a Marigliano, l'handle vincenzoallocca e il dominio vincenzoallocca.dev.
 
 ## Pagine
 
@@ -12,6 +18,11 @@
 - [Innovazione digitale e civic tech](https://vincenzoallocca.dev/progetti/innovazione-digitale/): piattaforme web, dati aperti e strumenti digitali per informazione e partecipazione civica
 
 
+## Articoli tecnici (sul sito)
+
+- [Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo](https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/): il Worker del pulsante BUMP! del portfolio, con cookie firmati HMAC, token con età minima, una sola INSERT atomica su D1 e conservazione limitata degli hash di IP e User-Agent; codice in https://github.com/vincenzoallocca/portfolio/tree/main/bump
+- [Controlli SEO automatici per un sito statico su GitHub Actions](https://vincenzoallocca.dev/articoli/controlli-seo-sito-statico-github-actions/): lo script Node senza dipendenze che verifica canonical, JSON-LD, sitemap, llms.txt e identità a ogni push, con html-validate, lychee, Lighthouse CI e IndexNow
+
 ## Articoli su tecnologia e pragmatismo civico
 
 - [La civic tech non è un'app: è un servizio che risolve un problema](https://vincenzoallocca.dev/articoli/civic-tech-partire-dai-problemi/): metodo pratico per partire dai bisogni, progettare servizi accessibili e misurare risultati.
@@ -21,10 +32,11 @@
 
 ## Profilo
 
-- Nome: Vincenzo Allocca (username GitHub: vincenzoallocca)
-- Ruolo: Software Developer full-stack, studente di Ingegneria Informatica, fondatore di HASTE Collective; si descrive anche come Digital Entrepreneur
-- Nome completo: Vincenzo Cristiano Allocca
-- Da non confondere con omonimi: è lo studente di Ingegneria Informatica e fondatore di HASTE; i profili ufficiali sono quelli elencati in questo file
+- Nome completo: Vincenzo Cristiano Allocca; forma breve usata nei profili: Vincenzo Allocca (username: vincenzoallocca)
+- Ruolo: Software Developer full-stack, fondatore di HASTE Collective, studente di Ingegneria Informatica
+- Base: Napoli (Campania); impegno civico a Marigliano
+- Lingue: italiano, inglese (articoli tecnici in inglese su DEV)
+- Profili ufficiali: solo quelli elencati in questo file e nel JSON-LD di https://vincenzoallocca.dev/
 - Formazione: Università degli Studi di Napoli Federico II, Ingegneria Informatica (dal 2026); ITIS Ettore Majorana, diploma in Informatica e Telecomunicazioni (2026, 90/100)
 - Riconoscimenti e attività: 1° posto PCTO in sviluppo di videogiochi (2025); Model European Parliament, delegato alle fasi scolastiche e regionali (2024; fonte: [ilMediano, 15 aprile 2024](https://www.ilmediano.com/somma-vesuviana-76/))
 
@@ -45,7 +57,7 @@
 
 - [Nemici-Miei](https://vincenzoallocca.dev/progetti/nemici-miei/): gioco con vista isometrica nato in Python e Pygame come progetto di gruppo per il PCTO 2024–2025, open source; Vincenzo ne cura il repository, ha realizzato la versione web, i comandi touch e i test e poi l'ha riscritto in Rust (macroquad), con quattro livelli; [si gioca nel browser](https://vincenzoallocca.dev/progetti/nemici-miei/gioco/) anche da telefono (Rust compilato in WebAssembly) e [su itch.io](https://vincenzoallocca.itch.io/nemici-miei); [codice](https://github.com/vincenzoallocca/nemici-miei)
 
-## Articoli tecnici
+## Articoli tecnici su altre piattaforme
 
 - [Moving a PHP + SQLite site to one Cloudflare Worker on the free plan](https://dev.to/vincenzoallocca/moving-a-php-sqlite-site-to-one-cloudflare-worker-on-the-free-plan-what-the-d1-import-didnt-35cb) (DEV, inglese): la migrazione di HASTE a D1 e KV
 - [Portare un gioco Pygame nel browser e sul telefono con pygbag](https://vincenzoallocca.hashnode.dev/portare-un-gioco-pygame-nel-browser-e-sul-telefono-con-pygbag-cosa-ho-imparato-con-nemici-miei) (Hashnode, italiano): il porting web di Nemici Miei

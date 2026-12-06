@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contatore senza login su Workers e D1 | Vincenzo Allocca</title>
+<meta name="description" content="Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.">
+<meta name="theme-color" content="#050816">
+<meta name="color-scheme" content="dark">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/">
+<link rel="alternate" type="application/atom+xml" href="/articoli/feed.xml" title="Articoli di Vincenzo Allocca">
+<meta name="author" content="Vincenzo Cristiano Allocca">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="it_IT">
+<meta property="og:site_name" content="Vincenzo Cristiano Allocca">
+<meta property="og:title" content="Contatore senza login su Workers e D1 | Vincenzo Allocca">
+<meta property="og:description" content="Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.">
+<meta property="og:url" content="https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/">
+<meta property="og:image" content="https://vincenzoallocca.dev/assets/og-contatore-workers.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Un contatore senza login su Cloudflare Workers e D1 — articolo tecnico di Vincenzo Cristiano Allocca">
+<meta property="article:published_time" content="2026-12-06T01:00:00+01:00">
+<meta property="article:author" content="https://vincenzoallocca.dev/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contatore senza login su Workers e D1 | Vincenzo Allocca">
+<meta name="twitter:description" content="Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.">
+<meta name="twitter:image" content="https://vincenzoallocca.dev/assets/og-contatore-workers.jpg">
+<meta name="twitter:image:alt" content="Un contatore senza login su Cloudflare Workers e D1 — articolo tecnico di Vincenzo Cristiano Allocca">
+<link rel="icon" href="/assets/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
+<link rel="preload" href="/assets/fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/pagina.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://vincenzoallocca.dev/#website",
+      "url": "https://vincenzoallocca.dev/",
+      "name": "Vincenzo Cristiano Allocca"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://vincenzoallocca.dev/#person",
+      "name": "Vincenzo Cristiano Allocca",
+      "url": "https://vincenzoallocca.dev/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#webpage",
+      "url": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/",
+      "name": "Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo",
+      "description": "Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.",
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T01:00:00+01:00",
+      "dateModified": "2026-12-06T01:00:00+01:00",
+      "isPartOf": { "@id": "https://vincenzoallocca.dev/#website" },
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "breadcrumb": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#breadcrumb" },
+      "mainEntity": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#article" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://vincenzoallocca.dev/" },
+        { "@type": "ListItem", "position": 2, "name": "Articoli", "item": "https://vincenzoallocca.dev/articoli/" },
+        { "@type": "ListItem", "position": 3, "name": "Un contatore senza login su Cloudflare Workers e D1", "item": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/" }
+      ]
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#article",
+      "headline": "Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo",
+      "description": "Come ho costruito il pulsante BUMP! del portfolio: un Worker con D1, cookie firmati HMAC e una sola INSERT atomica per contare un voto per dispositivo.",
+      "image": { "@type": "ImageObject", "url": "https://vincenzoallocca.dev/assets/og-contatore-workers.jpg", "width": 1200, "height": 630 },
+      "inLanguage": "it-IT",
+      "datePublished": "2026-12-06T01:00:00+01:00",
+      "dateModified": "2026-12-06T01:00:00+01:00",
+      "author": { "@id": "https://vincenzoallocca.dev/#person" },
+      "publisher": { "@id": "https://vincenzoallocca.dev/#person" },
+      "mainEntityOfPage": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#webpage" },
+      "articleSection": "Sviluppo software",
+      "keywords": ["Cloudflare Workers", "Cloudflare D1", "TypeScript", "HMAC", "rate limiting", "SQLite", "privacy by design"],
+      "about": [
+        { "@type": "Thing", "name": "Cloudflare Workers" },
+        { "@type": "Thing", "name": "Cloudflare D1" }
+      ],
+      "isBasedOn": { "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#codice" }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://vincenzoallocca.dev/articoli/contatore-cloudflare-workers-d1/#codice",
+      "name": "portfolio-bump",
+      "description": "Worker Cloudflare che conta i BUMP del portfolio: un voto per dispositivo, totale calcolato solo lato server su D1.",
+      "codeRepository": "https://github.com/vincenzoallocca/portfolio/tree/main/bump",
+      "programmingLanguage": ["TypeScript", "SQL"],
+      "runtimePlatform": "Cloudflare Workers",
+      "author": { "@id": "https://vincenzoallocca.dev/#person" }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#contenuto">Vai al contenuto principale</a>
+<div class="page">
+  <header class="top">
+    <a class="brand" href="/"><img src="/assets/profilo.webp" alt="" width="40" height="40">Vincenzo Allocca</a>
+    <nav class="crumbs" aria-label="Percorso"><ol><li><a href="/">Home</a></li><li><a href="/articoli/">Articoli</a></li><li><span aria-current="page">Cloudflare Workers e D1</span></li></ol></nav>
+  </header>
+  <main id="contenuto" tabindex="-1">
+    <article>
+      <section class="card hero" aria-labelledby="titolo">
+        <p class="note meta-row"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Sviluppo software · 6 dicembre 2026 · 9 minuti di lettura</span></p>
+        <h1 id="titolo">Un contatore senza login su Cloudflare Workers e D1: un voto per dispositivo</h1>
+        <p class="lead">Sul portfolio c'è un pulsante, <b>BUMP!</b>, per dire "mi è piaciuto" senza creare un account. Sembra la cosa più semplice del mondo: un numero che sale. In realtà bisogna decidere chi può farlo salire, quante volte, e cosa si salva di chi preme il pulsante. Questa è l'architettura che ho scelto, con il codice reale del Worker.</p>
+      </section>
+<section class="card">
+<h2>Il problema: contare persone senza sapere chi sono</h2>
+<p>Un contatore pubblico ha tre requisiti in conflitto tra loro:</p>
+<ul>
+<li><strong>niente login:</strong> nessuno crea un account per lasciare un apprezzamento;</li>
+<li><strong>un voto per dispositivo:</strong> ricaricare la pagina o mandare cento richieste da uno script non deve gonfiare il totale;</li>
+<li><strong>nessun dato personale in chiaro:</strong> per limitare gli abusi servono indirizzo IP e User-Agent, ma non voglio conservarli.</li>
+</ul>
+<p>La soluzione non è un singolo trucco, ma una serie di vincoli dal più forte al più debole. Il più forte vive nel database; gli altri servono a rendere costoso aggirarlo.</p>
+</section>
+<section class="card">
+<h2>L'architettura in breve</h2>
+<p>Il sito è statico su GitHub Pages. Il contatore è un <strong>Cloudflare Worker</strong> in TypeScript, pubblicato come Custom Domain su <code>bump.vincenzoallocca.dev</code>: stesso sito del portfolio, quindi il cookie del dispositivo resta <em>first-party</em>. I dati stanno in <strong>Cloudflare D1</strong>, il database SQLite gestito di Cloudflare.</p>
+<p>L'API ha un solo percorso, <code>/v1/bump</code>:</p>
+<ul>
+<li><code>GET</code> restituisce <code>{ total, bumped, token }</code> e, se manca, imposta il cookie del dispositivo;</li>
+<li><code>POST</code> con corpo JSON <code>{ token }</code> registra al massimo un bump per dispositivo.</li>
+</ul>
+<p>Il punto più importante è anche il più banale: <strong>il client non invia mai un numero</strong>. Il totale è sempre <code>COUNT(*)</code> della tabella dei bump. Non esiste una richiesta che possa "impostare" il contatore.</p>
+<pre><code>CREATE TABLE IF NOT EXISTS bumps (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  device_hash TEXT    NOT NULL UNIQUE,  -- HMAC dell'id casuale nel cookie
+  ip_hash     TEXT,                     -- HMAC dell'IP; azzerato dopo 30 giorni
+  ua_hash     TEXT,                     -- HMAC di IP + User-Agent; azzerato dopo 30 giorni
+  created_at  INTEGER NOT NULL          -- epoch in secondi
+);</code></pre>
+</section>
+<section class="card">
+<h2>Un dispositivo = un cookie firmato</h2>
+<p>Alla prima visita il Worker genera un identificativo casuale di 18 byte e lo firma con <strong>HMAC-SHA256</strong> usando un segreto che esiste solo nel Worker (<code>BUMP_SECRET</code>, almeno 32 caratteri, altrimenti il Worker risponde 500). Il cookie contiene <code>id.firma</code>:</p>
+<pre><code>export async function signDevice(secret: string, id: string): Promise&lt;string&gt; {
+  return `${id}.${await hmac(secret, 'did|' + id)}`;
+}
+
+export async function verifyDevice(secret: string, value: string | null) {
+  if (!value) return null;
+  const [id, sig, extra] = value.split('.');
+  if (extra !== undefined || !ID_RE.test(id ?? '') || !SIG_RE.test(sig ?? '')) return null;
+  return safeEqual(sig, await hmac(secret, 'did|' + id)) ? id : null;
+}</code></pre>
+<p>Alcune scelte che contano:</p>
+<ul>
+<li>il nome è <code>__Host-bump_did</code>: il prefisso <code>__Host-</code> obbliga il browser ad accettarlo solo con <code>Secure</code>, <code>Path=/</code> e senza <code>Domain</code>, quindi un sottodominio non può sovrascriverlo;</li>
+<li>il cookie è <code>HttpOnly</code> e <code>SameSite=Strict</code>: JavaScript non lo legge e non parte da siti terzi;</li>
+<li>il confronto della firma è <strong>a tempo costante</strong> (<code>safeEqual</code>), per non offrire un oracolo temporale;</li>
+<li>un cookie alterato non produce un errore "interessante": si riceve un cookie nuovo e valido, e nessun bump.</li>
+</ul>
+<p>Nel database non finisce l'identificativo, ma un altro HMAC (<code>dev|id</code>). Chi leggesse la tabella non potrebbe ricostruire i cookie.</p>
+</section>
+<section class="card">
+<h2>Un token per evitare le POST "a freddo"</h2>
+<p>La <code>GET</code> restituisce un token firmato che lega il dispositivo all'istante di emissione: <code>timestamp.HMAC("tok|id|timestamp")</code>. La <code>POST</code> lo deve riportare, e il Worker lo accetta solo se:</p>
+<ul>
+<li>la firma corrisponde allo <strong>stesso dispositivo</strong> del cookie (un token rubato da un altro browser non vale);</li>
+<li>ha almeno <strong>1 secondo</strong> di vita (chi preme davvero il pulsante non lo fa nel primo secondo dopo il caricamento);</li>
+<li>non ha più di <strong>30 minuti</strong>.</li>
+</ul>
+<p>Non è un sistema anti-bot: un client determinato può fare una <code>GET</code>, aspettare un secondo e fare la <code>POST</code>. Serve a escludere lo script più ovvio, quello che martella l'endpoint senza passare dalla pagina.</p>
+</section>
+<section class="card">
+<h2>Il vincolo vero: una sola INSERT atomica</h2>
+<p>Tutti i controlli precedenti si possono aggirare con abbastanza pazienza. Quello che non si aggira è il vincolo <code>UNIQUE(device_hash)</code>, unito ai tetti per IP, valutati <strong>nella stessa istruzione SQL</strong>:</p>
+<pre><code>INSERT INTO bumps (device_hash, ip_hash, ua_hash, created_at)
+SELECT ?, ?, ?, ?
+WHERE (SELECT COUNT(*) FROM bumps WHERE ua_hash = ? AND created_at &gt; ?) &lt; ?
+  AND (SELECT COUNT(*) FROM bumps WHERE ip_hash = ? AND created_at &gt; ?) &lt; ?
+ON CONFLICT (device_hash) DO NOTHING</code></pre>
+<p>Perché un'unica istruzione e non "leggo, controllo, poi scrivo"? Perché con due richieste concorrenti la sequenza lettura-poi-scrittura ha una finestra in cui entrambe vedono "non ancora votato". D1 esegue le scritture in serie: con una sola <code>INSERT … SELECT … WHERE … ON CONFLICT DO NOTHING</code> la verifica e l'inserimento sono un'unica operazione, e il secondo arrivato trova il conflitto.</p>
+<p>Dopo l'istruzione il Worker guarda <code>meta.changes</code>: se è 0 distingue tra "già votato" (stesso dispositivo) e "tetto raggiunto" (IP o IP + User-Agent), e risponde di conseguenza.</p>
+</section>
+<section class="card">
+<h2>I limiti, numero per numero</h2>
+<p>I valori sono costanti esplicite nel codice, ognuna con il suo motivo:</p>
+<ul>
+<li><strong>3 bump al giorno per coppia IP + User-Agent</strong>: copre chi cancella il cookie sullo stesso dispositivo. Non è 1 perché molti iPhone hanno lo stesso User-Agent sulla stessa rete;</li>
+<li><strong>25 bump al giorno per IP</strong>: una rete domestica o universitaria ha molti dispositivi legittimi, quindi il tetto è alto;</li>
+<li><strong>12 POST e 240 GET per IP ogni 10 minuti</strong>: rate limit a finestra fissa, con un contatore in D1 incrementato in modo atomico (<code>INSERT … ON CONFLICT DO UPDATE SET count = count + 1 RETURNING count</code>);</li>
+<li><strong>512 byte</strong> di corpo massimo per una POST: il token ne occupa meno di 100. Il limite vale anche senza <code>Content-Length</code>, perché il corpo viene letto a pezzi e la lettura si interrompe oltre la soglia.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Privacy: hash con chiave e conservazione limitata</h2>
+<p>IP e User-Agent servono solo per i tetti, quindi non vengono mai salvati in chiaro: nel database c'è il loro <strong>HMAC con il segreto del Worker</strong>, non un hash semplice. Lo spazio degli indirizzi IPv4 è piccolo, quindi un <code>SHA-256(ip)</code> senza chiave si invertirebbe per forza bruta in poco tempo.</p>
+<p>Dopo <strong>30 giorni</strong> anche gli hash vengono azzerati: resta solo la riga del bump, che basta al totale. La pulizia non usa un cron: sul piano gratuito i trigger pianificati per account sono pochi e li uso già per un altro progetto. Gira invece su ogni <code>POST</code> e su circa una <code>GET</code> ogni venti, dentro <code>ctx.waitUntil()</code>, cioè dopo aver già risposto all'utente.</p>
+<p>Anche i log seguono la stessa regola: in caso di errore il Worker scrive solo "bump: errore interno", senza IP, cookie o token.</p>
+</section>
+<section class="card">
+<h2>Le difese HTTP intorno</h2>
+<ul>
+<li><strong>CORS ristretto:</strong> le origini ammesse sono in una variabile (<code>ALLOWED_ORIGINS</code>); una <code>POST</code> senza origine ammessa riceve 403;</li>
+<li><strong>solo JSON:</strong> la <code>POST</code> deve avere <code>Content-Type: application/json</code>, che obbliga il browser al preflight CORS e taglia fuori i form HTML di altri siti;</li>
+<li><strong>intestazioni di sicurezza su ogni risposta:</strong> <code>Content-Security-Policy: default-src 'none'; frame-ancestors 'none'</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: no-referrer</code>, <code>Cross-Origin-Resource-Policy: same-site</code>;</li>
+<li><code>Cache-Control: no-store</code> sulle risposte JSON, perché il totale non deve restare in cache intermedie.</li>
+</ul>
+</section>
+<section class="card">
+<h2>Come l'ho testato</h2>
+<p>Il Worker è scritto contro un'interfaccia minima (<code>D1Like</code>: <code>prepare</code>, <code>bind</code>, <code>first</code>, <code>run</code>). Nei test la implemento con <code>node:sqlite</code>, applicando le <strong>stesse migrazioni</strong> usate in produzione: niente database finto con regole diverse da quello vero. Con un percorso su file il database sopravvive anche alla chiusura, per verificare la persistenza dopo un riavvio.</p>
+<p>La suite gira con <code>node --test</code> e copre 12 scenari, tra cui:</p>
+<ul>
+<li>secondo bump dallo stesso dispositivo e replay dello stesso token: nessun incremento;</li>
+<li>cookie manipolato: rifiutato, nessun bump, nuovo cookie valido;</li>
+<li>richieste concorrenti dallo stesso dispositivo: un solo incremento;</li>
+<li>IP condiviso tra dispositivi diversi: tutti contano, fino al tetto per IP;</li>
+<li>errore del backend: risposta 500 senza incrementi parziali;</li>
+<li>corpo oltre 512 byte rifiutato anche senza <code>Content-Length</code>.</li>
+</ul>
+<p>Un workflow GitHub Actions esegue typecheck e test a ogni modifica della cartella del Worker. Uno script separato con Chrome headless prova il pulsante nel browser, con un contesto in incognito per ogni "dispositivo".</p>
+</section>
+<section class="card">
+<h2>Cosa questo sistema non fa</h2>
+<p>È giusto dirlo chiaramente: chi controlla molti indirizzi IP e molti browser può far salire il contatore. Non è un sistema di voto e non pretende di esserlo. L'obiettivo era un numero <strong>credibile</strong>, ottenuto senza account e senza raccogliere dati personali, e i tetti per IP rendono l'abuso molto più lento e visibile.</p>
+<p>La lezione che mi porto dietro vale anche fuori da questo progetto: <strong>la regola importante va messa nel posto più difficile da aggirare</strong>. Cookie, token e rate limit filtrano il rumore; il vincolo <code>UNIQUE</code> nel database garantisce la regola.</p>
+</section>
+      <section class="card" aria-labelledby="fonti">
+        <h2 id="fonti">Codice e riferimenti</h2>
+        <ul><li><a href="https://github.com/vincenzoallocca/portfolio/tree/main/bump" target="_blank" rel="noopener">Codice del Worker su GitHub (cartella <code>bump/</code>)</a></li>
+<li><a href="https://developers.cloudflare.com/d1/" target="_blank" rel="noopener">Cloudflare D1 — documentazione</a></li>
+<li><a href="https://developers.cloudflare.com/workers/" target="_blank" rel="noopener">Cloudflare Workers — documentazione</a></li>
+<li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Cookies#cookie_prefixes" target="_blank" rel="noopener">MDN — prefissi dei cookie (<code>__Host-</code>)</a></li>
+<li><a href="/progetti/haste/">HASTE Collective — un altro progetto su Workers e D1</a></li></ul>
+        <p class="note">Gli estratti di codice sono presi dal repository pubblico del portfolio (<code>bump/src/</code> e <code>bump/migrations/</code>); i limiti citati sono le costanti in uso.</p>
+      </section>
+      <section class="card" aria-labelledby="continua">
+        <h2 id="continua">Continua a leggere</h2>
+        <div class="actions">
+          <a class="btn" href="/articoli/controlli-seo-sito-statico-github-actions/"><span>Controlli SEO automatici su GitHub Actions</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/progetti/haste/"><span>Caso studio HASTE</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/progetti/"><span>Tutti i progetti</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+          <a class="btn ghost" href="/articoli/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg><span>Tutti gli articoli</span></a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <footer>
+    <nav aria-label="Link del sito"><ul><li><a href="/">Portfolio</a></li><li><a href="/articoli/">Articoli</a></li><li><a href="/progetti/">Progetti</a></li><li><a href="/#contatti">Contatti</a></li><li><a href="https://github.com/vincenzoallocca" rel="noopener me">GitHub</a></li></ul></nav>
+    <p>Vincenzo Cristiano Allocca · Software Developer e fondatore di HASTE</p>
+  </footer>
+</div>
+<script data-goatcounter="https://vincenzoallocca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

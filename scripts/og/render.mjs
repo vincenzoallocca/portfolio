@@ -4,7 +4,7 @@
 // dal 19/11/2026 la home usa assets/og-home.jpg, generata da home.html.
 //
 //   npm i --no-save --prefix .og-tmp puppeteer-core@24
-//   NODE_PATH=.og-tmp/node_modules node scripts/og/render.mjs
+//   NODE_PATH=.og-tmp/node_modules node scripts/og/render.mjs [modello ...]
 //
 // Usa il Chrome installato (variabile CHROME_PATH per un percorso diverso).
 // .og-tmp/ è ignorata da git.
@@ -35,7 +35,12 @@ const JOBS = [
   { template: 'civic-tech.html', out: 'assets/og-civic-tech.jpg' },
   { template: 'dati-aperti.html', out: 'assets/og-dati-aperti.jpg' },
   { template: 'mobilita.html', out: 'assets/og-mobilita.jpg' },
+  { template: 'contatore-workers.html', out: 'assets/og-contatore-workers.jpg' },
+  { template: 'controlli-seo.html', out: 'assets/og-controlli-seo.jpg' },
 ];
+// Argomenti opzionali: rigenera solo i modelli indicati (es. `render.mjs controlli-seo`).
+const ONLY = process.argv.slice(2);
+const SELECTED = ONLY.length ? JOBS.filter((j) => ONLY.some((n) => j.template === `${n}.html` || j.template === n)) : JOBS;
 const CHROME = process.env.CHROME_PATH || [
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
@@ -47,7 +52,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true 
 try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  for (const job of JOBS) {
+  for (const job of SELECTED) {
     await page.goto(pathToFileURL(join(HERE, job.template)).href, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready);
     const out = join(ROOT, job.out);
