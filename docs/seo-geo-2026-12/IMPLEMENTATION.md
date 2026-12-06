@@ -68,6 +68,13 @@ disambiguazione e togliendo un articolo da `llms.txt`, lo script restituisce i 4
 `robots.txt` invariato: un solo gruppo `*` con `Allow: /`. Ricerca (OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot)
 e training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended) restano ammessi: nessuna motivazione concreta per cambiare la policy esistente.
 
+## 7. CI
+
+- `seo-quality.yml` (lychee): esclusi gli URL assoluti del dominio stesso. Sulla PR #14 lychee ha segnalato come 404 i canonical
+  delle due pagine nuove e le loro righe in `llms.txt`: non erano link rotti, ma pagine non ancora pubblicate (race con il deploy, la stessa
+  classe di problema corretta per il feed in `3180641`). Questi URL sono verificati da `seo-check.mjs` sui file locali e in produzione dopo il deploy.
+- `lighthouserc.json`: aggiunto `/articoli/contatore-cloudflare-workers-d1/` (pagina con blocchi di codice) agli URL misurati.
+
 ## Verifiche locali eseguite
 
 | Controllo | Esito |
@@ -79,3 +86,17 @@ e training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended) restan
 | Link esterni nuovi (8) | tutti HTTP 200 |
 | Screenshot desktop 1440 e mobile 390 (Chrome headless) | H1 su tre righe corretto, nessun overflow orizzontale, blocchi di codice scorrevoli |
 | Console | unico errore: CORS del BUMP verso l'origine locale `127.0.0.1` (atteso: il Worker ammette solo il dominio di produzione) |
+
+## Lighthouse CI sulla PR #14 (lab, preset predefinito di LHCI, 3 esecuzioni per URL, mediane)
+
+| URL | Perf | A11y | BP | SEO | LCP | CLS | TBT |
+|---|---|---|---|---|---|---|---|
+| `/` | 100 | 100 | 100 | 100 | 786 ms | 0 | 0 ms |
+| `/articoli/` | 100 | 100 | 100 | 100 | 754 ms | 0 | 0 ms |
+| `/articoli/civic-tech-partire-dai-problemi/` | 100 | 100 | 100 | 100 | 753 ms | 0 | 0 ms |
+| `/progetti/haste/` | 100 | 100 | 100 | 100 | 754 ms | 0 | 0 ms |
+| `/progetti/innovazione-digitale/` | 100 | 100 | 100 | 100 | 755 ms | 0 | 0 ms |
+| `/progetti/nemici-miei/` | 100 | 100 | 100 | 100 | 754 ms | 0 | 0 ms |
+
+Misure di laboratorio su runner GitHub con server statico locale: non sono dati di campo (CrUX) e non includono la latenza di GitHub Pages.
+INP non è misurabile in laboratorio senza interazione; senza traffico sufficiente non c'è un dato di campo.
