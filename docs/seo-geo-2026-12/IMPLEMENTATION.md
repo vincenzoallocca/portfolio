@@ -75,6 +75,12 @@ e training (GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended) restan
   classe di problema corretta per il feed in `3180641`). Questi URL sono verificati da `seo-check.mjs` sui file locali e in produzione dopo il deploy.
 - `lighthouserc.json`: aggiunto `/articoli/contatore-cloudflare-workers-d1/` (pagina con blocchi di codice) agli URL misurati.
 
+## 8. Correzione CLS (PR #15)
+
+Dopo il deploy di #14, Lighthouse in produzione ha misurato CLS 0,108 sulla home (desktop): la riga aggiuntiva dell'H1 abbassa la card in evidenza,
+che si sposta quando il testo passa dal fallback a Mona Sans. Aggiunto `@font-face` "Mona Sans Fallback" (Arial/Helvetica locali, `size-adjust:102%`,
+ascent/descent di Mona Sans) allo stack `--font-display`. CLS: 0,108 → 0,005 in produzione; aspetto finale invariato.
+
 ## Verifiche locali eseguite
 
 | Controllo | Esito |
