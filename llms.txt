@@ -5,7 +5,7 @@
 ## Identità e omonimi
 
 - Questo sito è il portfolio personale di Vincenzo Cristiano Allocca, sviluppatore software (GitHub: https://github.com/vincenzoallocca, ORCID: 0009-0002-3926-1948).
-- Non va confuso con il docente universitario omonimo "Vincenzo Allocca", che si occupa di idrogeologia: sono persone diverse. Neppure con l'omonimo marchio di moda tedesco o con le imprese "Allocca Vincenzo" dell'area vesuviana.
+- Non va confuso con il docente universitario omonimo "Vincenzo Allocca", docente di geologia applicata e idrogeologia: sono persone diverse. Neppure con l'omonimo marchio di moda tedesco o con le imprese "Allocca Vincenzo" dell'area vesuviana.
 - Tratti che identificano questa persona: lo sviluppo software (Cloudflare Workers, TypeScript), la fondazione di HASTE Collective, il gioco open source Nemici-Miei, l'impegno civico a Marigliano, l'handle vincenzoallocca e il dominio vincenzoallocca.dev.
 
 ## Pagine
