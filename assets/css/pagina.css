@@ -40,7 +40,7 @@ a{color:var(--accent-hi);text-decoration:underline;text-decoration-color:rgba(19
 a:focus-visible,button:focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px;border-radius:.5rem;box-shadow:0 0 0 6px rgba(140,194,255,.2)}
 ::selection{background:rgba(140,194,255,.4);color:#fff}
 strong,b{font-weight:680;color:#fff}
-code{font-family:inherit;font-size:.92em;font-weight:560;padding:.05em .35em;border-radius:.35rem;background:rgba(140,194,255,.1);border:1px solid rgba(160,200,255,.16);color:#d6e7ff}
+code{font-family:inherit;font-size:.92em;font-weight:560;padding:.05em .35em;border-radius:.35rem;background:rgba(140,194,255,.1);border:1px solid rgba(160,200,255,.16);color:#d6e7ff;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 pre{margin:.9rem 0 1rem;padding:.85rem 1rem;overflow-x:auto;border-radius:.7rem;background:rgba(5,8,22,.62);border:1px solid rgba(160,200,255,.16);font-size:.84rem;line-height:1.55;tab-size:2}
 pre code{display:block;padding:0;border:0;background:none;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:inherit;font-weight:400;color:#d6e7ff;white-space:pre}
 .skip{position:absolute;left:.75rem;top:-5rem;z-index:10;display:inline-flex;align-items:center;min-height:2.75rem;padding:.6rem 1rem;border-radius:.8rem;background:#0e1432;color:#fff;border:1px solid var(--edge);font-weight:600;text-decoration:none;transition:top .2s}
@@ -97,7 +97,7 @@ main{
     inset 0 -1px 0 rgba(0,0,0,.35),
     0 0 0 1px rgba(255,255,255,.1),
     0 14px 28px -14px rgba(2,4,20,.7),
-    0 50px 100px -36px rgba(42,30,140,.6);
+    0 50px 100px -36px rgba(2,4,20,.6);
 }
 main::before{
   content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
@@ -129,7 +129,7 @@ main::before{
 }
 .hero::before{display:none}
 /* min(…,13cqi): con il testo di sistema molto ingrandito il titolo si adatta alla card invece di uscirne; a dimensione normale vale sempre il clamp */
-h1{font-size:min(clamp(2.3rem,8.5vw,3.5rem),13cqi);overflow-wrap:break-word;line-height:.95;font-weight:800;font-stretch:125%;letter-spacing:-.045em;color:#fff;margin:.1rem 0 .9rem;text-wrap:balance;text-shadow:0 18px 44px rgba(40,50,160,.45)}
+h1{font-size:min(clamp(2.3rem,8.5vw,3.5rem),13cqi);overflow-wrap:break-word;line-height:.95;font-weight:800;font-stretch:125%;letter-spacing:-.04em;color:#fff;margin:.1rem 0 .9rem;text-wrap:balance;text-shadow:0 18px 44px rgba(2,4,20,.45)}
 h2{font-size:1.35rem;font-weight:740;font-stretch:115%;letter-spacing:-.025em;line-height:1.15;color:#fff;margin-bottom:.75rem;text-wrap:balance;overflow-wrap:break-word}
 h3{font-size:1rem;font-weight:680;font-stretch:108%;color:var(--accent-hi);margin:1.35rem 0 .35rem;letter-spacing:-.01em}
 p{color:#e2ecff}
@@ -139,6 +139,7 @@ p+p{margin-top:.7rem}
 .card ul,.card ol{padding-left:1.15rem;color:#e2ecff;margin-top:.5rem}
 .card li+li{margin-top:.4rem}
 .card li::marker{color:var(--accent2)}
+:is(ul,ol,table,pre,figure)+p{margin-top:.7rem}
 
 /* Scheda dati: etichette in tono minore, nessun maiuscoletto */
 /* Filetti disegnati da ogni cella (destra e sotto) e tagliati dal bordo esterno: con un'ultima riga incompleta
@@ -175,7 +176,7 @@ figcaption{padding:.65rem .35rem .2rem;font-size:.88rem;line-height:1.5;color:va
   font-size:.9rem;font-weight:620;font-stretch:104%;color:#fff;text-decoration:none;
   border:1px solid rgba(205,222,255,.34);
   background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,0) 55%),linear-gradient(135deg,rgba(120,170,255,.42),rgba(150,130,255,.32));
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,0,0,.2),0 10px 22px -12px rgba(90,100,255,.75);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 0 -1px 0 rgba(0,0,0,.2),0 10px 22px -12px rgba(2,4,20,.75);
   transition:filter .25s var(--ease),border-color .25s var(--ease),box-shadow .25s var(--ease),transform .2s var(--ease),background-color .25s;
 }
 .btn.ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.18);color:var(--accent-hi);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
@@ -215,6 +216,7 @@ footer a{color:var(--text-secondary);text-decoration:none}
   .list{margin-inline:-.55rem}
   .list a{padding-left:.55rem}
   h2{font-size:1.2rem}
+  h1{letter-spacing:-.03em;line-height:1}
 }
 /* Le stesse sfere della home, ferme e solo CSS: le pagine interne restano nello stesso mondo
    visivo senza WebGL. Su schermi larghi stanno fuori dalla colonna di testo, mai dietro le parole. Con trasparenza ridotta restano (sono opache,
@@ -276,7 +278,7 @@ p,li{text-wrap:pretty}
 /* Effetti al passaggio del puntatore solo dove c'è un puntatore: sui telefoni non restano accesi dopo il tocco */
 @media (hover:hover){
   a:hover{color:#fff;text-decoration-color:currentColor}
-  .btn:hover{filter:brightness(1.14);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -12px rgba(110,110,255,.9);transform:translateY(-1px)}
+  .btn:hover{filter:brightness(1.14);border-color:rgba(255,255,255,.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 14px 28px -12px rgba(2,4,20,.9);transform:translateY(-1px)}
   .btn.ghost:hover{filter:none;background-color:rgba(255,255,255,.08);border-color:rgba(255,255,255,.32);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
   .list a:hover{background-color:rgba(160,185,255,.07);border-color:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 12px 24px -16px rgba(0,0,0,.7)}
   .list a:hover::after{opacity:1;transform:translateX(3px)}
