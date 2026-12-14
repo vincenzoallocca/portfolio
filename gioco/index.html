@@ -28,11 +28,14 @@
   background:rgba(9,13,38,.55);box-shadow:inset 0 0 0 1px rgba(196,214,255,.2)}
 .hud .pausa:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
 .velo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.8rem;padding:1.5rem;text-align:center;
-  background:rgba(5,8,22,.48);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+  background:radial-gradient(closest-side,rgba(5,8,22,.6),rgba(5,8,22,.08));text-shadow:0 2px 14px rgba(2,4,20,.9)}
 .velo[hidden]{display:none}
 .velo h2{margin:0;font-size:clamp(1.6rem,7cqi,2.2rem)}
 .velo p{margin:0 auto;max-width:28ch;color:var(--text-secondary)}
-.velo .punti{font-size:2.6rem;font-weight:800;font-stretch:120%;line-height:1;color:var(--text-strong);font-variant-numeric:tabular-nums}
+.velo .punti{font-size:clamp(3rem,20cqi,4.75rem);font-weight:800;font-stretch:110%;letter-spacing:-.03em;line-height:.9;color:var(--text-strong);font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+#hud-punti{transition:transform .25s var(--spring),background-color .25s}
+#hud-punti.su{transform:scale(1.18);background-color:rgba(244,114,182,.45)}
 .velo .actions{justify-content:center;margin-top:.3rem}
 .campo{container-type:inline-size}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
@@ -63,12 +66,12 @@
         <canvas id="tela" width="360" height="480" role="img" aria-label="Campo di gioco: il razzo sale tra le sfere e raccoglie cuori"></canvas>
         <div class="hud">
           <span id="hud-punti">0 punti</span>
-          <span id="hud-record">Record 0</span>
+          <span id="hud-record" hidden>Record 0</span>
           <button class="pausa" id="pausa" type="button" aria-label="Pausa" hidden>II</button>
         </div>
         <div class="velo" id="velo">
           <h2 id="velo-titolo">Pronto al decollo?</h2>
-          <p id="velo-testo">Trascina il dito o usa le frecce ← →.</p>
+          <p id="velo-testo">Trascina il dito o usa le frecce <span class="nw">← →</span>.</p>
           <div class="actions"><button class="btn" id="via" type="button">Decolla</button></div>
         </div>
         <p class="sr-only" id="annuncio" aria-live="polite"></p>
@@ -114,7 +117,7 @@
   const tasti = new Set();
 
   function nuovaPartita() {
-    g = { x: W / 2, vx: 0, tempo: 0, metri: 0, cuori: 0, oggetti: [], stelle: [], prossimo: 0.6, prossimoCuore: 1.2, finito: 0 };
+    g = { x: W / 2, vx: 0, tempo: 0, metri: 0, cuori: 0, oggetti: [], stelle: [], scintille: [], scritte: [], prossimo: 0.6, prossimoCuore: 1.2, finito: 0 };
     for (let i = 0; i < 40; i++) g.stelle.push({ x: Math.random() * W, y: Math.random() * H, z: 0.3 + Math.random() * 0.7 });
   }
   const velocita = () => Math.min(150 + g.tempo * 7, 430); // unità al secondo, cresce col tempo
@@ -149,37 +152,70 @@
       if (o.x < o.r || o.x > W - o.r) o.dx = -o.dx;
       const dx = o.x - g.x, dy = o.y - ry, dist = o.r + (o.tipo === 'cuore' ? 16 : 10);
       if (dx * dx + dy * dy < dist * dist) {
-        if (o.tipo === 'cuore') { o.preso = true; g.cuori++; }
+        if (o.tipo === 'cuore') { o.preso = true; g.cuori++; preso(o); }
         else return fine();
       }
     }
     g.oggetti = g.oggetti.filter((o) => !o.preso && o.y < H + 40);
+    effetti(dt);
     aggiornaHud();
+  }
+
+  // scintille e scritte "+25": l'unico feedback del gioco, quindi visibile ma breve
+  function schizza(x, y, n, colori, forza) {
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2, v = forza * (0.35 + Math.random());
+      g.scintille.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, vita: 1, c: colori[i % colori.length], d: 2 + Math.random() * 3 });
+    }
+  }
+  function effetti(dt) {
+    for (const s of g.scintille) { s.x += s.vx * dt; s.y += s.vy * dt; s.vy += 260 * dt; s.vita -= dt * 1.4; }
+    for (const s of g.scritte) { s.y -= 40 * dt; s.vita -= dt * 1.6; }
+    g.scintille = g.scintille.filter((s) => s.vita > 0);
+    g.scritte = g.scritte.filter((s) => s.vita > 0);
+  }
+  let pulsa = 0;
+  function preso(o) {
+    if (ridotto) return;
+    schizza(o.x, o.y, 10, ['#f472b6', '#ffc2ea', '#ffffff'], 120);
+    g.scritte.push({ x: o.x, y: o.y - 10, vita: 1 });
+    const el = $('hud-punti'); el.classList.add('su');
+    clearTimeout(pulsa); pulsa = setTimeout(() => el.classList.remove('su'), 220);
   }
 
   const punti = () => Math.floor(g.metri) + g.cuori * 25;
   function aggiornaHud() {
     $('hud-punti').textContent = `${punti()} punti`;
-    $('hud-record').textContent = `Record ${Math.max(record, punti())}`;
+    const r = Math.max(record, punti()), el = $('hud-record');
+    el.textContent = `Record ${r}`; el.hidden = r === 0;
   }
 
   function fine() {
+    aggiornaHud();
     stato = 'fine';
     g.finito = performance.now();
-    const p = punti(), nuovo = p > record;
+    const p = punti(), prima = record, nuovo = p > prima, partita = g;
     if (nuovo) { record = p; try { localStorage.setItem(CHIAVE, String(p)); } catch { /* ignora */ } }
-    if (navigator.vibrate && !ridotto) navigator.vibrate(60);
-    mostraVelo(nuovo ? 'Nuovo record!' : 'Razzo esploso',
-      `${g.cuori} ${g.cuori === 1 ? 'cuore' : 'cuori'}, ${Math.floor(g.metri)} metri. Record: ${record}.`, 'Rigioca', p);
-    $('annuncio').textContent = `Partita finita: ${p} punti. ${nuovo ? 'Nuovo record.' : `Record ${record}.`}`;
+    if (navigator.vibrate) navigator.vibrate(60);
+    if (!ridotto) schizza(g.x, H - 78, 40, ['#ffffff', '#ffb347', '#a99bff', '#67e8f9', '#f472b6'], 260);
     pausaBtn.hidden = true;
+    const bilancio = `${g.cuori} ${g.cuori === 1 ? 'cuore' : 'cuori'} · ${Math.floor(g.metri)} metri`;
+    const titolo = nuovo ? 'Nuovo record!' : p === prima ? 'Pari al record!' : 'Razzo esploso';
+    const testo = nuovo || p === prima ? bilancio : `${bilancio}. Al record (${prima}) mancano ${prima - p} punti.`;
+    // lo scoppio si vede prima che arrivi il velo; se nel frattempo riparte un'altra partita, il velo non serve più
+    setTimeout(() => { if (stato === 'fine' && g === partita) mostraVelo(titolo, testo, 'Rigioca', p); }, ridotto ? 0 : 750);
+    $('annuncio').textContent = `Partita finita: ${p} punti. ${nuovo ? 'Nuovo record.' : `Record ${record}.`}`;
   }
 
   function mostraVelo(titolo, testo, bottone, p) {
     $('velo-titolo').textContent = titolo;
     $('velo-testo').textContent = testo;
     const vecchi = velo.querySelector('.punti'); if (vecchi) vecchi.remove();
-    if (p !== undefined) { const n = document.createElement('div'); n.className = 'punti'; n.textContent = p; velo.insertBefore(n, $('velo-testo')); }
+    if (p !== undefined) {
+      const n = document.createElement('div'); n.className = 'punti'; velo.insertBefore(n, $('velo-testo'));
+      const t0 = performance.now(), conta = (t) => { const k = ridotto ? 1 : Math.min((t - t0) / 600, 1); n.textContent = Math.round(p * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(conta); };
+      conta(t0);
+    }
     via.textContent = bottone;
     velo.hidden = false;
     via.focus({ preventScroll: true });
@@ -187,7 +223,9 @@
 
   function parti() {
     if (stato !== 'pausa') nuovaPartita();
+    else g.oggetti = g.oggetti.filter((o) => o.tipo === 'cuore' || o.y < H - 220); // un attimo di respiro alla ripresa
     stato = 'gioco'; velo.hidden = true; pausaBtn.hidden = false;
+    $('campo').scrollIntoView({ block: 'nearest', behavior: ridotto ? 'auto' : 'smooth' });
     ultimo = performance.now(); accumulo = 0;
     requestAnimationFrame(ciclo);
   }
@@ -198,12 +236,12 @@
   }
 
   function ciclo(ora) {
-    if (stato !== 'gioco') { disegna(ora); return; }
-    accumulo += Math.min((ora - ultimo) / 1000, 0.1); // dopo un blocco lungo non "salta" in avanti
+    const dt = Math.min((ora - ultimo) / 1000, 0.1); // dopo un blocco lungo non "salta" in avanti
     ultimo = ora;
-    while (accumulo >= PASSO && stato === 'gioco') { aggiorna(PASSO); accumulo -= PASSO; }
+    if (stato === 'gioco') { accumulo += dt; while (accumulo >= PASSO && stato === 'gioco') { aggiorna(PASSO); accumulo -= PASSO; } }
+    else if (stato === 'fine') effetti(dt);
     disegna(ora);
-    requestAnimationFrame(ciclo);
+    if (stato === 'gioco' || (stato === 'fine' && (g.scintille.length || ora - g.finito < 400))) requestAnimationFrame(ciclo);
   }
 
   // ── disegno ──
@@ -245,18 +283,15 @@
     ctx.setTransform(scala, 0, 0, scala, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (!g) nuovaPartita();
+    const scossa = stato === 'fine' && !ridotto ? Math.max(0, 1 - (t - g.finito) / 350) * 7 : 0;
+    if (scossa) ctx.translate((Math.random() - 0.5) * scossa, (Math.random() - 0.5) * scossa);
     for (const s of g.stelle) { ctx.fillStyle = `rgba(196,214,255,${0.15 + s.z * 0.45})`; ctx.fillRect(s.x, s.y, 1.5, 1.5 + s.z * (stato === 'gioco' && !ridotto ? 6 : 1)); }
     for (const o of g.oggetti) o.tipo === 'cuore' ? cuore(o.x, o.y, o.r, t) : sfera(o);
-    const esploso = stato === 'fine';
-    razzo(g.x, t, esploso);
-    if (esploso && !ridotto) { // breve anello di esplosione
-      const k = Math.min((t - g.finito) / 500, 1);
-      if (k < 1) {
-        ctx.strokeStyle = `rgba(244,114,182,${1 - k})`; ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(g.x, H - 78, 10 + k * 50, 0, Math.PI * 2); ctx.stroke();
-        requestAnimationFrame(disegna);
-      }
-    }
+    if (stato !== 'fine' || ridotto) razzo(g.x, t, stato === 'fine');
+    for (const s of g.scintille) { ctx.globalAlpha = s.vita; ctx.fillStyle = s.c; ctx.fillRect(s.x - s.d / 2, s.y - s.d / 2, s.d, s.d); }
+    ctx.font = '800 17px "Mona Sans", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#ffc2ea';
+    for (const s of g.scritte) { ctx.globalAlpha = s.vita; ctx.fillText('+25', s.x, s.y); }
+    ctx.globalAlpha = 1;
   }
 
   // ── dimensioni nitide sui display ad alta densità ──
@@ -298,7 +333,7 @@
   via.addEventListener('click', parti);
   pausaBtn.addEventListener('click', pausa);
 
-  $('hud-record').textContent = `Record ${record}`;
+  $('hud-record').textContent = `Record ${record}`; $('hud-record').hidden = record === 0;
 })();
 </script>
 <script data-goatcounter="https://vincenzoallocca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
