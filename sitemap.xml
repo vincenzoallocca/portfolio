@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://vincenzoallocca.dev/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://vincenzoallocca.dev/assets/profilo-460.webp</image:loc>
     </image:image>
@@ -28,10 +28,6 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://vincenzoallocca.dev/articoli/visibilita-motori-ai-benchmark/</loc>
-    <lastmod>2026-12-06</lastmod>
-  </url>
-  <url>
     <loc>https://vincenzoallocca.dev/articoli/migrazione-php-sqlite-cloudflare-worker-d1/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
@@ -40,27 +36,31 @@
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
-    <loc>https://vincenzoallocca.dev/progetti/</loc>
+    <loc>https://vincenzoallocca.dev/articoli/visibilita-motori-ai-benchmark/</loc>
     <lastmod>2026-12-06</lastmod>
   </url>
   <url>
+    <loc>https://vincenzoallocca.dev/progetti/</loc>
+    <lastmod>2026-12-14</lastmod>
+  </url>
+  <url>
     <loc>https://vincenzoallocca.dev/progetti/fridays-for-future/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://vincenzoallocca.dev/assets/fridays-for-future.webp</image:loc>
     </image:image>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/haste/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/innovazione-digitale/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/nemici-miei/</loc>
-    <lastmod>2026-12-06</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <image:image>
       <image:loc>https://vincenzoallocca.dev/assets/nemici-miei-1200.webp</image:loc>
     </image:image>
