@@ -19,17 +19,20 @@
 <style>
 .campo{position:relative;margin-top:1.1rem;border-radius:1.25rem;overflow:hidden;aspect-ratio:3/4;max-height:min(72vh,40rem);margin-inline:auto;
   background:radial-gradient(120% 70% at 50% 0%,rgba(76,110,255,.28),transparent 70%),#070b22;
-  box-shadow:inset 0 0 0 1px rgba(196,214,255,.16),0 18px 40px -20px rgba(2,4,20,.9)}
+  box-shadow:inset 0 0 0 1px rgba(196,214,255,.16),0 18px 40px -20px rgba(2,4,20,.9);container-type:inline-size}
 .campo canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .hud{position:absolute;inset:.7rem .8rem auto;display:flex;justify-content:space-between;gap:.5rem;pointer-events:none;
   font-size:.85rem;font-weight:640;font-stretch:104%;font-variant-numeric:tabular-nums;color:var(--text-strong);text-shadow:0 1px 8px rgba(2,4,20,.8)}
 .hud span{padding:.25rem .6rem;border-radius:99px;background:rgba(9,13,38,.55);box-shadow:inset 0 0 0 1px rgba(196,214,255,.14)}
 .hud .pausa{pointer-events:auto;min-width:2.75rem;min-height:2.75rem;margin:-.45rem -.35rem 0 0;border:0;border-radius:99px;font:inherit;color:inherit;cursor:pointer;
-  background:rgba(9,13,38,.55);box-shadow:inset 0 0 0 1px rgba(196,214,255,.2)}
+  display:grid;place-items:center;background:rgba(9,13,38,.55);box-shadow:inset 0 0 0 1px rgba(196,214,255,.2)}
 .hud .pausa:focus-visible{outline:2px solid var(--accent-hi);outline-offset:2px}
 .velo{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.8rem;padding:1.5rem;text-align:center;
   background:radial-gradient(closest-side,rgba(5,8,22,.6),rgba(5,8,22,.08));text-shadow:0 2px 14px rgba(2,4,20,.9)}
 .velo[hidden]{display:none}
+@media (prefers-reduced-motion:no-preference){.velo{animation:entra .3s var(--spring)}.velo>*{animation:sale .4s var(--spring) backwards}.velo>:nth-child(2){animation-delay:.04s}.velo>:nth-child(n+3){animation-delay:.08s}}
+@keyframes entra{from{opacity:0}}
+@keyframes sale{from{opacity:0;transform:translateY(.5rem)}}
 .velo h2{margin:0;font-size:clamp(1.6rem,7cqi,2.2rem)}
 .velo p{margin:0 auto;max-width:28ch;color:var(--text-secondary)}
 .velo .punti{font-size:clamp(3rem,20cqi,4.75rem);font-weight:800;font-stretch:110%;letter-spacing:-.03em;line-height:.9;color:var(--text-strong);font-variant-numeric:tabular-nums}
@@ -37,7 +40,6 @@
 #hud-punti{transition:transform .25s var(--spring),background-color .25s}
 #hud-punti.su{transform:scale(1.18);background-color:rgba(244,114,182,.45)}
 .velo .actions{justify-content:center;margin-top:.3rem}
-.campo{container-type:inline-size}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media (prefers-reduced-transparency:reduce){.velo{background:rgba(5,8,22,.94);-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
@@ -67,7 +69,7 @@
         <div class="hud">
           <span id="hud-punti">0 punti</span>
           <span id="hud-record" hidden>Record 0</span>
-          <button class="pausa" id="pausa" type="button" aria-label="Pausa" hidden>II</button>
+          <button class="pausa" id="pausa" type="button" aria-label="Pausa" hidden><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="2.5" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8.5" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg></button>
         </div>
         <div class="velo" id="velo">
           <h2 id="velo-titolo">Pronto al decollo?</h2>
@@ -225,6 +227,7 @@
     if (stato !== 'pausa') nuovaPartita();
     else g.oggetti = g.oggetti.filter((o) => o.tipo === 'cuore' || o.y < H - 220); // un attimo di respiro alla ripresa
     stato = 'gioco'; velo.hidden = true; pausaBtn.hidden = false;
+    if (document.activeElement === via) pausaBtn.focus({ preventScroll: true }); // il bottone premuto sparisce: il focus non cade sul body
     $('campo').scrollIntoView({ block: 'nearest', behavior: ridotto ? 'auto' : 'smooth' });
     ultimo = performance.now(); accumulo = 0;
     requestAnimationFrame(ciclo);
