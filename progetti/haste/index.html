@@ -82,7 +82,6 @@
       "@id": "https://vincenzoallocca.dev/progetti/haste/#status-page",
       "name": "HASTE Status",
       "description": "Status page di HASTE: monitoraggio della disponibilità dei servizi, eseguita su Cloudflare Workers con database D1.",
-      "url": "https://status.haste.it/",
       "codeRepository": "https://github.com/vincenzoallocca/haste-status-new",
       "programmingLanguage": ["TypeScript", "Svelte"],
       "runtimePlatform": "Cloudflare Workers",
@@ -165,7 +164,7 @@
         <p>Il sito è servito solo in HTTPS con HSTS, una Content-Security-Policy restrittiva, il blocco dell'incorporamento da siti terzi e una Referrer-Policy restrittiva: intestazioni HTTP che chiunque può verificare.</p>
 
         <h3>Status page</h3>
-        <p>Per sapere subito se qualcosa non funziona, HASTE ha una <a href="https://status.haste.it/" rel="noopener">status page</a> separata dal sito principale. È un'applicazione SvelteKit (Svelte 5, TypeScript, Tailwind CSS) eseguita su un Cloudflare Worker con database D1, che controlla periodicamente la disponibilità dei servizi e registra gli incidenti. Il codice ha test con Vitest ed è <a href="https://github.com/vincenzoallocca/haste-status-new" rel="noopener">pubblico su GitHub</a>.</p>
+        <p>Per sapere subito se qualcosa non funziona, ho sviluppato per HASTE una status page separata dal sito principale: un'applicazione SvelteKit (Svelte 5, TypeScript, Tailwind CSS) eseguita su un Cloudflare Worker con database D1, che controlla periodicamente la disponibilità dei servizi e registra gli incidenti. Il codice ha test con Vitest ed è <a href="https://github.com/vincenzoallocca/haste-status-new" rel="noopener">pubblico su GitHub</a>.</p>
 
         <h3>Leggibile da motori di ricerca e assistenti AI</h3>
         <p>haste.it pubblica un <a href="https://haste.it/.well-known/api-catalog" rel="noopener">catalogo delle API</a> nella cartella <code>/.well-known/</code> e offre in JSON gli articoli del magazine e i <a href="https://haste.it/petizione/dati" rel="noopener">dati aperti della petizione</a>, che contengono solo conteggi e nessun dato personale. Così un assistente AI può leggere i contenuti in modo strutturato invece di interpretare l'HTML.</p>
@@ -176,12 +175,20 @@
         <h2 id="link">Approfondisci</h2>
         <div class="actions">
           <a class="btn" href="https://haste.it/" rel="noopener"><span>Visita haste.it</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
-          <a class="btn ghost" href="https://status.haste.it/" rel="noopener"><span>Status page</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           <a class="btn ghost" href="https://github.com/vincenzoallocca/haste-status-new" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg><span>Codice su GitHub</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16L16 8M9 8h7v7"/></svg></a>
           <a class="btn ghost" href="/progetti/innovazione-digitale/"><span>Innovazione digitale e civic tech</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
           <a class="btn ghost" href="/articoli/dati-aperti-privacy-partecipazione/"><span>Dati aperti e privacy su HASTE</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
         </div>
         <p class="note">Intestazioni di sicurezza, file in <code>/.well-known/</code>, dati aperti e <code>robots.txt</code> sono verificabili da chiunque su haste.it; il codice della status page è pubblico.</p>
+      </section>
+
+      <section class="card" aria-labelledby="scrivimi">
+        <h2 id="scrivimi">Scrivimi</h2>
+        <p>Per uno stage, un progetto o una collaborazione.</p>
+        <div class="actions">
+          <a class="btn" href="mailto:vincenzoallocca07@gmail.com"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Scrivi un'email</span></a>
+          <a class="btn ghost" href="/#contatti"><span>Tutti i contatti</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+        </div>
       </section>
     </article>
   </main>

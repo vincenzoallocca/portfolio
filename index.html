@@ -780,6 +780,13 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
   html.js-motion .glass{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 }
 
+/* Ripiego per GPU assente o troppo lenta (classe impostata dal JS della scena): sfere ferme e vetro
+   senza sfocatura dal vivo, come su telefono. In fondo e con html. davanti per vincere su html[data-lite]. */
+html.lowfx .orb{animation:none;will-change:auto}
+html.lowfx .glass{-webkit-backdrop-filter:none;backdrop-filter:none}
+html.lowfx .side,html.lowfx .tile{--tint:.74}
+html.lowfx main{--tint:.76}
+
 </style>
 </head>
 <body>
@@ -1377,10 +1384,21 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
       alpha:true,
       premultipliedAlpha:true,
       powerPreference:'low-power',
-      preserveDrawingBuffer:false
-    })||cv.getContext('experimental-webgl');
+      preserveDrawingBuffer:false,
+      /* Il browser rifiuta il contesto se dovrebbe disegnarlo via software (GPU assente o in blocklist):
+         lì la scena costerebbe secondi di CPU, quindi restano le sfere CSS ferme */
+      failIfMajorPerformanceCaveat:true
+    });
     if(!gl){
-      if(window.__startFallbackMotion)window.__startFallbackMotion();
+      if(window.__staticFallback)window.__staticFallback();
+      return;
+    }
+    /* Stessa verifica per i browser che ignorano l'opzione: renderer software riconoscibile dal nome */
+    var ren=String(gl.getParameter(gl.RENDERER)||'');
+    if(/^webkit webgl$/i.test(ren)){var dri=gl.getExtension('WEBGL_debug_renderer_info');if(dri)ren=String(gl.getParameter(dri.UNMASKED_RENDERER_WEBGL)||'')}
+    if(/swiftshader|llvmpipe|softpipe|software|basic render/i.test(ren)){
+      var lose=gl.getExtension('WEBGL_lose_context');if(lose)lose.loseContext();
+      if(window.__staticFallback)window.__staticFallback();
       return;
     }
 
@@ -1608,7 +1626,12 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
     var gapDeep=48,lastInput=performance.now();
     var activeUntil=0;
 
-    function goLite(){lite=true;root.setAttribute('data-lite','');quality=mobile?1:.9;gapActive=gapIdle=45;resize(true)}
+    function goLite(){lite=true;root.setAttribute('data-lite','');quality=mobile?1:.9;gapActive=gapIdle=45;slow=0;resize(true)}
+    function stop3D(){
+      dead=true;
+      if(raf){cancelAnimationFrame(raf);raf=0}
+      if(window.__staticFallback)window.__staticFallback();
+    }
 
     if(navigator.getBattery){
       navigator.getBattery().then(function(b){
@@ -1636,7 +1659,12 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
       if(tier===0){draw(6);raf=0;return}
       raf=requestAnimationFrame(frame);
       var rd=(now-lastRaf)/1000;lastRaf=now;
-      if(rd>0&&rd<.5){ema=ema*.95+rd*.05;if(!lite){slow=ema>.028?slow+1:0;if(slow>90)goLite()}}
+      if(rd>0&&rd<.5){
+        ema=ema*.95+rd*.05;
+        if(!lite){slow=ema>.028?slow+1:0;if(slow>90)goLite()}
+        /* Anche in modalità leggera sotto i ~22 fps per circa 4 s: la scena si spegne e restano le sfere CSS ferme */
+        else{slow=ema>.045?slow+1:0;if(slow>90){stop3D();return}}
+      }
       var gap=now<activeUntil||now<trans?gapActive:(now-lastInput>15000?Math.max(gapIdle,gapDeep):gapIdle);
       if(now-lastDraw<gap-1)return;
       var dt=Math.min((now-lastDraw)/1000,.05);lastDraw=now;if(dt<=0)return;
@@ -1799,6 +1827,13 @@ aside{transition:opacity .3s var(--ease),visibility .3s}
       }
     }
     fallbackRaf=requestAnimationFrame(motionFrame);
+  };
+  /* Dispositivo senza accelerazione grafica o troppo lento per la scena: sfere CSS ferme, nessun rAF,
+     vetro senza sfocatura dal vivo come su telefono (stessa luce, pannelli più coprenti) */
+  window.__staticFallback=function(){
+    if(fallbackRaf){cancelAnimationFrame(fallbackRaf);fallbackRaf=0}
+    root.classList.remove('gl','js-motion');
+    root.classList.add('lowfx');
   };
   window.__stopFallbackMotion=function(){
     if(fallbackRaf){cancelAnimationFrame(fallbackRaf);fallbackRaf=0}

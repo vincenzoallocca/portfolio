@@ -33,3 +33,8 @@ Recruiters and companies, collaborators and clients, the HASTE community, and pe
 - BUMP! starts sharing on every tap and, without navigator.share, overwrites the clipboard (index.html:1249, 1313).
 - Source for "circa 10.000 firme" (EcoGreen, index.html:996).
 - Desktop inner-scroll card with "Continua" (index.html:825).
+- status.haste.it does not resolve (DNS, 2026-12-14): links removed from progetti/haste, innovazione-digitale and llms.txt, repository link kept. If the status page comes back, restore the links.
+
+## Performance
+- Reference: the project Lighthouse CI on Ubuntu (3 mobile runs). Local Windows headless numbers are not reliable for this site.
+- 3D scene: skipped when the browser would render WebGL in software (failIfMajorPerformanceCaveat + renderer name) and stopped if it stays under ~22 fps in lite mode; fallback html.lowfx = static CSS orbs, no live blur (2026-12-14).
