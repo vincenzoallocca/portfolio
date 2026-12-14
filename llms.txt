@@ -35,7 +35,7 @@
 ## Profilo
 
 - Nome completo: Vincenzo Cristiano Allocca; forma breve usata nei profili: Vincenzo Allocca (username: vincenzoallocca)
-- Ruolo: Software Developer full-stack, fondatore di HASTE Collective, studente di Ingegneria Informatica
+- Ruolo: Digital Entrepreneur, fondatore di HASTE Collective, sviluppatore software full-stack, studente di Ingegneria Informatica
 - Base: Napoli (Campania); impegno civico a Marigliano
 - Lingue: italiano, inglese (articoli tecnici in inglese su DEV)
 - Profili ufficiali: solo quelli elencati in questo file e nel JSON-LD di https://vincenzoallocca.dev/

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rigenera le immagini Open Graph (1200×630, JPEG) dai modelli HTML in questa cartella.
-// assets/og-image.jpg è la vecchia immagine della home ("Digital Entrepreneur"), non più referenziata:
+// assets/og-image.jpg è una vecchia immagine della home, non più referenziata:
 // dal 19/11/2026 la home usa assets/og-home.jpg, generata da home.html.
 //
 //   npm i --no-save --prefix .og-tmp puppeteer-core@24

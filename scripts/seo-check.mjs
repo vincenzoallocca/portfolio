@@ -416,11 +416,11 @@ else {
 // ── identità e disambiguazione (regressioni del ciclo SEO/GEO 2026-12) ──
 // Il sito rappresenta Vincenzo Cristiano Allocca, sviluppatore software. Esiste un omonimo
 // (docente di idrogeologia) nella stessa università: l'università non deve essere il tratto
-// distintivo principale, e ruoli generici come "Digital Entrepreneur" non devono tornare.
+// distintivo principale. Il ruolo "Digital Entrepreneur" è tornato per scelta del proprietario (14/12/2026).
 const FULL_NAME = 'Vincenzo Cristiano Allocca';
 const SHORT_NAME = 'Vincenzo Allocca';
 const PERSON_ID = `${ORIGIN}/#person`;
-const BANNED_ROLES = [/digital entrepreneur/i];
+const BANNED_ROLES = [];
 
 function webpSize(file) {
   // Legge larghezza e altezza da un file WebP (VP8, VP8L, VP8X) senza dipendenze.
