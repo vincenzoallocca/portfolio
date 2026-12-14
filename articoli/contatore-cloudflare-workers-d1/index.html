@@ -151,7 +151,7 @@
 <li><strong>un voto per dispositivo:</strong> ricaricare la pagina o mandare cento richieste da uno script non deve gonfiare il totale;</li>
 <li><strong>nessun dato personale in chiaro:</strong> per limitare gli abusi servono indirizzo IP e User-Agent, ma non voglio conservarli.</li>
 </ul>
-<p>La soluzione non è un singolo trucco, ma una serie di vincoli dal più forte al più debole. Il più forte vive nel database; gli altri servono a rendere costoso aggirarlo.</p>
+<p>La soluzione è una serie di vincoli, dal più forte al più debole. Il più forte vive nel database; gli altri servono a rendere costoso aggirarlo.</p>
 </section>
 <section class="card">
 <h2 id="l-architettura-in-breve">L'architettura in breve</h2>
@@ -254,8 +254,8 @@ ON CONFLICT (device_hash) DO NOTHING</code></pre>
 </section>
 <section class="card">
 <h2 id="cosa-questo-sistema-non-fa">Cosa questo sistema non fa</h2>
-<p>È giusto dirlo chiaramente: chi controlla molti indirizzi IP e molti browser può far salire il contatore. Non è un sistema di voto e non pretende di esserlo. L'obiettivo era un numero <strong>credibile</strong>, ottenuto senza account e senza raccogliere dati personali, e i tetti per IP rendono l'abuso molto più lento e visibile.</p>
-<p>La lezione che mi porto dietro vale anche fuori da questo progetto: <strong>la regola importante va messa nel posto più difficile da aggirare</strong>. Cookie, token e rate limit filtrano il rumore; il vincolo <code>UNIQUE</code> nel database garantisce la regola.</p>
+<p>Chi controlla molti indirizzi IP e molti browser può far salire il contatore. Non è un sistema di voto e non pretende di esserlo. L'obiettivo era un numero <strong>credibile</strong>, ottenuto senza account e senza raccogliere dati personali, e i tetti per IP rendono l'abuso molto più lento e visibile.</p>
+<p>Quello che mi porto dietro vale anche per altri progetti: <strong>la regola importante va messa nel posto più difficile da aggirare</strong>. Cookie, token e rate limit filtrano il rumore; il vincolo <code>UNIQUE</code> nel database garantisce la regola.</p>
 </section>
       <section class="card" aria-labelledby="fonti">
         <h2 id="fonti">Codice e riferimenti</h2>
