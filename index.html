@@ -935,7 +935,7 @@ html.lowfx main{--tint:.76}
       <div class="panel" id="about" data-title="Chi sono" tabindex="-1">
         <section class="card" aria-labelledby="abt">
           <h2 id="abt" class="panel-h1">Chi sono</h2>
-          <p>Sono <b>Vincenzo Cristiano Allocca</b>, ho 19 anni e vengo da Marigliano, in provincia di Napoli. Studio Ingegneria Informatica alla Federico II. Mi interessano la tecnologia, la comunicazione e il modo in cui l'innovazione cambia la società.</p>
+          <p>Sono <b>Vincenzo Cristiano Allocca</b>, ho <span id="eta">19</span> anni e vengo da Marigliano, in provincia di Napoli. Studio Ingegneria Informatica alla Federico II. Mi interessano la tecnologia, la comunicazione e il modo in cui l'innovazione cambia la società.</p>
           <p>Ho fondato <b>HASTE</b>, un progetto indipendente nato in Campania, con cui provo nuovi modi di fare editoria e di creare spazi per la cultura. Intanto sviluppo software e progetti open source.</p>
           <p>Mi appassionano anche la politica, l'attualità, la storia e il modo in cui funziona una comunità. Milito nel <b>Partito Democratico</b> e mi interessano soprattutto la partecipazione civica e i cambiamenti del mio territorio.</p>
           <p>Seguo da vicino quello che succede a Marigliano, in Campania e in Europa, per capire quanto le scelte politiche e i cambiamenti sociali pesano sulla vita delle persone.</p>
@@ -1835,6 +1835,50 @@ html.lowfx main{--tint:.76}
     if(fallbackRaf){cancelAnimationFrame(fallbackRaf);fallbackRaf=0}
     root.classList.remove('js-motion');
   };
+})();
+</script>
+<script>
+/* Età calcolata dalla data di nascita (11/01/2007), così si aggiorna da sola; nel giorno del compleanno
+   parte una pioggia di coriandoli. ?coriandoli la mostra in qualunque giorno, per provarla. */
+(() => {
+  const oggi = new Date(), mese = oggi.getMonth(), giorno = oggi.getDate();
+  const eta = oggi.getFullYear() - 2007 - (mese === 0 && giorno < 11 ? 1 : 0);
+  const el = document.getElementById('eta');
+  if (el) el.textContent = eta;
+  const compleanno = mese === 0 && giorno === 11;
+  if (!(compleanno || /[?&]coriandoli\b/.test(location.search))) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const c = document.createElement('canvas');
+  c.setAttribute('aria-hidden', 'true');
+  c.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999';
+  document.body.appendChild(c);
+  const ctx = c.getContext('2d'), dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { c.width = innerWidth * dpr; c.height = innerHeight * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  size(); addEventListener('resize', size);
+  const colori = ['#8cc2ff', '#a99bff', '#67e8f9', '#f472b6', '#ffffff'];
+  const pezzi = Array.from({ length: Math.min(180, Math.round(innerWidth / 6)) }, () => ({
+    x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.6,
+    vx: (Math.random() - 0.5) * 2.4, vy: 2 + Math.random() * 3,
+    w: 6 + Math.random() * 6, h: 3 + Math.random() * 4,
+    r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+    colore: colori[(Math.random() * colori.length) | 0]
+  }));
+  const fine = performance.now() + 5000;
+  const frame = (t) => {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    let vivi = 0;
+    for (const p of pezzi) {
+      p.vy += 0.04; p.x += p.vx + Math.sin((t + p.r * 900) / 400) * 0.6; p.y += p.vy; p.r += p.vr;
+      if (p.y > innerHeight + 20) { if (t > fine) continue; p.y = -20; p.vy = 2 + Math.random() * 3; }
+      vivi++;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+      ctx.fillStyle = p.colore; ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h * Math.abs(Math.cos(p.r * 2)) + 1);
+      ctx.restore();
+    }
+    if (vivi) requestAnimationFrame(frame); else { removeEventListener('resize', size); c.remove(); }
+  };
+  requestAnimationFrame(frame);
 })();
 </script>
 <script data-goatcounter="https://vincenzoallocca.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
