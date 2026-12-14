@@ -497,8 +497,7 @@ h1 span{display:block}
 .lead a,.note-name a{color:var(--accent-hi);text-decoration:underline;text-decoration-color:rgba(140,194,255,.5);text-underline-offset:.2em;text-decoration-thickness:1px}
 .lead a:hover,.note-name a:hover{text-decoration-color:currentColor}
 
-.sub{display:flex;align-items:center;gap:.6rem;font-family:var(--font-body);font-size:.95rem;font-weight:600;font-stretch:106%;line-height:1.4;color:var(--accent-hi);letter-spacing:-.005em}
-.sub::before{content:"";flex:none;width:1.75rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--cyan),var(--accent2))}
+.sub{font-family:var(--font-body);font-size:.95rem;font-weight:600;font-stretch:106%;line-height:1.4;color:var(--accent-hi);letter-spacing:-.005em}
 .lead{font-size:1rem;line-height:1.65;color:var(--text-secondary);max-width:58ch}
 .panel-h1{
   font-family:var(--display);font-size:clamp(1.75rem,8.5cqi,2.35rem);font-weight:800;font-stretch:122%;letter-spacing:-.035em;color:#fff;margin-bottom:.7rem;line-height:1;text-wrap:balance;
@@ -576,8 +575,6 @@ h2{font-family:var(--display);font-size:1.125rem;font-weight:720;font-stretch:11
 /* Lente: l'unico progetto sollevato sopra la lastra (HASTE) */
 .feature{container-type:inline-size}
 .feature h2{font-size:min(clamp(2.1rem,9vw,2.85rem),24cqi);font-weight:800;font-stretch:125%;letter-spacing:-.04em;line-height:.95;margin-bottom:.45rem}
-.feature .role{display:inline-flex;align-items:center;gap:.45rem;font-size:.84rem;font-weight:620;font-stretch:106%;color:var(--accent-hi);margin-bottom:.2rem}
-.feature .role::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 3px rgba(103,232,249,.16)}
 
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.75rem}
 .chips li{padding:.22rem .62rem;border-radius:.55rem;font-size:.8125rem;font-weight:540;font-stretch:104%;letter-spacing:0;line-height:1.3;color:#d6e7ff;background:rgba(140,194,255,.07);border:1px solid rgba(160,200,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
@@ -835,13 +832,12 @@ html.lowfx main{--tint:.76}
       <div class="panel" id="home" data-title="Home" tabindex="-1">
         <div class="intro">
           <h1><span>Vincenzo</span> <span class="h1-mid">Cristiano</span> <span>Allocca</span></h1>
-          <p class="sub">Digital Entrepreneur · portfolio personale</p>
+          <p class="sub">Digital Entrepreneur</p>
           <p class="lead">Scrivo software per il web, soprattutto backend e infrastruttura su Cloudflare Workers, e pubblico il codice su GitHub come <a href="https://github.com/vincenzoallocca" rel="noopener me">vincenzoallocca</a>. Ho fondato HASTE, un collettivo culturale indipendente nato in Campania, e ne sviluppo la piattaforma. Studio Ingegneria Informatica.</p>
         </div>
 
         <section class="card feature" aria-labelledby="haste">
           <h2 id="haste">HASTE</h2>
-          <p class="role">Fondatore e sviluppatore</p>
           <p>HASTE Collective è un collettivo culturale indipendente e auto-organizzato nato in Campania nel 2026: una piattaforma editoriale, culturale e civica che ho fondato e di cui curo l'architettura tecnica, l'infrastruttura web e l'evoluzione digitale.</p>
           <ul class="chips">
             <li>Cloudflare Workers</li><li>D1</li><li>KV</li><li>TypeScript</li><li>Vitest</li>
