@@ -261,24 +261,49 @@
     ctx.bezierCurveTo(-14, 0, -12, -12, 0, -5); ctx.bezierCurveTo(12, -12, 14, 0, 0, 10); ctx.fill();
     ctx.restore();
   }
+  // razzo nello stile delle sfere del sito: luce da in alto a sinistra, viola per punta e alette, oblò di vetro ciano
   function razzo(x, t, esploso) {
-    const y = H - 78;
-    ctx.save(); ctx.translate(x, y);
+    ctx.save(); ctx.translate(x, H - 78);
     ctx.rotate(Math.max(-0.35, Math.min(0.35, (g ? g.vx : 0) / 900)));
-    if (!esploso) { // fiamma
-      const f = 16 + (ridotto ? 0 : Math.sin(t / 40) * 4);
-      const gf = ctx.createLinearGradient(0, 18, 0, 18 + f);
-      gf.addColorStop(0, '#fff4c2'); gf.addColorStop(0.5, '#ffb347'); gf.addColorStop(1, 'rgba(244,114,182,0)');
-      ctx.fillStyle = gf; ctx.beginPath(); ctx.moveTo(-7, 18); ctx.quadraticCurveTo(0, 18 + f * 1.4, 7, 18); ctx.fill();
+    const lin = (x0, y0, x1, y1, stop) => { const gr = ctx.createLinearGradient(x0, y0, x1, y1); stop.forEach((c, i) => gr.addColorStop(i / (stop.length - 1), c)); return gr; };
+    const forma = (punti) => { ctx.beginPath(); ctx.moveTo(...punti[0]); for (const p of punti.slice(1)) ctx.lineTo(...p); ctx.closePath(); ctx.fill(); };
+
+    if (!esploso) { // fiamma al plasma: nucleo bianco, alone ciano che sfuma nel viola
+      const f = 20 + (ridotto ? 0 : Math.sin(t / 37) * 3 + Math.sin(t / 23) * 2);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      ctx.fillStyle = lin(0, 23, 0, 23 + f, ['rgba(200,251,255,.9)', 'rgba(103,232,249,.7)', 'rgba(139,92,246,.35)', 'rgba(139,92,246,0)']);
+      ctx.beginPath(); ctx.moveTo(-6, 23); ctx.bezierCurveTo(-6, 23 + f * 0.5, -1.5, 23 + f * 0.8, 0, 23 + f); ctx.bezierCurveTo(1.5, 23 + f * 0.8, 6, 23 + f * 0.5, 6, 23); ctx.fill();
+      ctx.fillStyle = lin(0, 23, 0, 23 + f * 0.55, ['rgba(255,255,255,.95)', 'rgba(200,251,255,0)']);
+      ctx.beginPath(); ctx.moveTo(-3, 23); ctx.quadraticCurveTo(0, 23 + f * 0.7, 3, 23); ctx.fill();
+      ctx.restore();
     }
-    ctx.fillStyle = '#a99bff'; // alette
-    ctx.beginPath(); ctx.moveTo(-9, 6); ctx.lineTo(-17, 20); ctx.lineTo(-8, 18); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(9, 6); ctx.lineTo(17, 20); ctx.lineTo(8, 18); ctx.fill();
-    const gc = ctx.createLinearGradient(-10, 0, 10, 0);
-    gc.addColorStop(0, '#c9d6f2'); gc.addColorStop(0.5, '#ffffff'); gc.addColorStop(1, '#9fb3dd');
-    ctx.fillStyle = gc; ctx.beginPath(); // corpo
-    ctx.moveTo(0, -26); ctx.bezierCurveTo(13, -14, 11, 10, 8, 19); ctx.lineTo(-8, 19); ctx.bezierCurveTo(-11, 10, -13, -14, 0, -26); ctx.fill();
-    ctx.fillStyle = '#67e8f9'; ctx.beginPath(); ctx.arc(0, -6, 4.5, 0, Math.PI * 2); ctx.fill(); // oblò
+
+    ctx.fillStyle = lin(-18, 6, -9, 22, ['#d3a8ff', '#8b5cf6', '#4c1fb8']); // aletta in luce
+    ctx.beginPath(); ctx.moveTo(-9, 3); ctx.quadraticCurveTo(-18, 9, -18.5, 21); ctx.lineTo(-9.5, 17); ctx.fill();
+    ctx.fillStyle = lin(9, 6, 18, 22, ['#8b5cf6', '#4c1fb8', '#2e1278']); // aletta in ombra
+    ctx.beginPath(); ctx.moveTo(9, 3); ctx.quadraticCurveTo(18, 9, 18.5, 21); ctx.lineTo(9.5, 17); ctx.fill();
+
+    ctx.fillStyle = lin(-7.5, 0, 7.5, 0, ['#6b76a8', '#3a4170', '#1f2448']); // ugello
+    forma([[-5.5, 18], [5.5, 18], [7, 23.5], [-7, 23.5]]);
+
+    ctx.beginPath(); // corpo
+    ctx.moveTo(0, -28); ctx.bezierCurveTo(8.5, -22, 11, -9, 10.2, 5); ctx.lineTo(8, 18.5); ctx.lineTo(-8, 18.5); ctx.lineTo(-10.2, 5); ctx.bezierCurveTo(-11, -9, -8.5, -22, 0, -28);
+    ctx.fillStyle = lin(-11, 0, 11, 0, ['#ffffff', '#eef2ff', '#c3cdec', '#7f8dc2']); ctx.fill();
+    ctx.save(); ctx.clip();
+    ctx.fillStyle = lin(-10, 0, 10, 0, ['#e4ccff', '#a77bff', '#6a35e0', '#3d1699']); ctx.fillRect(-12, -29, 24, 14); // punta
+    ctx.fillStyle = 'rgba(46,18,120,.35)'; ctx.fillRect(-12, -15, 24, 0.8);
+    ctx.fillStyle = lin(-10, 0, 10, 0, ['#b9a8ff', '#8b5cf6', '#4c1fb8']); ctx.fillRect(-12, 11, 24, 2.4); // fascia
+    ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.fillRect(-7.2, -12, 1.3, 20); // riflesso lungo il lato in luce
+    ctx.restore();
+
+    ctx.fillStyle = lin(-5, -10, 5, 0, ['#e8edff', '#7f8dc2']); ctx.beginPath(); ctx.arc(0, -4, 5.3, 0, Math.PI * 2); ctx.fill(); // oblò
+    const vetro = ctx.createRadialGradient(-1.4, -5.6, 0.4, 0, -4, 4);
+    vetro.addColorStop(0, '#c8fbff'); vetro.addColorStop(0.5, '#1b8ea3'); vetro.addColorStop(1, '#0a2340');
+    ctx.fillStyle = vetro; ctx.beginPath(); ctx.arc(0, -4, 3.9, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.beginPath(); ctx.ellipse(-1.4, -5.5, 1.2, 0.8, -0.6, 0, Math.PI * 2); ctx.fill();
+
+    ctx.fillStyle = lin(-1.5, 0, 1.5, 0, ['#a77bff', '#4c1fb8']); // aletta centrale, vista di taglio
+    forma([[-1, 13.4], [1, 13.4], [1.7, 24], [-1.7, 24]]);
     ctx.restore();
   }
 
