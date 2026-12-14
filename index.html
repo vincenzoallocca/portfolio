@@ -832,7 +832,7 @@ html.lowfx main{--tint:.76}
         <div class="intro">
           <h1><span>Vincenzo Allocca</span></h1>
           <p class="sub">Digital Entrepreneur</p>
-          <p class="lead">Vengo da Marigliano e studio Ingegneria Informatica alla Federico II. Ho fondato HASTE, un progetto indipendente di editoria e cultura nato in Campania, e sviluppo software: il mio codice è su GitHub come <a href="https://github.com/vincenzoallocca" rel="noopener me">vincenzoallocca</a>. Faccio politica nel Partito Democratico e seguo da vicino quello che succede nel mio territorio.</p>
+          <p class="lead">Ho <span class="eta">19</span> anni, vengo da Marigliano e studio Ingegneria Informatica alla Federico II. Ho fondato HASTE, un progetto indipendente di editoria e cultura nato in Campania, e sviluppo software. Milito nel Partito Democratico e seguo da vicino quello che succede nel mio territorio.</p>
         </div>
 
         <section class="card feature" aria-labelledby="haste">
@@ -935,7 +935,7 @@ html.lowfx main{--tint:.76}
       <div class="panel" id="about" data-title="Chi sono" tabindex="-1">
         <section class="card" aria-labelledby="abt">
           <h2 id="abt" class="panel-h1">Chi sono</h2>
-          <p>Sono <b>Vincenzo Cristiano Allocca</b>, ho <span id="eta">19</span> anni e vengo da Marigliano, in provincia di Napoli. Studio Ingegneria Informatica alla Federico II. Mi interessano la tecnologia, la comunicazione e il modo in cui l'innovazione cambia la società.</p>
+          <p>Sono <b>Vincenzo Cristiano Allocca</b>, ho <span class="eta">19</span> anni e vengo da Marigliano, in provincia di Napoli. Studio Ingegneria Informatica alla Federico II. Mi interessano la tecnologia, la comunicazione e il modo in cui l'innovazione cambia la società.</p>
           <p>Ho fondato <b>HASTE</b>, un progetto indipendente nato in Campania, con cui provo nuovi modi di fare editoria e di creare spazi per la cultura. Intanto sviluppo software e progetti open source.</p>
           <p>Mi appassionano anche la politica, l'attualità, la storia e il modo in cui funziona una comunità. Milito nel <b>Partito Democratico</b> e mi interessano soprattutto la partecipazione civica e i cambiamenti del mio territorio.</p>
           <p>Seguo da vicino quello che succede a Marigliano, in Campania e in Europa, per capire quanto le scelte politiche e i cambiamenti sociali pesano sulla vita delle persone.</p>
@@ -1843,8 +1843,7 @@ html.lowfx main{--tint:.76}
 (() => {
   const oggi = new Date(), mese = oggi.getMonth(), giorno = oggi.getDate();
   const eta = oggi.getFullYear() - 2007 - (mese === 0 && giorno < 11 ? 1 : 0);
-  const el = document.getElementById('eta');
-  if (el) el.textContent = eta;
+  document.querySelectorAll('.eta').forEach((el) => { el.textContent = eta; });
   const compleanno = mese === 0 && giorno === 11;
   if (!(compleanno || /[?&]coriandoli\b/.test(location.search))) return;
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
