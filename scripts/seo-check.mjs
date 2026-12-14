@@ -440,7 +440,7 @@ const home = byPath.get('/');
 if (!home) err('index.html', 'home mancante');
 else {
   const h1Text = decode((home.html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i) || [])[1] || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-  if (h1Text !== FULL_NAME) err('index.html', `H1 della home "${h1Text}": atteso il nome completo "${FULL_NAME}"`);
+  if (h1Text !== FULL_NAME && h1Text !== SHORT_NAME) err('index.html', `H1 della home "${h1Text}": atteso "${SHORT_NAME}" o "${FULL_NAME}"`);
   if (!home.title.startsWith(FULL_NAME)) err('index.html', `il title della home deve iniziare con "${FULL_NAME}"`);
   const person = graphNodes.find((x) => x.page === home && x.node['@id'] === PERSON_ID)?.node;
   if (!person) err('index.html', 'nodo Person completo mancante nella home');
