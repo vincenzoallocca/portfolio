@@ -41,6 +41,7 @@ jobs:
             assets
             articoli
             progetti
+            gioco
             .well-known
         run: |
           mkdir _site
