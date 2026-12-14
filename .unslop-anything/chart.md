@@ -24,16 +24,14 @@ Recruiters and companies, collaborators and clients, the HASTE community, and pe
 - Single h1 (the full name) only in the Home tab; the other tabs use h2.panel-h1: scripts/seo-check.mjs requires exactly one h1 equal to the full name (visit 2026-12-14).
 - focus-removed on main#contenuto and .panel (index.html, outline:none) and pagina.css:90: tabindex="-1" targets focused only by script; links and buttons have :focus-visible (index.html:248). False positive, visit 2026-12-14.
 
+## Decided
+- Status page deleted by the owner (2026-12-14): links removed, text in the past tense, public repository kept.
+- BUMP! sharing, the "10.000 firme" source and the desktop inner-scroll card: owner said to leave them as they are (2026-12-14). Do not re-flag.
+
 ## Off limits
 - BUMP! logic and the Worker in bump/ (cookies, tokens, limits): do not touch the business logic; copy and label only with the owner's OK.
 - Only true, verifiable facts: no metrics, clients, testimonials or collaborations that are not documented (PRODUCT.md).
 - Static site on GitHub Pages: no frameworks or build steps.
-
-## Open with the owner (2026-12-14)
-- BUMP! starts sharing on every tap and, without navigator.share, overwrites the clipboard (index.html:1249, 1313).
-- Source for "circa 10.000 firme" (EcoGreen, index.html:996).
-- Desktop inner-scroll card with "Continua" (index.html:825).
-- status.haste.it does not resolve (DNS, 2026-12-14): links removed from progetti/haste, innovazione-digitale and llms.txt, repository link kept. If the status page comes back, restore the links.
 
 ## Performance
 - Reference: the project Lighthouse CI on Ubuntu (3 mobile runs). Local Windows headless numbers are not reliable for this site.
