@@ -103,6 +103,7 @@
   ]
 }
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto principale</a>
@@ -118,13 +119,28 @@
         <h1 id="titolo">Controlli SEO automatici per un sito statico su GitHub Actions</h1>
         <p class="lead">Il mio portfolio è HTML scritto a mano, pubblicato su GitHub Pages, senza framework né build. È veloce e semplice, ma non ha nessuno che controlli al posto mio canonical, dati strutturati o sitemap. Per questo ogni push passa da una serie di controlli automatici: errori che bloccano, avvisi che no. Ecco come sono organizzati e perché.</p>
       </section>
+      <nav class="card indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">In questo articolo</h2>
+        <ol>
+          <li><a href="#perche-un-sito-statico-ha-bisogno-di-test-seo">Perché un sito statico ha bisogno di test SEO</a></li>
+          <li><a href="#lo-schema-quattro-job-due-livelli-di-gravita">Lo schema: quattro job, due livelli di gravità</a></li>
+          <li><a href="#lo-script-senza-dipendenze">Lo script senza dipendenze</a></li>
+          <li><a href="#dati-strutturati-coerenza-tra-pagine-non-solo-sintassi">Dati strutturati: coerenza tra pagine, non solo sintassi</a></li>
+          <li><a href="#sitemap-robots-feed-e-llms-txt">Sitemap, robots, feed e llms.txt</a></li>
+          <li><a href="#test-di-regressione-per-l-identita">Test di regressione per l'identità</a></li>
+          <li><a href="#pubblicare-solo-cio-che-e-pubblico">Pubblicare solo ciò che è pubblico</a></li>
+          <li><a href="#lighthouse-ci-senza-falsi-allarmi">Lighthouse CI senza falsi allarmi</a></li>
+          <li><a href="#cosa-resta-fuori">Cosa resta fuori</a></li>
+          <li><a href="#fonti">Codice e riferimenti</a></li>
+        </ol>
+      </nav>
 <section class="card">
-<h2>Perché un sito statico ha bisogno di test SEO</h2>
+<h2 id="perche-un-sito-statico-ha-bisogno-di-test-seo">Perché un sito statico ha bisogno di test SEO</h2>
 <p>Con un generatore di siti molte cose sono garantite dal template: ogni pagina ha un canonical, la sitemap si rigenera da sola. Scrivendo l'HTML a mano, ogni pagina è un'occasione per sbagliare in modo silenzioso: un canonical copiato dalla pagina precedente, una data nel JSON-LD senza fuso orario, una pagina nuova dimenticata nella sitemap. Nessuno di questi errori rompe la pagina nel browser, quindi nessuno se ne accorge, finché Search Console non lo segnala settimane dopo.</p>
 <p>L'obiettivo dei controlli è spostare quella scoperta dal "settimane dopo" al "prima del merge".</p>
 </section>
 <section class="card">
-<h2>Lo schema: quattro job, due livelli di gravità</h2>
+<h2 id="lo-schema-quattro-job-due-livelli-di-gravita">Lo schema: quattro job, due livelli di gravità</h2>
 <p>Il workflow <code>SEO quality</code> gira a ogni push su <code>main</code>, a ogni pull request e ogni lunedì mattina:</p>
 <ul>
 <li><strong>Controlli statici</strong> con uno script Node senza dipendenze (<code>scripts/seo-check.mjs</code>): bloccante;</li>
@@ -135,7 +151,7 @@
 <p>La distinzione tra errore e avviso è la parte più importante del sistema. Un controllo che fallisce per motivi esterni insegna a ignorare la CI rossa; per questo ciò che non controllo (un link esterno, la variabilità di Lighthouse sul punteggio performance) non blocca mai.</p>
 </section>
 <section class="card">
-<h2>Lo script senza dipendenze</h2>
+<h2 id="lo-script-senza-dipendenze">Lo script senza dipendenze</h2>
 <p>Il sito è HTML che scrivo io: non devo analizzare pagine arbitrarie del web. Per questo bastano espressioni regolari e le API di Node (<code>node:fs</code>, <code>node:path</code>, <code>node:child_process</code>), senza installare un parser. Lo script attraversa le cartelle, ricava l'URL di ogni pagina dal percorso del file (<code>progetti/haste/index.html</code> → <code>/progetti/haste/</code>) e per ognuna verifica:</p>
 <ul>
 <li><strong>metadati di base:</strong> doctype, <code>lang</code>, charset, viewport, title (avviso oltre 60 caratteri, errore oltre 70), meta description (70–160 caratteri), un solo H1;</li>
@@ -146,7 +162,7 @@
 </ul>
 </section>
 <section class="card">
-<h2>Dati strutturati: coerenza tra pagine, non solo sintassi</h2>
+<h2 id="dati-strutturati-coerenza-tra-pagine-non-solo-sintassi">Dati strutturati: coerenza tra pagine, non solo sintassi</h2>
 <p>Il JSON-LD di ogni pagina viene interpretato con <code>JSON.parse</code>, ma la sintassi è la parte facile. I controlli più utili riguardano la coerenza del grafo:</p>
 <ul>
 <li>ogni riferimento <code>{"@id": …}</code> verso il dominio deve puntare a un nodo definito da qualche parte;</li>
@@ -162,7 +178,7 @@ for (const [id, list] of defined) {
 }</code></pre>
 </section>
 <section class="card">
-<h2>Sitemap, robots, feed e llms.txt</h2>
+<h2 id="sitemap-robots-feed-e-llms-txt">Sitemap, robots, feed e llms.txt</h2>
 <p>La sitemap non si scrive a mano: <code>node scripts/seo-check.mjs --write-sitemap</code> la rigenera dalle pagine indicizzabili, con il <code>lastmod</code> preso dalla data dell'ultimo commit che ha toccato ciascun file (<code>git log -1 --format=%cs</code>). In CI un job la rigenera e confronta il risultato con quella committata: se differiscono, avviso.</p>
 <p>Poi i controlli incrociati:</p>
 <ul>
@@ -174,7 +190,7 @@ for (const [id, list] of defined) {
 </ul>
 </section>
 <section class="card">
-<h2>Test di regressione per l'identità</h2>
+<h2 id="test-di-regressione-per-l-identita">Test di regressione per l'identità</h2>
 <p>Un caso particolare: esiste un omonimo, un docente universitario che si occupa di tutt'altro. Avevo appena reso esplicita la distinzione nel sito (nome completo nell'H1, descrizione basata sul lavoro e non sull'università, identificativo ORCID), e volevo che una modifica futura non la cancellasse per sbaglio. Così lo script ora verifica che:</p>
 <ul>
 <li>l'H1 della home sia il nome completo e il title inizi con quello;</li>
@@ -186,12 +202,12 @@ for (const [id, list] of defined) {
 <p>Sono controlli molto specifici per questo sito, ed è il loro pregio: trasformano una decisione presa una volta in una regola che la CI ricorda per me.</p>
 </section>
 <section class="card">
-<h2>Pubblicare solo ciò che è pubblico</h2>
+<h2 id="pubblicare-solo-cio-che-e-pubblico">Pubblicare solo ciò che è pubblico</h2>
 <p>Il repository contiene anche documentazione interna, script e il codice di un Worker Cloudflare. Il workflow di deploy non pubblica la cartella intera: copia in <code>_site</code> solo un elenco esplicito di file e cartelle, poi fallisce se nella cartella pubblicata trova file <code>.md</code>, <code>.mjs</code>, <code>.ts</code>, <code>package.json</code>, configurazioni di Wrangler o <code>node_modules</code>. Una lista di inclusione è più sicura di una di esclusione: un file nuovo resta privato finché non decido il contrario.</p>
 <p>Dopo il deploy, un job separato confronta i commit del push e invia a <strong>IndexNow</strong> solo gli URL delle pagine pubbliche modificate. La chiave è un file di testo alla radice del sito, quindi pubblica per definizione. Il job non blocca mai il deploy: se il servizio risponde male, resta un avviso nel log.</p>
 </section>
 <section class="card">
-<h2>Lighthouse CI senza falsi allarmi</h2>
+<h2 id="lighthouse-ci-senza-falsi-allarmi">Lighthouse CI senza falsi allarmi</h2>
 <p>Lighthouse gira su sei URL rappresentativi, servendo la cartella del repository come sito statico, con tre esecuzioni per URL per assorbire la variabilità. Le soglie sono divise così:</p>
 <ul>
 <li><strong>errore:</strong> SEO al 100%, accessibilità almeno al 95%, CLS sotto 0,1;</li>
@@ -200,7 +216,7 @@ for (const [id, list] of defined) {
 <p>Il punteggio performance su una macchina condivisa di GitHub Actions oscilla da un'esecuzione all'altra: renderlo bloccante significherebbe rilanciare la CI finché non passa. I report completi restano disponibili come artefatto per 14 giorni.</p>
 </section>
 <section class="card">
-<h2>Cosa resta fuori</h2>
+<h2 id="cosa-resta-fuori">Cosa resta fuori</h2>
 <p>Nessuno di questi controlli dice se una pagina si posizionerà, o se un motore di ricerca la indicizzerà davvero: lo dicono Search Console e il tempo. Quello che fanno è più modesto e più affidabile: garantiscono che, quando un crawler arriva, trovi pagine coerenti tra loro, con metadati corretti e senza errori che avrei potuto evitare.</p>
 </section>
       <section class="card" aria-labelledby="fonti">

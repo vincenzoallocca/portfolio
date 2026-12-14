@@ -299,3 +299,33 @@ p,li{text-wrap:pretty}
     @keyframes read-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   }
 }
+
+/* Indice degli articoli: i link portano alla sezione senza finire sotto il bordo */
+.indice h2{font-size:1rem}
+.indice ol{margin-top:.55rem}
+.indice li+li{margin-top:.3rem}
+.indice a{color:#e2ecff;text-decoration-color:rgba(196,214,255,.35);text-underline-offset:.2em}
+h2[id],h3[id]{scroll-margin-top:1.25rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Stampa: testo nero su bianco, niente decorazioni, indirizzo dei link esterni tra parentesi */
+@media print{
+  @page{margin:1.6cm 1.4cm}
+  html,body{background:#fff!important;color:#111!important}
+  html{color-scheme:light}
+  *::before,*::after{background:none!important}
+  main,.hero{background:none!important}
+  .hero{margin:0 0 .5rem!important}
+  a::after{position:static!important;inset:auto!important}
+  html::before,html::after,body::before,body::after,.page::before,.card::before,.read-progress,.top::before,main::before{display:none!important}
+  *{box-shadow:none!important;text-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;animation:none!important}
+  .page{max-width:none;padding:0}
+  main,.top,.card,.facts,figure{background:none!important;border:0!important;border-radius:0!important;padding-left:0!important;padding-right:0!important}
+  .top nav,.crumbs,.actions,.indice,footer nav,.skip{display:none!important}
+  h1,h2,h3,b,strong,dd,.lead,p,li,td,th,figcaption,.note,dt,caption{color:#111!important}
+  a{color:#111!important}
+  .card a[href^="http"]::after{content:" (" attr(href) ")";font-size:.82em;color:#555;word-break:break-all}
+  h1,h2,h3{break-after:avoid}
+  figure,pre,table,img{break-inside:avoid}
+  code{background:#f1f1f1!important;color:#111!important;border-color:#ccc!important}
+}

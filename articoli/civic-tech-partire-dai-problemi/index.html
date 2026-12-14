@@ -90,6 +90,7 @@
   ]
 }
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto principale</a>
@@ -105,14 +106,26 @@
         <h1 id="titolo">La civic tech non è un'app: è un servizio che risolve un problema</h1>
         <p class="lead">Quando si parla di innovazione civica, la prima idea è spesso costruire un'app. Ma il software è l'ultima parte del lavoro: prima bisogna capire quale problema si vuole risolvere, chi lo vive e quale cambiamento concreto rendere possibile.</p>
       </section>
+      <nav class="card indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">In questo articolo</h2>
+        <ol>
+          <li><a href="#la-domanda-giusta-viene-prima-della-tecnologia">La domanda giusta viene prima della tecnologia</a></li>
+          <li><a href="#dal-bisogno-a-un-servizio-verificabile">Dal bisogno a un servizio verificabile</a></li>
+          <li><a href="#la-tecnologia-deve-essere-proporzionata">La tecnologia deve essere proporzionata</a></li>
+          <li><a href="#accessibilita-e-fiducia-non-sono-rifiniture">Accessibilità e fiducia non sono rifiniture</a></li>
+          <li><a href="#una-checklist-prima-di-scrivere-codice">Una checklist prima di scrivere codice</a></li>
+          <li><a href="#meno-vetrina-piu-capacita-di-risolvere">Meno vetrina, più capacità di risolvere</a></li>
+          <li><a href="#fonti">Riferimenti e letture</a></li>
+        </ol>
+      </nav>
 <section class="card">
-<h2>La domanda giusta viene prima della tecnologia</h2>
+<h2 id="la-domanda-giusta-viene-prima-della-tecnologia">La domanda giusta viene prima della tecnologia</h2>
 <p>Un servizio digitale non diventa utile perché ha una bella interfaccia, un chatbot o una mappa interattiva. Diventa utile quando riduce un ostacolo reale: trovare un'informazione, capire a chi rivolgersi, seguire una richiesta, confrontare alternative o partecipare a una decisione.</p>
 <p>Per questo preferisco partire da una domanda molto meno spettacolare: <strong>che cosa oggi una persona non riesce a fare, o riesce a fare con troppa fatica?</strong> Se la risposta non è chiara, scegliere uno stack tecnologico è prematuro.</p>
 <p>Una segnalazione sui trasporti, per esempio, può richiedere un modulo semplice, un recapito verificato e una pagina pubblica che spieghi il problema. Non necessariamente un'app nativa, un account obbligatorio o una piattaforma complessa.</p>
 </section>
 <section class="card">
-<h2>Dal bisogno a un servizio verificabile</h2>
+<h2 id="dal-bisogno-a-un-servizio-verificabile">Dal bisogno a un servizio verificabile</h2>
 <p>Un percorso pragmatico può essere diviso in cinque passaggi.</p>
 <ol>
 <li><strong>Descrivere il problema.</strong> Chi incontra l'ostacolo? In quale momento? Qual è il passaggio che manca o non funziona?</li>
@@ -124,19 +137,19 @@
 <p>Questo approccio è coerente con le indicazioni di <a href="https://www.agid.gov.it/it/agenzia/stampa-e-comunicazione/notizie/2022/07/27/pubblicate-linee-guida-design-i-siti-internet-i-servizi-digitali-pa" target="_blank" rel="noopener">AgID sul design dei servizi digitali della PA</a>, che mettono al centro usabilità, progettazione orientata alle persone, trasparenza, sicurezza e accessibilità.</p>
 </section>
 <section class="card">
-<h2>La tecnologia deve essere proporzionata</h2>
+<h2 id="la-tecnologia-deve-essere-proporzionata">La tecnologia deve essere proporzionata</h2>
 <p>Un piccolo gruppo civico non ha le stesse risorse di un'amministrazione o di una grande azienda. La soluzione deve essere sostenibile anche dopo il lancio: manutenzione, hosting, aggiornamenti, sicurezza, moderazione e gestione delle richieste hanno un costo, anche quando il software è gratuito.</p>
 <p>Per un primo servizio possono bastare una pagina web veloce, un modulo accessibile, un archivio strutturato e una procedura chiara per aggiornare le informazioni. Se il progetto cresce, si può introdurre un'API, un database o un sistema di autenticazione. La complessità va aggiunta quando serve, non per anticipare bisogni ipotetici.</p>
 <p>Nel caso di <a href="/progetti/haste/">HASTE</a>, la piattaforma tiene insieme contenuti editoriali, iniziative e strumenti di partecipazione. La <a href="https://haste.it/petizione" target="_blank" rel="noopener">petizione sui collegamenti di trasporto</a> è un esempio concreto di strumento digitale che accompagna un'iniziativa civica. Non sostituisce il confronto con le istituzioni e non risolve da sola il problema del servizio: rende più semplice presentare e documentare una richiesta collettiva.</p>
 </section>
 <section class="card">
-<h2>Accessibilità e fiducia non sono rifiniture</h2>
+<h2 id="accessibilita-e-fiducia-non-sono-rifiniture">Accessibilità e fiducia non sono rifiniture</h2>
 <p>Se un servizio è difficile da usare da telefono, richiede una connessione veloce o non è compatibile con tecnologie assistive, una parte delle persone resta fuori. L'accessibilità non è un dettaglio estetico: determina chi può partecipare davvero.</p>
 <p>Lo stesso vale per la fiducia. Bisogna spiegare chi gestisce lo strumento, perché vengono richiesti certi dati, per quanto tempo sono conservati e come vengono utilizzati. Non si può chiedere partecipazione senza dare informazioni chiare sul trattamento dei contributi.</p>
 <p>Le <a href="https://designers.italia.it/" target="_blank" rel="noopener">risorse di Designers Italia</a> offrono modelli e indicazioni operative per progettare servizi pubblici digitali. Anche fuori dalla PA, sono un riferimento utile per chi vuole costruire interfacce più comprensibili e coerenti.</p>
 </section>
 <section class="card">
-<h2>Una checklist prima di scrivere codice</h2>
+<h2 id="una-checklist-prima-di-scrivere-codice">Una checklist prima di scrivere codice</h2>
 <ul>
 <li>Il problema è descritto in una frase comprensibile?</li>
 <li>È chiaro chi userà il servizio e da quale dispositivo?</li>
@@ -150,7 +163,7 @@
 <p>Se molte risposte sono ancora negative, probabilmente non serve aggiungere funzionalità. Serve chiarire il processo.</p>
 </section>
 <section class="card">
-<h2>Meno vetrina, più capacità di risolvere</h2>
+<h2 id="meno-vetrina-piu-capacita-di-risolvere">Meno vetrina, più capacità di risolvere</h2>
 <p>La civic tech non coincide con la quantità di strumenti digitali che una comunità possiede. Si misura nella possibilità concreta di capire un problema, organizzare informazioni affidabili, far arrivare una richiesta a chi può intervenire e seguire ciò che succede dopo.</p>
 <p>Il software può rendere questo percorso più semplice, trasparente e accessibile. Ma non sostituisce responsabilità, organizzazione e partecipazione. È uno strumento: il suo valore dipende dal problema a cui lo mettiamo al servizio.</p>
 </section>

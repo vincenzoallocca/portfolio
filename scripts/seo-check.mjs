@@ -204,8 +204,12 @@ for (const p of pages) {
   }
 
   // Script inline: un errore di sintassi blocca l'intero <script> senza che html-validate se ne accorga
-  for (const m of p.html.matchAll(/<script(?![^>]*\b(?:type\s*=\s*"application\/ld\+json"|src\s*=))[^>]*>([\s\S]*?)<\/script>/gi)) {
+  for (const m of p.html.matchAll(/<script(?![^>]*\b(?:type\s*=\s*"(?:application\/ld\+json|speculationrules)"|src\s*=))[^>]*>([\s\S]*?)<\/script>/gi)) {
     try { new Function(m[1]); } catch (e) { err(where, `script inline non valido: ${e.message}`); }
+  }
+  // Regole di navigazione istantanea: devono essere JSON valido, altrimenti il browser le ignora in silenzio
+  for (const m of p.html.matchAll(/<script type="speculationrules">([\s\S]*?)<\/script>/gi)) {
+    try { JSON.parse(m[1]); } catch (e) { err(where, `speculationrules non valido: ${e.message}`); }
   }
 
   // JSON-LD (nodi di primo livello e annidati)

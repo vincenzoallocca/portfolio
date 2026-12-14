@@ -98,6 +98,7 @@
   ]
 }
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto principale</a>
@@ -113,13 +114,27 @@
         <h1 id="titolo">Da PHP e SQLite a un unico Cloudflare Worker con D1: la migrazione di HASTE</h1>
         <p class="lead">Fino a novembre 2026 <a href="https://haste.it/">haste.it</a>, il sito del collettivo che ho fondato in Campania, girava su un VPS con PHP, Nginx e SQLite. Oggi è un solo Cloudflare Worker sul piano gratuito, senza server da amministrare. Questa è la versione italiana dell'<a href="https://dev.to/vincenzoallocca/moving-a-php-sqlite-site-to-one-cloudflare-worker-on-the-free-plan-what-the-d1-import-didnt-35cb">articolo che ho pubblicato su DEV</a>: le parti della migrazione che non erano ovvie.</p>
       </section>
+      <nav class="card indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">In questo articolo</h2>
+        <ol>
+          <li><a href="#il-punto-di-partenza">Il punto di partenza</a></li>
+          <li><a href="#perche-un-solo-worker-invece-di-200-file-php">Perché un solo Worker invece di 200 file PHP?</a></li>
+          <li><a href="#da-sqlite-a-d1-perche-il-dump-non-basta">Da SQLite a D1: perché il dump non basta?</a></li>
+          <li><a href="#perche-kv-e-non-r2-per-le-immagini">Perché KV e non R2 per le immagini?</a></li>
+          <li><a href="#cron-senza-server">Cron senza server</a></li>
+          <li><a href="#un-solo-indirizzo">Un solo indirizzo</a></li>
+          <li><a href="#test-e-intestazioni-di-sicurezza">Test e intestazioni di sicurezza</a></li>
+          <li><a href="#cosa-direi-a-me-stesso-prima-di-iniziare">Cosa direi a me stesso prima di iniziare</a></li>
+          <li><a href="#fonti">Fonti e riferimenti</a></li>
+        </ol>
+      </nav>
 <section class="card">
-<h2>Il punto di partenza</h2>
+<h2 id="il-punto-di-partenza">Il punto di partenza</h2>
 <p>Il vecchio haste.it era un'applicazione PHP classica: <strong>più di 200 file PHP</strong>, di cui oltre 140 endpoint API, cron di sistema, immagini caricate sul disco della macchina e un server da tenere aggiornato a mano.</p>
 <p>Il sito fa cose molto diverse tra loro: un magazine online, una petizione con dati aperti, un piccolo catalogo con pagamenti Stripe e un portale interno per la redazione. L'obiettivo era semplice da dire: portare tutto su Cloudflare, <strong>restando nel piano gratuito</strong>, senza perdere una funzione o una riga di dati.</p>
 </section>
 <section class="card">
-<h2>Perché un solo Worker invece di 200 file PHP?</h2>
+<h2 id="perche-un-solo-worker-invece-di-200-file-php">Perché un solo Worker invece di 200 file PHP?</h2>
 <p>Pagine ed endpoint sono stati riscritti in TypeScript dentro <strong>un unico Cloudflare Worker</strong>, organizzato in circa 95 moduli. Un solo Worker significa un solo deploy, un solo insieme di binding e un solo posto dove vivono routing, sessioni e intestazioni di sicurezza.</p>
 <p>Il vincolo vero è il limite giornaliero di richieste del piano gratuito. La soluzione è far girare il Worker solo quando serve:</p>
 <ul>
@@ -129,7 +144,7 @@
 <p>La navigazione normale, quindi, quasi non pesa sul limite.</p>
 </section>
 <section class="card">
-<h2>Da SQLite a D1: perché il dump non basta?</h2>
+<h2 id="da-sqlite-a-d1-perche-il-dump-non-basta">Da SQLite a D1: perché il dump non basta?</h2>
 <p>D1 è SQLite sotto il cofano, quindi mi aspettavo che <code>sqlite3 .dump</code> fosse sufficiente. Non lo era. Ho scritto un piccolo convertitore che trasforma il file SQLite in SQL accettato da D1, per due problemi.</p>
 <h3>1. Le tabelle ombra di FTS5</h3>
 <p>Il magazine usa un indice di ricerca full-text FTS5. Una tabella virtuale FTS5 si appoggia a tabelle interne, dette "ombra" (<code>&lt;nome&gt;_data</code>, <code>&lt;nome&gt;_idx</code>, <code>&lt;nome&gt;_content</code>, <code>&lt;nome&gt;_docsize</code>, <code>&lt;nome&gt;_config</code>), e un dump normale le scrive come tabelle ordinarie. <strong>D1 le rifiuta in importazione.</strong> Il convertitore le salta e, dopo l'importazione, l'indice si ricostruisce dalle tabelle di contenuto reali:</p>
@@ -141,11 +156,11 @@ INSERT INTO articles_fts(articles_fts) VALUES ('rebuild');</code></pre>
 <p><strong>La lezione:</strong> "compatibile con SQLite" vuol dire compatibile per le tue query, non per il tuo file.</p>
 </section>
 <section class="card">
-<h2>Perché KV e non R2 per le immagini?</h2>
+<h2 id="perche-kv-e-non-r2-per-le-immagini">Perché KV e non R2 per le immagini?</h2>
 <p>R2 è il posto naturale per i file caricati dalla redazione, ma per attivarlo serve una carta di pagamento anche nel piano gratuito. Workers KV no. Per i nostri volumi (immagini editoriali, non contenuti caricati dagli utenti su larga scala) KV basta: gli upload stanno in KV e li serve il Worker.</p>
 </section>
 <section class="card">
-<h2>Cron senza server</h2>
+<h2 id="cron-senza-server">Cron senza server</h2>
 <p>Il vecchio crontab è diventato due <strong>Cron Trigger</strong> sullo stesso Worker:</p>
 <ul>
 <li>ogni 30 minuti, la sincronizzazione del feed di notizie mostrato sul sito;</li>
@@ -154,7 +169,7 @@ INSERT INTO articles_fts(articles_fts) VALUES ('rebuild');</code></pre>
 <p>Stesso codice, stessi binding, nessun servizio in più.</p>
 </section>
 <section class="card">
-<h2>Un solo indirizzo</h2>
+<h2 id="un-solo-indirizzo">Un solo indirizzo</h2>
 <p>Un Worker è raggiungibile di default anche su un sottodominio <code>*.workers.dev</code>, e i deploy di anteprima hanno URL propri. Li ho disattivati entrambi: il sito esiste solo su haste.it e i motori di ricerca non vedono copie duplicate.</p>
 <pre><code>// wrangler.jsonc (estratto)
 {
@@ -163,12 +178,12 @@ INSERT INTO articles_fts(articles_fts) VALUES ('rebuild');</code></pre>
 }</code></pre>
 </section>
 <section class="card">
-<h2>Test e intestazioni di sicurezza</h2>
+<h2 id="test-e-intestazioni-di-sicurezza">Test e intestazioni di sicurezza</h2>
 <p>Il Worker ha test automatici con <strong>Vitest</strong> (sicurezza, validazione degli input, accesso al database) e il controllo dei tipi di TypeScript. La build minifica CSS e JavaScript e li versiona con un hash del contenuto, così i browser li tengono in cache a lungo senza mai servire un file vecchio.</p>
 <p>Ogni risposta porta HSTS, una Content-Security-Policy che ammette gli script tramite un nonce generato a ogni richiesta, <code>frame-ancestors</code> contro l'incorporamento e una Referrer-Policy restrittiva. Chiunque può verificarle ispezionando le intestazioni di haste.it.</p>
 </section>
 <section class="card">
-<h2>Cosa direi a me stesso prima di iniziare</h2>
+<h2 id="cosa-direi-a-me-stesso-prima-di-iniziare">Cosa direi a me stesso prima di iniziare</h2>
 <ul>
 <li>Controlla cosa il piano gratuito <em>richiede</em>, non solo cosa <em>permette</em>: il requisito della carta per R2 ha cambiato il progetto dello storage.</li>
 <li>Porta prima i file statici fuori dal Worker: cambia quanto margine resta per tutto il resto.</li>

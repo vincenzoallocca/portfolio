@@ -107,6 +107,7 @@
   ]
 }
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto principale</a>
@@ -126,8 +127,24 @@
         <h2 id="in-breve">In breve: come si conta un voto per dispositivo senza login su Cloudflare Workers?</h2>
         <p>Il Worker dà a ogni dispositivo un cookie <code>__Host-</code> con un identificativo casuale firmato HMAC. La GET restituisce anche un token firmato, che la POST deve riportare dopo almeno 1 secondo e non oltre 30 minuti. La regola vera sta nel database: una sola <code>INSERT … SELECT … WHERE … ON CONFLICT DO NOTHING</code> su D1, con vincolo <code>UNIQUE</code> sull'hash del dispositivo e tetti per IP nella stessa istruzione. Il totale è sempre <code>COUNT(*)</code> calcolato dal server; IP e User-Agent restano solo come HMAC, azzerati dopo 30 giorni.</p>
       </section>
+      <nav class="card indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">In questo articolo</h2>
+        <ol>
+          <li><a href="#il-problema-contare-persone-senza-sapere-chi-sono">Il problema: contare persone senza sapere chi sono</a></li>
+          <li><a href="#l-architettura-in-breve">L'architettura in breve</a></li>
+          <li><a href="#un-dispositivo-un-cookie-firmato">Un dispositivo = un cookie firmato</a></li>
+          <li><a href="#un-token-per-evitare-le-post-a-freddo">Un token per evitare le POST "a freddo"</a></li>
+          <li><a href="#il-vincolo-vero-una-sola-insert-atomica">Il vincolo vero: una sola INSERT atomica</a></li>
+          <li><a href="#i-limiti-numero-per-numero">I limiti, numero per numero</a></li>
+          <li><a href="#privacy-hash-con-chiave-e-conservazione-limitata">Privacy: hash con chiave e conservazione limitata</a></li>
+          <li><a href="#le-difese-http-intorno">Le difese HTTP intorno</a></li>
+          <li><a href="#come-l-ho-testato">Come l'ho testato</a></li>
+          <li><a href="#cosa-questo-sistema-non-fa">Cosa questo sistema non fa</a></li>
+          <li><a href="#fonti">Codice e riferimenti</a></li>
+        </ol>
+      </nav>
 <section class="card">
-<h2>Il problema: contare persone senza sapere chi sono</h2>
+<h2 id="il-problema-contare-persone-senza-sapere-chi-sono">Il problema: contare persone senza sapere chi sono</h2>
 <p>Un contatore pubblico ha tre requisiti in conflitto tra loro:</p>
 <ul>
 <li><strong>niente login:</strong> nessuno crea un account per lasciare un apprezzamento;</li>
@@ -137,7 +154,7 @@
 <p>La soluzione non è un singolo trucco, ma una serie di vincoli dal più forte al più debole. Il più forte vive nel database; gli altri servono a rendere costoso aggirarlo.</p>
 </section>
 <section class="card">
-<h2>L'architettura in breve</h2>
+<h2 id="l-architettura-in-breve">L'architettura in breve</h2>
 <p>Il sito è statico su GitHub Pages. Il contatore è un <strong>Cloudflare Worker</strong> in TypeScript, pubblicato come Custom Domain su <code>bump.vincenzoallocca.dev</code>: stesso sito del portfolio, quindi il cookie del dispositivo resta <em>first-party</em>. I dati stanno in <strong>Cloudflare D1</strong>, il database SQLite gestito di Cloudflare.</p>
 <p>L'API ha un solo percorso, <code>/v1/bump</code>:</p>
 <ul>
@@ -154,7 +171,7 @@
 );</code></pre>
 </section>
 <section class="card">
-<h2>Un dispositivo = un cookie firmato</h2>
+<h2 id="un-dispositivo-un-cookie-firmato">Un dispositivo = un cookie firmato</h2>
 <p>Alla prima visita il Worker genera un identificativo casuale di 18 byte e lo firma con <strong>HMAC-SHA256</strong> usando un segreto che esiste solo nel Worker (<code>BUMP_SECRET</code>, almeno 32 caratteri, altrimenti il Worker risponde 500). Il cookie contiene <code>id.firma</code>:</p>
 <pre><code>export async function signDevice(secret: string, id: string): Promise&lt;string&gt; {
   return `${id}.${await hmac(secret, 'did|' + id)}`;
@@ -176,7 +193,7 @@ export async function verifyDevice(secret: string, value: string | null) {
 <p>Nel database non finisce l'identificativo, ma un altro HMAC (<code>dev|id</code>). Chi leggesse la tabella non potrebbe ricostruire i cookie.</p>
 </section>
 <section class="card">
-<h2>Un token per evitare le POST "a freddo"</h2>
+<h2 id="un-token-per-evitare-le-post-a-freddo">Un token per evitare le POST "a freddo"</h2>
 <p>La <code>GET</code> restituisce un token firmato che lega il dispositivo all'istante di emissione: <code>timestamp.HMAC("tok|id|timestamp")</code>. La <code>POST</code> lo deve riportare, e il Worker lo accetta solo se:</p>
 <ul>
 <li>la firma corrisponde allo <strong>stesso dispositivo</strong> del cookie (un token rubato da un altro browser non vale);</li>
@@ -186,7 +203,7 @@ export async function verifyDevice(secret: string, value: string | null) {
 <p>Non è un sistema anti-bot: un client determinato può fare una <code>GET</code>, aspettare un secondo e fare la <code>POST</code>. Serve a escludere lo script più ovvio, quello che martella l'endpoint senza passare dalla pagina.</p>
 </section>
 <section class="card">
-<h2>Il vincolo vero: una sola INSERT atomica</h2>
+<h2 id="il-vincolo-vero-una-sola-insert-atomica">Il vincolo vero: una sola INSERT atomica</h2>
 <p>Tutti i controlli precedenti si possono aggirare con abbastanza pazienza. Quello che non si aggira è il vincolo <code>UNIQUE(device_hash)</code>, unito ai tetti per IP, valutati <strong>nella stessa istruzione SQL</strong>:</p>
 <pre><code>INSERT INTO bumps (device_hash, ip_hash, ua_hash, created_at)
 SELECT ?, ?, ?, ?
@@ -197,7 +214,7 @@ ON CONFLICT (device_hash) DO NOTHING</code></pre>
 <p>Dopo l'istruzione il Worker guarda <code>meta.changes</code>: se è 0 distingue tra "già votato" (stesso dispositivo) e "tetto raggiunto" (IP o IP + User-Agent), e risponde di conseguenza.</p>
 </section>
 <section class="card">
-<h2>I limiti, numero per numero</h2>
+<h2 id="i-limiti-numero-per-numero">I limiti, numero per numero</h2>
 <p>I valori sono costanti esplicite nel codice, ognuna con il suo motivo:</p>
 <ul>
 <li><strong>3 bump al giorno per coppia IP + User-Agent</strong>: copre chi cancella il cookie sullo stesso dispositivo. Non è 1 perché molti iPhone hanno lo stesso User-Agent sulla stessa rete;</li>
@@ -207,13 +224,13 @@ ON CONFLICT (device_hash) DO NOTHING</code></pre>
 </ul>
 </section>
 <section class="card">
-<h2>Privacy: hash con chiave e conservazione limitata</h2>
+<h2 id="privacy-hash-con-chiave-e-conservazione-limitata">Privacy: hash con chiave e conservazione limitata</h2>
 <p>IP e User-Agent servono solo per i tetti, quindi non vengono mai salvati in chiaro: nel database c'è il loro <strong>HMAC con il segreto del Worker</strong>, non un hash semplice. Lo spazio degli indirizzi IPv4 è piccolo, quindi un <code>SHA-256(ip)</code> senza chiave si invertirebbe per forza bruta in poco tempo.</p>
 <p>Dopo <strong>30 giorni</strong> anche gli hash vengono azzerati: resta solo la riga del bump, che basta al totale. La pulizia non usa un cron: sul piano gratuito i trigger pianificati per account sono pochi e li uso già per un altro progetto. Gira invece su ogni <code>POST</code> e su circa una <code>GET</code> ogni venti, dentro <code>ctx.waitUntil()</code>, cioè dopo aver già risposto all'utente.</p>
 <p>Anche i log seguono la stessa regola: in caso di errore il Worker scrive solo "bump: errore interno", senza IP, cookie o token.</p>
 </section>
 <section class="card">
-<h2>Le difese HTTP intorno</h2>
+<h2 id="le-difese-http-intorno">Le difese HTTP intorno</h2>
 <ul>
 <li><strong>CORS ristretto:</strong> le origini ammesse sono in una variabile (<code>ALLOWED_ORIGINS</code>); una <code>POST</code> senza origine ammessa riceve 403;</li>
 <li><strong>solo JSON:</strong> la <code>POST</code> deve avere <code>Content-Type: application/json</code>, che obbliga il browser al preflight CORS e taglia fuori i form HTML di altri siti;</li>
@@ -222,7 +239,7 @@ ON CONFLICT (device_hash) DO NOTHING</code></pre>
 </ul>
 </section>
 <section class="card">
-<h2>Come l'ho testato</h2>
+<h2 id="come-l-ho-testato">Come l'ho testato</h2>
 <p>Il Worker è scritto contro un'interfaccia minima (<code>D1Like</code>: <code>prepare</code>, <code>bind</code>, <code>first</code>, <code>run</code>). Nei test la implemento con <code>node:sqlite</code>, applicando le <strong>stesse migrazioni</strong> usate in produzione: niente database finto con regole diverse da quello vero. Con un percorso su file il database sopravvive anche alla chiusura, per verificare la persistenza dopo un riavvio.</p>
 <p>La suite gira con <code>node --test</code> e copre 12 scenari, tra cui:</p>
 <ul>
@@ -236,7 +253,7 @@ ON CONFLICT (device_hash) DO NOTHING</code></pre>
 <p>Un workflow GitHub Actions esegue typecheck e test a ogni modifica della cartella del Worker. Uno script separato con Chrome headless prova il pulsante nel browser, con un contesto in incognito per ogni "dispositivo".</p>
 </section>
 <section class="card">
-<h2>Cosa questo sistema non fa</h2>
+<h2 id="cosa-questo-sistema-non-fa">Cosa questo sistema non fa</h2>
 <p>È giusto dirlo chiaramente: chi controlla molti indirizzi IP e molti browser può far salire il contatore. Non è un sistema di voto e non pretende di esserlo. L'obiettivo era un numero <strong>credibile</strong>, ottenuto senza account e senza raccogliere dati personali, e i tetti per IP rendono l'abuso molto più lento e visibile.</p>
 <p>La lezione che mi porto dietro vale anche fuori da questo progetto: <strong>la regola importante va messa nel posto più difficile da aggirare</strong>. Cookie, token e rate limit filtrano il rumore; il vincolo <code>UNIQUE</code> nel database garantisce la regola.</p>
 </section>

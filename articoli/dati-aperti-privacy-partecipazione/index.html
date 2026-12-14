@@ -90,6 +90,7 @@
   ]
 }
 </script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/"}},{"not":{"href_matches":"/*.*"}}]},"eagerness":"moderate"}],"prefetch":[{"where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto principale</a>
@@ -109,20 +110,32 @@
         <h2 id="in-breve">In breve: come si pubblicano i dati di una petizione rispettando la privacy?</h2>
         <p>Si tengono separati due livelli: i dati operativi, accessibili solo a chi ne ha effettiva necessità, e le informazioni aggregate, consultabili da chiunque. La pagina pubblica mostra totali, andamento nel tempo e categorie abbastanza ampie, mai nomi, indirizzi o singole risposte. Il modulo chiede solo ciò che serve (minimizzazione, articolo 5 del GDPR). Ogni numero pubblicato porta con sé definizione, periodo, metodo di conteggio e limiti. Su HASTE la pagina dei dati della petizione segue questa regola: conteggi aggregati, nessun elenco di firmatari.</p>
       </section>
+      <nav class="card indice" aria-labelledby="indice-titolo">
+        <h2 id="indice-titolo">In questo articolo</h2>
+        <ol>
+          <li><a href="#trasparenza-non-vuol-dire-esposizione">Trasparenza non vuol dire esposizione</a></li>
+          <li><a href="#il-principio-di-minimizzazione">Il principio di minimizzazione</a></li>
+          <li><a href="#tre-livelli-da-tenere-separati">Tre livelli da tenere separati</a></li>
+          <li><a href="#un-esempio-concreto-i-dati-della-petizione-haste">Un esempio concreto: i dati della petizione HASTE</a></li>
+          <li><a href="#come-rendere-leggibile-un-dato">Come rendere leggibile un dato</a></li>
+          <li><a href="#una-regola-semplice-per-chi-costruisce-strumenti-civici">Una regola semplice per chi costruisce strumenti civici</a></li>
+          <li><a href="#fonti">Riferimenti e letture</a></li>
+        </ol>
+      </nav>
 <section class="card">
-<h2>Trasparenza non vuol dire esposizione</h2>
+<h2 id="trasparenza-non-vuol-dire-esposizione">Trasparenza non vuol dire esposizione</h2>
 <p>Quando un gruppo raccoglie adesioni, segnalazioni o firme, si trova davanti a una tensione concreta. Da un lato deve poter dimostrare che l'iniziativa esiste, comunicare l'andamento della raccolta e rendere comprensibile il risultato. Dall'altro deve proteggere le persone che hanno partecipato.</p>
 <p>La soluzione non è scegliere tra segretezza e pubblicazione indiscriminata. È progettare fin dall'inizio due livelli distinti: i dati operativi, accessibili soltanto a chi ne ha effettiva necessità, e le informazioni aggregate che possono essere consultate da chiunque.</p>
 <p>Una pagina pubblica può mostrare il totale delle adesioni, l'andamento nel tempo o la distribuzione per categorie sufficientemente ampie, senza esporre nomi, indirizzi, recapiti o singole risposte.</p>
 </section>
 <section class="card">
-<h2>Il principio di minimizzazione</h2>
+<h2 id="il-principio-di-minimizzazione">Il principio di minimizzazione</h2>
 <p>Il Regolamento generale sulla protezione dei dati (GDPR), all'articolo 5, stabilisce tra i principi del trattamento che i dati personali siano adeguati, pertinenti e limitati a quanto necessario rispetto alle finalità. È il principio di minimizzazione.</p>
 <p>Tradotto in una scelta di prodotto: prima di aggiungere un campo a un modulo, bisogna chiedersi a che cosa serve. Se un'iniziativa vuole conoscere il numero di persone favorevoli a una proposta, forse non ha bisogno di chiedere informazioni ulteriori rispetto a quelle indispensabili per la procedura scelta.</p>
 <p>La base giuridica, l'informativa, i tempi di conservazione e le misure di sicurezza dipendono dal contesto e dal tipo di trattamento. Non basta chiamare un dato «anonimo» per renderlo tale, né un conteggio aggregato rende automaticamente corretto ogni processo a monte.</p>
 </section>
 <section class="card">
-<h2>Tre livelli da tenere separati</h2>
+<h2 id="tre-livelli-da-tenere-separati">Tre livelli da tenere separati</h2>
 <ol>
 <li><strong>Raccolta.</strong> Il modulo deve chiedere soltanto ciò che è necessario per lo scopo dichiarato. I campi obbligatori devono essere davvero indispensabili.</li>
 <li><strong>Gestione.</strong> Gli accessi vanno limitati alle persone che devono svolgere attività precise. Le informazioni non devono circolare in fogli condivisi senza controllo o in chat personali.</li>
@@ -131,13 +144,13 @@
 <p>È utile documentare anche le regole di conteggio: che cosa viene considerato una adesione valida? Come si gestiscono duplicati o invii incompleti? Qual è la data di chiusura? Senza queste informazioni, un numero visibile può essere poco interpretabile.</p>
 </section>
 <section class="card">
-<h2>Un esempio concreto: i dati della petizione HASTE</h2>
+<h2 id="un-esempio-concreto-i-dati-della-petizione-haste">Un esempio concreto: i dati della petizione HASTE</h2>
 <p>Su HASTE è disponibile una <a href="https://haste.it/petizione/dati" target="_blank" rel="noopener">pagina pubblica dedicata ai dati della petizione</a>. La scelta è rendere consultabili conteggi aggregati, senza trasformare la pagina in un elenco di persone che hanno partecipato.</p>
 <p>Questo esempio non va confuso con un sistema di open data istituzionale né con una certificazione indipendente del processo. È una funzione di trasparenza di un'iniziativa civica: consente di consultare alcuni dati sul progetto, mentre le informazioni personali restano fuori dalla pagina pubblica.</p>
 <p>Il punto importante è la separazione tra informazione utile alla comunità e informazione riferita a una persona. La prima può essere pubblicata con criteri chiari; la seconda richiede una finalità, una base giuridica e protezioni adeguate.</p>
 </section>
 <section class="card">
-<h2>Come rendere leggibile un dato</h2>
+<h2 id="come-rendere-leggibile-un-dato">Come rendere leggibile un dato</h2>
 <p>Un numero da solo dice poco. Per essere utile, ogni indicatore dovrebbe essere accompagnato da almeno quattro elementi:</p>
 <ul>
 <li><strong>Definizione:</strong> che cosa conta esattamente il valore?</li>
@@ -148,7 +161,7 @@
 <p>Se si pubblica un grafico, bisogna evitare di far credere che una variazione dimostri automaticamente una causa. Se una raccolta cresce dopo una comunicazione, ad esempio, il dato mostra una successione temporale, non necessariamente il motivo della crescita.</p>
 </section>
 <section class="card">
-<h2>Una regola semplice per chi costruisce strumenti civici</h2>
+<h2 id="una-regola-semplice-per-chi-costruisce-strumenti-civici">Una regola semplice per chi costruisce strumenti civici</h2>
 <p>Prima di pubblicare un dataset, un conteggio o una dashboard, scriverei una scheda breve: finalità, fonte, definizione dei campi, frequenza di aggiornamento, soglia minima per le aggregazioni, responsabile e contatto per segnalare errori.</p>
 <p>La fiducia non nasce dal pubblicare tutto. Nasce dal poter capire come si è arrivati a un'informazione, quali limiti ha e quali dati personali sono stati esclusi dalla diffusione. La trasparenza è un metodo di responsabilità, non una vetrina di informazioni.</p>
 </section>
