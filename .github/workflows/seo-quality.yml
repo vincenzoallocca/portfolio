@@ -68,23 +68,48 @@ jobs:
             --exclude-path 'docs|scripts'
             './**/*.html' llms.txt
 
-  lighthouse:
-    name: Lighthouse CI
+  # L'elenco degli URL resta solo in lighthouserc.json: questo job lo legge e lo passa alla matrice.
+  lighthouse-urls:
+    name: URL per Lighthouse
     runs-on: ubuntu-latest
+    outputs:
+      urls: ${{ steps.urls.outputs.urls }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/lighthouserc.json
+          sparse-checkout-cone-mode: false
+      - id: urls
+        run: echo "urls=$(jq -c .ci.collect.url .github/lighthouserc.json)" >> "$GITHUB_OUTPUT"
+
+  # Un job per URL, in parallelo: stesse 3 esecuzioni e stesse soglie di prima, ma il tempo
+  # totale è quello della pagina più lenta invece della somma di tutte (prima ~4,5 minuti).
+  lighthouse:
+    name: Lighthouse CI (${{ matrix.url }})
+    needs: lighthouse-urls
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false # un errore su una pagina non deve nascondere quelli delle altre
+      matrix:
+        url: ${{ fromJSON(needs.lighthouse-urls.outputs.urls) }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Lighthouse (3 run per URL, mobile)
-        run: npx --yes @lhci/cli@0.16.1 autorun --config=.github/lighthouserc.json
+      - name: Configurazione per questo URL
+        env:
+          URL: ${{ matrix.url }}
+        run: jq --arg u "$URL" '.ci.collect.url = [$u]' .github/lighthouserc.json > "$RUNNER_TEMP/lighthouserc.json"
+      - name: Lighthouse (3 run, mobile)
+        run: npx --yes @lhci/cli@0.16.1 autorun --config="$RUNNER_TEMP/lighthouserc.json"
       # Report scritti in una cartella non nascosta: upload-artifact (v4+) esclude
       # per impostazione predefinita i file e le cartelle che iniziano con ".".
       - name: Report
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: lighthouse-report
+          name: lighthouse-report-${{ strategy.job-index }}
           path: lighthouse-report
           if-no-files-found: warn
           retention-days: 14
