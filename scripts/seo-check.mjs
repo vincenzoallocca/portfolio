@@ -23,6 +23,7 @@ const SITEMAP_IMAGES = {
   '/': ['/assets/profilo-460.webp'],
   '/progetti/nemici-miei/': ['/assets/nemici-miei-1200.webp'],
   '/progetti/fridays-for-future/': ['/assets/fridays-for-future.webp'],
+  '/explorer/': ['/assets/explorer-1600.webp'],
 };
 const LIMITS = { titleMax: 60, titleHard: 70, descMin: 70, descMax: 160 };
 
