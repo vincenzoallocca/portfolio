@@ -41,6 +41,7 @@ jobs:
             assets
             articoli
             progetti
+            explorer
             gioco
             .well-known
         run: |

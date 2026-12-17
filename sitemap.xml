@@ -40,8 +40,15 @@
     <lastmod>2026-12-14</lastmod>
   </url>
   <url>
+    <loc>https://vincenzoallocca.dev/explorer/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image>
+      <image:loc>https://vincenzoallocca.dev/assets/explorer-1600.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
     <loc>https://vincenzoallocca.dev/progetti/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-16</lastmod>
   </url>
   <url>
     <loc>https://vincenzoallocca.dev/progetti/fridays-for-future/</loc>
